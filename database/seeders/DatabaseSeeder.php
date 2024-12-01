@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call(RoleSeeder::class);
         User::create([
-            'name' =>'Talib Hussain',
+            'name' =>'Admin',
             'email' =>'talibhussain@gmail.com',
             'password' =>bcrypt('admin123'),
             'role_id'=>1,
@@ -29,34 +29,58 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::create([
-            'name' =>'accountant',
+            'name' =>'Accountant',
             'email' =>'accountant@gmail.com',
             'password' =>bcrypt('accountant123'),
             'role_id'=>2,
             'created_at' =>now(),
         ]);
 
-        // User::create([
-        //     'name' =>'store employeer',
-        //     'email' =>'storeemployeer@test.com',
-        //     'password' =>bcrypt('storeemployeer'),
-        //     'role' =>'store man',
-        //     'created_at' =>now(),
-        // ]);
-        // User::create([
-        //     'name' =>'doctor',
-        //     'email' =>'doctor@test.com',
-        //     'password' =>bcrypt('doctor'),
-        //     'role' =>'doctor',
-        //     'created_at' =>now(),
-        // ]);
-        // User::create([
-        //     'name' =>'zaman',
-        //     'email' =>'zaman@test.com',
-        //     'password' =>bcrypt('zaman'),
-        //     'role' =>'PA',
-        //     'created_at' =>now(),
-        // ]);
+        User::create([
+            'name' =>'Receptionist',
+            'email' =>'receptionist@gmail.com',
+            'password' =>bcrypt('receptionist123'),
+            'role' =>'store man',
+            'created_at' =>now(),
+        ]);
+        User::create([
+            'name' =>'Doctor',
+            'email' =>'doctor@gmail.com',
+            'password' =>bcrypt('doctor123'),
+            'role' =>'doctor',
+            'created_at' =>now(),
+        ]);
+        User::create([
+            'name' =>'Pharmacist',
+            'email' =>'pharmacist@gmail.com',
+            'password' =>bcrypt('pharmacist123'),
+            'role' =>'PA',
+            'created_at' =>now(),
+        ]);
+
+        User::create([
+            'name' =>'Pathologist',
+            'email' =>'pathologist@gmail.com',
+            'password' =>bcrypt('pathologist123'),
+            'role' =>'PA',
+            'created_at' =>now(),
+        ]);
+
+        User::create([
+            'name' =>'Radiologist',
+            'email' =>'radiologist@gmail.com',
+            'password' =>bcrypt('radiologist123'),
+            'role' =>'PA',
+            'created_at' =>now(),
+        ]);
+
+        User::create([
+            'name' =>'Patient',
+            'email' =>'patient@gmail.com',
+            'password' =>bcrypt('patient123'),
+            'role' =>'PA',
+            'created_at' =>now(),
+        ]);
 
         $this->call([
             SettingSeeder::class,

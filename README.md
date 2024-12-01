@@ -27,10 +27,10 @@ Follow these instructions to set up and run the project locally on your Machine.
 ### Installation
 
  ```bash
-   cd hospitalMS
+   cd HOSPITALMANAGEMENTSYSTEM
 ```
  ```bash
-composer upodate
+composer update
 ```
  ```bash
 composer install
