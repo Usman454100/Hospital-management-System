@@ -4,7 +4,7 @@ use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// testing gpush
+// Testing gpush
 Route::get('/', function () {
     return view('index');
 });
@@ -20,15 +20,13 @@ Route::get("/docters", function () {
 Route::get('/app', function () {
     return view('layouts.app');
 });
-
 Route::view('/services', 'services');
 
-// Route::get('/admin',[AdminController::class,'index'])->name("admins");
-
-// Route::post('/admin/login',[AdminController::class,'authenticate_admin'])->name("admin_login");
-
+//Check Authentication 
 Route::middleware(['auth', 'checksuperadmin'])->group(function () {
-    Route::prefix('/admin')->group(function () {
+
+    // Admin Routes
+    Route::prefix('/admin')->middleware('can:isadmin')->group(function () {
         Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('admin_dashboard');
         Route::get('settings', App\Http\Livewire\Admins\Settings::class)->name('admin_settings');
         Route::get('nurses', App\Http\Livewire\Admins\Nurses::class)->name('nurses');
@@ -50,19 +48,61 @@ Route::middleware(['auth', 'checksuperadmin'])->group(function () {
 
         Route::get('/blocks', App\Http\Livewire\Admins\Blocks::class)->name('blocks');
 
-        Route::get('/admin/hods', App\Http\Livewire\Admins\Hods::class)->name('hods');
+        Route::get('/hods', App\Http\Livewire\Admins\Hods::class)->name('hods');
 
-        Route::get('/admin/requestedappointments', App\Http\Livewire\Admins\RequestedAppointments::class)->name('requestedAppointment');
+        Route::get('/requestedappointments', App\Http\Livewire\Admins\RequestedAppointments::class)->name('requestedAppointment');
 
         Route::get('/subscribers', App\Http\Livewire\Admins\Subscibers::class)->name('subscibers');
 
         Route::get('/contactedus', App\Http\Livewire\Admins\Contactedus::class)->name('contactedus');
-    });
-    Route::prefix('/accountant')->group(function () {
-        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('admin_dashboard');
-        Route::get('settings', App\Http\Livewire\Admins\Settings::class)->name('admin_settings');
-        Route::get('nurses', App\Http\Livewire\Admins\Nurses::class)->name('nurses');
 
+        
+    });
+
+    // Accountant Routes
+    Route::prefix('/accountant')->middleware('can:isaccountant')->group(function () {
+        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('accountant_dashboard');
+        Route::get('/patientBills', App\Http\Livewire\Admins\Bills::class)->name('accountant_bills');
+    });
+
+    //Receptionist Routes
+    Route::prefix('/receptionist')->middleware('can:isreceptionist')->group(function () {
+        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('receptionist_dashboard');
+        Route::get('/requestedappointments', App\Http\Livewire\Admins\RequestedAppointments::class)->name('receptionist_requestedAppointment');
+        Route::get('/employees', App\Http\Livewire\Admins\Employees::class)->name('receptionist_employees');
+    });
+
+    //Doctor Routes
+    Route::prefix('/doctor')->middleware('can:isdoctor')->group(function () {
+        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('doctor_dashboard');
+        Route::get('/contactedus', App\Http\Livewire\Admins\Contactedus::class)->name('doctor_contactedus');
+        Route::get('/patients', App\Http\Livewire\Admins\Patients::class)->name('doctor_patients');
+    });
+
+    //Pharmacist Routes
+    Route::prefix('/pharmacist')->middleware('can:ispharmacist')->group(function () {
+        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('pharmacist_dashboard');
+        Route::get('/medicinesStore', App\Http\Livewire\Admins\Medicinestore::class)->name('pharmacist_medicinesStore');
+    });
+
+    //Pathologist routes
+    Route::prefix('/pathologist')->middleware('can:ispathologist')->group(function () {
+        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('pathologist_dashboard');
+        Route::get('/birthsreport', App\Http\Livewire\Admins\Birthreport::class)->name('pathologist_birth_report');
+        Route::get('/operationsreport', App\Http\Livewire\Admins\Operationreport::class)->name('pathologist_operations_report');
+    });
+
+    //Radiologist Routes
+    Route::prefix('/radiologist')->middleware('can:isradiologist')->group(function () {
+        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('radiologist_dashboard');
+        Route::get('/birthsreport', App\Http\Livewire\Admins\Birthreport::class)->name('radiologist_birth_report');
+        Route::get('/operationsreport', App\Http\Livewire\Admins\Operationreport::class)->name('radiologist_operations_report');
+    });
+
+    //Patient Routes
+    Route::prefix('/patient')->middleware('can:ispatient')->group(function () {
+        Route::get('/dashboard', App\Http\Livewire\Admins\Dashboard::class)->name('patient_dashboard');
+        Route::get('/requestedappointments', App\Http\Livewire\Admins\RequestedAppointments::class)->name('patient_requestedAppointment');
     });
 });
 
@@ -72,5 +112,6 @@ Route::middleware(['auth', 'checksuperadmin'])->group(function () {
 
 
 Auth::routes();
-
+// Route::get('/admin',[AdminController::class,'index'])->name("admins");
+// Route::post('/admin/login',[AdminController::class,'authenticate_admin'])->name("admin_login");
 // Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

@@ -40,21 +40,21 @@ class DatabaseSeeder extends Seeder
             'name' =>'Receptionist',
             'email' =>'receptionist@gmail.com',
             'password' =>bcrypt('receptionist123'),
-            'role' =>'store man',
+            'role_id' =>3,
             'created_at' =>now(),
         ]);
         User::create([
             'name' =>'Doctor',
             'email' =>'doctor@gmail.com',
             'password' =>bcrypt('doctor123'),
-            'role' =>'doctor',
+            'role_id' =>4,
             'created_at' =>now(),
         ]);
         User::create([
             'name' =>'Pharmacist',
             'email' =>'pharmacist@gmail.com',
             'password' =>bcrypt('pharmacist123'),
-            'role' =>'PA',
+            'role_id' =>5,
             'created_at' =>now(),
         ]);
 
@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
             'name' =>'Pathologist',
             'email' =>'pathologist@gmail.com',
             'password' =>bcrypt('pathologist123'),
-            'role' =>'PA',
+            'role_id' =>6,
             'created_at' =>now(),
         ]);
 
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
             'name' =>'Radiologist',
             'email' =>'radiologist@gmail.com',
             'password' =>bcrypt('radiologist123'),
-            'role' =>'PA',
+            'role_id' =>7,
             'created_at' =>now(),
         ]);
 
@@ -78,7 +78,7 @@ class DatabaseSeeder extends Seeder
             'name' =>'Patient',
             'email' =>'patient@gmail.com',
             'password' =>bcrypt('patient123'),
-            'role' =>'PA',
+            'role_id' =>8,
             'created_at' =>now(),
         ]);
 

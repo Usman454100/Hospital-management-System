@@ -1,5 +1,6 @@
 <div class="container mt-4">
     <div class="row">
+        @canany(['isadmin','isreceptionist'])
         <div class="col-md-3">
             <div class="card bg-primary text-white">
                 <div class="card-body">
@@ -8,6 +9,8 @@
                 </div>
             </div>
         </div>
+        @endcanany
+        @canany(['isadmin','isreceptionist','ispatient'])
         <div class="col-md-3">
             <div class="card bg-success text-white">
                 <div class="card-body">
@@ -16,6 +19,8 @@
                 </div>
             </div>
         </div>
+        @endcanany
+        @canany(['isadmin','ispathologist','isradiologist'])
         <div class="col-md-3">
             <div class="card bg-info text-white">
                 <div class="card-body">
@@ -24,6 +29,8 @@
                 </div>
             </div>
         </div>
+        @endcanany
+        @canany(['isadmin','ispathologist','isradiologist'])
         <div class="col-md-3">
             <div class="card bg-warning text-white">
                 <div class="card-body">
@@ -33,23 +40,39 @@
             </div>
         </div>
     </div>
+    @endcanany
+    @can('isadmin')
     <div class="row mt-4">
         <div class="col-md-3">
             <div class="card bg-danger text-white">
-                <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-procedures"></i> Total Patients</h5>
-                    <p class="card-text">{{ $patients }}</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card bg-secondary text-white">
                 <div class="card-body">
                     <h5 class="card-title"><i class="fas fa-user-tie"></i> Total HODs</h5>
                     <p class="card-text">{{ $hods }}</p>
                 </div>
             </div>
         </div>
+        @endcan
+        @canany(['isadmin','isdoctor','isaccountant'])
+        <div class="col-md-3">
+            <div class="card bg-secondary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-procedures"></i> Total Patients</h5>
+                    <p class="card-text">{{ $patients }}</p>
+                </div>
+            </div>
+        </div>
+        @endcanany
+        @can('isdoctor')
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-cube"></i> Total Message</h5>
+                    <p class="card-text">{{ $Contactedus }}</p>
+                </div>
+            </div>
+        </div>
+        @endcan
+        @can('isadmin')
         <div class="col-md-3">
             <div class="card bg-dark text-white">
                 <div class="card-body">
@@ -58,6 +81,8 @@
                 </div>
             </div>
         </div>
+        @endcan
+        @can('isadmin')
         <div class="col-md-3">
             <div class="card bg-light">
                 <div class="card-body">
@@ -67,6 +92,8 @@
             </div>
         </div>
     </div>
+    @endcan
+    @can('isadmin')
     <div class="row mt-4">
         <div class="col-md-3">
             <div class="card bg-info text-white">
@@ -76,6 +103,8 @@
                 </div>
             </div>
         </div>
+        @endcan
+        @can('isadmin')
         <div class="col-md-3">
             <div class="card bg-primary text-white">
                 <div class="card-body">
@@ -84,6 +113,18 @@
                 </div>
             </div>
         </div>
+        @endcan
+        @can('ispharmacist')
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-bed"></i> Total Medicines</h5>
+                    <p class="card-text">{{ $Medicinestore }}</p>
+                </div>
+            </div>
+        </div>
+        @endcan
+        @can('isadmin')
         <div class="col-md-3">
             <div class="card bg-success text-white">
                 <div class="card-body">
@@ -92,6 +133,8 @@
                 </div>
             </div>
         </div>
+        @endcan
+        @canany(['isadmin','isreceptionist','ispatient'])
         <div class="col-md-3">
             <div class="card bg-warning text-white">
                 <div class="card-body">
@@ -100,5 +143,6 @@
                 </div>
             </div>
         </div>
+        @endcanany
     </div>
 </div>

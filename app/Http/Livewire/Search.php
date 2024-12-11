@@ -10,7 +10,7 @@ class Search extends Component
 
     public function search()
     {
-       dd( $this->item);
+    //    dd( $this->item);
     }
     public function render()
     {

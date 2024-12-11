@@ -27,13 +27,13 @@ class Appointmentform extends Component
             ]);
 
         requestedappointment::create([
-            'name'          => $this->name,
-            'email'         => $this->email,
-            'phone'         => $this->phone,
-            'stime'       => $this->stime,
-            'address'       => $this->address,
-            'doctor'       => $this->doctor,
-            'message' => $this->message,
+            'name'          =>    $this->name,
+            'email'         =>    $this->email,
+            'phone'         =>    $this->phone,
+            'stime'         =>    $this->stime,
+            'address'       =>    $this->address,
+            'doctor'        =>    $this->doctor,
+            'message'       =>    $this->message,
         ]);
 
            //unset variables

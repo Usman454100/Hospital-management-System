@@ -21,5 +21,29 @@ class RoleSeeder extends Seeder
         Role::create([
             "name"=>"accountant"
         ]);
+
+        Role::create([
+            "name"=>"receptionist"
+        ]);
+
+        Role::create([
+            "name"=>"doctor"
+        ]);
+
+        Role::create([
+            "name"=>"pharmacist"
+        ]);
+
+        Role::create([
+            "name"=>"pathologist"
+        ]);
+
+        Role::create([
+            "name"=>"radiologist"
+        ]);
+
+        Role::create([
+            "name"=>"patient"
+        ]);
     }
 }

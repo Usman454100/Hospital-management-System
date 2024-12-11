@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Admin Laravel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"/>
     <link href="{{ config('app.url') }}assets/vendor/fontawesome/css/fontawesome.min.css" rel="stylesheet">
     <link href="{{ config('app.url') }}assets/vendor/fontawesome/css/solid.min.css" rel="stylesheet">
     <link href="{{ config('app.url') }}assets/vendor/fontawesome/css/brands.min.css" rel="stylesheet">
@@ -16,23 +17,25 @@
     <link href="{{ config('app.url') }}assets/vendor/flagiconcss/css/flag-icon.min.css" rel="stylesheet">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @livewireStyles
 </head>
-
+ 
 <body class="clinic_version">
 
     <div class="wrapper">
-        <nav id="sidebar" class="active mt-4">
+        <nav id="sidebar" class=" mt-4" >
             <ul class="mt-5 list-unstyled components text-secondary">
-                {{-- @auth --}}
+
+                {{-- Admin Menues --}}
+                @can('isadmin')
                 <li>
                     <a href="{{ route('admin_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
                 </li>
+                {{-- <li>
+                    <a href="{{ route('appointment') }}"><i class="fas fa-home"></i> Appointment Form</a>
+                </li> --}}
                 {{-- <li>
                     <a href="{{ route('admin_docters') }}"><i class="fas fa-file-alt"></i>Docters</a>
                 </li> --}}
@@ -64,7 +67,6 @@
                 <li>
                     <a href="{{ route('patient_bills') }}"><i class="fas fa-file-alt"></i>Bills</a>
                 </li>
-
                 <li>
                     <a href="{{ route('medicinesStore') }}"><i class="fas fa-file-alt"></i>Medicines Store</a>
                 </li>
@@ -87,6 +89,92 @@
                 <li>
                     <a href="{{ route('admin_settings') }}"><i class="fas fa-cog"></i>Settings</a>
                 </li>
+                @endcan
+
+                {{-- Accountant Menues --}}
+                @can('isaccountant')
+                <li>
+                    <a href="{{ route('accountant_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ route('accountant_bills') }}"><i class="fas fa-file-alt"></i>Bills</a>
+                </li>
+                @endcan
+
+                {{-- Receptionist Menues --}}
+                @can('isreceptionist')
+                <li>
+                    <a href="{{ route('receptionist_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ route('receptionist_requestedAppointment') }}"><i class="fas fa-file-alt"></i>Appointment Requests</a>
+                </li>
+                <li> 
+                    <a href="{{ route('receptionist_employees') }}"><i class="fas fa-file-alt"></i>Employees</a>
+                </li>
+                @endcan
+
+                {{-- Doctor Menues --}}
+                @can('isdoctor')
+                <li>
+                    <a href="{{ route('doctor_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ route('doctor_patients') }}"><i class="fas fa-file-alt"></i>Patients</a>
+                </li>
+                <li>
+                    <a href="{{ route('doctor_contactedus') }}"><i class="fas fa-file-alt"></i>Contacted Messages</a>
+                </li>
+                @endcan
+
+                {{-- Pharmacist Menues --}}
+                @can('ispharmacist')
+                <li>
+                    <a href="{{ route('pharmacist_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ route('pharmacist_medicinesStore') }}"><i class="fas fa-file-alt"></i>Medicines Store</a>
+                </li>
+                @endcan
+
+                {{-- Pathologist Menues --}}
+                @can('ispathologist')
+                <li>
+                    <a href="{{ route('pathologist_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ route('pathologist_operations_report') }}"><i class="fas fa-file-alt"></i>Operation
+                        report</a>
+                </li>
+                <li>
+                    <a href="{{ route('pathologist_birth_report') }}"><i class="fas fa-file-alt"></i>Birth Report</a>
+                </li>
+                @endcan
+
+                {{-- Radiologist Menues --}}
+                @can('isradiologist')
+                <li>
+                    <a href="{{ route('radiologist_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ route('radiologist_operations_report') }}"><i class="fas fa-file-alt"></i>Operation
+                        report</a>
+                </li>
+                <li>
+                    <a href="{{ route('radiologist_birth_report') }}"><i class="fas fa-file-alt"></i>Birth Report</a>
+                </li>
+                @endcan
+
+                {{-- Patient Menues --}}
+                @can('ispatient')
+                <li>
+                    <a href="{{ route('patient_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ route('patient_requestedAppointment') }}"><i class="fas fa-file-alt"></i>Appointment
+                        Requests</a>
+                </li>
+                @endcan
             </ul>
         </nav>
         <div id="body" class="active">
@@ -150,7 +238,7 @@
                         </li>
                     </ul>
                 </div>
-            </nav>
+            </nav> 
             <div class="content">
                 <div class="container">
                     <br><br><br>

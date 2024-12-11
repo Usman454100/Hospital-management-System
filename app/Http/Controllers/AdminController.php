@@ -21,10 +21,10 @@ class AdminController extends Controller
 
         $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt($credentials)) {
-            return redirect()->intended('admin/dashboard');
-        }
-
+        if (Auth::attempt($credentials)) 
+            {return redirect()->intended('admin_dashboard');}
+           
         return redirect('login')->with('error', 'Oppes! You have entered invalid credentials');
+       
     }
 }
