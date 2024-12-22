@@ -107,6 +107,6 @@ class Birthreport extends Component
             'BirthReports' => ModelsBirthreport::latest()->paginate(10),
             'doctors' => doctor::all(),
             'patients' => patient::all(),
-        ])->layout('admins.layouts.app');
+        ])->layout('admins.layouts.app'); 
     }
 }

@@ -56,7 +56,12 @@ Route::middleware(['auth', 'checksuperadmin'])->group(function () {
 
         Route::get('/contactedus', App\Http\Livewire\Admins\Contactedus::class)->name('contactedus');
 
-        
+
+        Route::get('/app', App\Http\Livewire\Admins\Doctorappointment::class)->name('app');
+
+        Route::get('/employeinfo', App\Http\Livewire\Admins\Employesmanager::class)->name('employeinfo');
+
+
     });
 
     // Accountant Routes

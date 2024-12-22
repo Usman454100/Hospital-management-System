@@ -21,7 +21,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @livewireStyles
 </head>
- 
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"> 
 <body class="clinic_version">
 
     <div class="wrapper">
@@ -33,9 +33,12 @@
                 <li>
                     <a href="{{ route('admin_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
                 </li>
-                {{-- <li>
-                    <a href="{{ route('appointment') }}"><i class="fas fa-home"></i> Appointment Form</a>
-                </li> --}}
+                <li>
+                    <a href="{{ route('app') }}"><i class="fas fa-file-alt"></i> Doctor Appointment</a>
+                </li>
+                <li>
+                    <a href="{{ route('employeinfo') }}"><i class="fas fa-file-alt"></i> Employe Info</a>
+                </li>
                 {{-- <li>
                     <a href="{{ route('admin_docters') }}"><i class="fas fa-file-alt"></i>Docters</a>
                 </li> --}}

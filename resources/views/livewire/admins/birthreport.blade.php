@@ -21,8 +21,8 @@
                         <div class="text-capitalize bg-dark p-2 shadow mb-3 text-center text-lg text-light rounded">
                             {{ __('Add New BirthReport') }}</div>
 
-
-                        <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-6 form-group">
                             <label for="patient">Patient</label>
                             <select name="patient" wire:model.lazy="patient" class="form-control" required>
                                 <option value="" selected>Choose Patient</option>
@@ -37,17 +37,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-
-                        <div class="form-group">
-                            <label for="Details">Details</label>
-                            <textarea name="Details" id="Details" wire:model.lazy="details" placeholder="Enter Birth Details" class="form-control"
-                                required cols="30" rows="5"></textarea>
-                        </div>
-                        @error('details')
-                            <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
-                        @enderror
-
-                        <div class="form-group">
+                        <div class="col-md-6 form-group">
                             <label for="Docter">Docter</label>
                             <select name="Docter" class="form-control" wire:model.lazy="doctor" required>
                                 <option value="" selected>Choose Doctor</option>
@@ -61,6 +51,15 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
+                        <div class="col form-group">
+                            <label for="Details">Details</label>
+                            <textarea name="Details" id="Details" wire:model.lazy="details" placeholder="Enter Birth Details" class="form-control"
+                                required cols="30" rows="5"></textarea>
+                        </div>
+                        @error('details')
+                            <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                        @enderror
+                    </div>
                         <div class="form-group">
                             <input type="submit" class="btn btn-primary" value="{{ $button_text }}">
                         </div>

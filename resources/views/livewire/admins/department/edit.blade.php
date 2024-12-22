@@ -19,7 +19,8 @@
                     <div class="text-info" wire:loading>Loading..</div>
                     <form accept-charset="utf-8" class="shadow rounded p-3" wire:submit.prevent="add_department()" enctype="multipart/form-data">
                         <div class="text-capitalize bg-dark p-2 shadow mb-3 text-center text-lg text-light rounded">EditDepartment</div>
-                        <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-6 form-group">
                             <label for="Name">Name</label>
                             <input type="text" name="Name" wire:model="name" placeholder="Enter Name"
                                 class="form-control" required />
@@ -27,7 +28,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6 form-group">
                             <label for="description">Description</label>
                             <input type="text" name="description" wire:model.lazy="descriptions"
                                 placeholder="Enter Description" class="form-control" required />
@@ -35,7 +36,7 @@
                         @error('descriptions')
                             <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                         @enderror
-                        <div class="form-group" x-data="{ isUploading: false, progress: 0 }" x-on:livewire-upload-start="isUploading = true"
+                        <div class="col-md-6 form-group" x-data="{ isUploading: false, progress: 0 }" x-on:livewire-upload-start="isUploading = true"
                             x-on:livewire-upload-finish="isUploading = false"
                             x-on:livewire-upload-error="isUploading = false"
                             x-on:livewire-upload-progress="progress = $event.detail.progress">
@@ -65,7 +66,7 @@
                             @enderror
                         </div>
 
-                        <div class="form-group">
+                        <div class="col-md-3 form-group">
                             <label for="hod">Head Of Department</label>
                             <select name="hod" wire:model.lazy="head" class="form-control" required>
                                 <option selected>Choose Head</option>
@@ -81,7 +82,7 @@
                             @enderror
                         </div>
 
-                        <div class="form-group">
+                        <div class="col-md-3 form-group">
                             <label for="block">Department Block</label>
                             <select name="block" wire:model.lazy="block" aria-placeholder="Selct Block"
                                 class="form-control" required>
@@ -97,7 +98,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-
+                    </div>
                         <div class="form-group">
                             <input type="submit" class="btn btn-primary" value="{{ $button_text }}">
                         </div>

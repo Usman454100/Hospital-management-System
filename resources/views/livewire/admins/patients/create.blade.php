@@ -20,7 +20,8 @@
                     <form accept-charset="utf-8" class="shadow rounded p-3" wire:submit.prevent="add_patient()">
                         <div class="text-capitalize bg-dark p-2 shadow mb-3 text-center text-lg text-light rounded">
                             {{ __('Add New Patient') }}</div>
-                        <div class="form-group">
+                        <div class="row">
+                        <div class="col-md-6 form-group">
                             <label for="Name">Name</label>
                             <input type="text" name="Name" wire:model.lazy="name" placeholder="Enter Name"
                                 class="form-control" />
@@ -28,7 +29,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6 form-group">
                             <label for="Email">Email</label>
                             <input type="Email" name="Email" wire:model.lazy="email" placeholder="Enter Email"
                                 class="form-control" />
@@ -36,7 +37,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-6 form-group">
                             <label for="Phone">Phone</label>
                             <input type="number" min="0" max="10000000000000" name="Phone"
                                 wire:model.lazy="phone" placeholder="Enter Phone" class="form-control" />
@@ -44,18 +45,10 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
-                            <label for="Address">Address</label>
-                            <input type="text" name="Address" wire:model.lazy="address" placeholder="Enter Address"
-                                class="form-control" />
-                            @error('address')
-                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
-                            @enderror
-                        </div>
-
-                        <div class="form-group">
+                        <div class="col-md-2 form-group">
                             <label for="Department">Gender</label>
                             <select name="Department" wire:model.lazy="gender" class="form-control">
+                                <option value="" selected>Select</option>
                                 <option value="Male" class="text-red">{{ __('Male') }}</option>
                                 <option value="Female" class="text-red">{{ __('Female') }}</option>
                             </select>
@@ -63,7 +56,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-2 form-group">
                             <label for="age">Age</label>
                             <input type="number" min="1" max="130" name="age" wire:model.lazy="age"
                                 placeholder="Enter age" class="form-control" />
@@ -71,7 +64,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-2 form-group">
                             <label for="Blood">Blood Group</label>
                             <select name="Blood" wire:model.lazy="bloodgroup" class="form-control">
                                 <option value="Null" class="text-red">Null</option>
@@ -86,7 +79,15 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group" x-data="{ isUploading: false, progress: 0 }" x-on:livewire-upload-start="isUploading = true"
+                        <div class="col-md-6 form-group">
+                            <label for="Address">Address</label>
+                            <input type="text" name="Address" wire:model.lazy="address" placeholder="Enter Address"
+                                class="form-control" />
+                            @error('address')
+                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="col-md-6 form-group" x-data="{ isUploading: false, progress: 0 }" x-on:livewire-upload-start="isUploading = true"
                             x-on:livewire-upload-finish="isUploading = false"
                             x-on:livewire-upload-error="isUploading = false"
                             x-on:livewire-upload-progress="progress = $event.detail.progress">
@@ -119,10 +120,52 @@
                                     src="{{ env('APP_URL') . 'storage/' . $edit_photo }}">
                             @endif
                         </div>
-
-                        <div class="form-group">
+                        <div class="col-md-12 form-group">
                             <input type="submit" class="btn btn-primary" value="{{ $button_text }}">
                         </div>
+                        {{-- TPA Add --}}
+                        <div class="col-md-4 form-group">
+                            <label for="TPA">TPA</label>
+                            <input type="text" name="TPA" wire:model.lazy="TPA" placeholder="Enter TPA"
+                                class="form-control" />
+                            @error('TPA')
+                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="TPA ID">TPA ID</label>
+                            <input type="text" name="TPA" wire:model.lazy="TPA ID" placeholder="Enter TPA ID"
+                                class="form-control" />
+                            @error('TPA ID')
+                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="TPA Validty">TPA Validty</label>
+                            <input type="text" name="TPA Validty" wire:model.lazy="TPA Validty" placeholder="Enter TPA Validty"
+                                class="form-control" />
+                            @error('TPA Validty')
+                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label for="TPA Validty">National Identification Number</label>
+                            <input type="text" name="TPA Validty" wire:model.lazy="TPA Validty" placeholder="Enter TPA Validty"
+                                class="form-control" />
+                            @error('TPA Validty')
+                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label for="TPA Validty">Alternate Number</label>
+                            <input type="text" name="TPA Validty" wire:model.lazy="TPA Validty" placeholder="Enter TPA Validty"
+                                class="form-control" />
+                            @error('TPA Validty')
+                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        
+                    </div>
                     </form><br>
                 </div>
             </div>

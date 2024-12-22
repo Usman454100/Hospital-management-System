@@ -2,7 +2,8 @@
     <form accept-charset="utf-8" class="shadow rounded p-3" wire:submit.prevent="add_employee()">
         <div class="text-capitalize bg-dark p-2 shadow mb-3 text-center text-lg text-light rounded">
             {{ __('Add New employee') }}</div>
-        <div class="form-group">
+    <div class="row">
+        <div class="col-md-6 form-group">
             <label for="name">Name</label>
             <input type="text" name="name" id="name" wire:model.lazy="name" placeholder="Enter Employee Name"
                 class="form-control" required cols="30" rows="5"></textarea>
@@ -11,7 +12,7 @@
             <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
         @enderror
 
-        <div class="form-group">
+        <div class="col-md-6 form-group">
             <label for="Email">Email</label>
             <input type="email" name="Email" wire:model.lazy="email" placeholder="Enter Employee Email"
                 class="form-control" required cols="30" rows="5"></textarea>
@@ -20,7 +21,7 @@
             <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
         @enderror
 
-        <div class="form-group">
+        <div class="col-md-6 form-group">
             <label for="image">Image</label>
             <input type="file" name="image" wire:model.lazy="image" class="form-control" required>
         </div>
@@ -29,7 +30,7 @@
         @enderror
 
 
-        <div class="form-group">
+        <div class="col-md-6 form-group">
             <label for="phone">Phone</label>
             <input type="number" max="1000000000000" name="phone" wire:model.lazy="phone"
                 placeholder="Enter Employee Phone" class="form-control" required cols="30"
@@ -39,7 +40,7 @@
             <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
         @enderror
 
-        <div class="form-group">
+        <div class="col-md-6 form-group">
             <label for="Address">Address</label>
             <input type="text" name="Address" wire:model.lazy="address" placeholder="Enter Employee Address"
                 class="form-control" required cols="30" rows="5"></textarea>
@@ -48,7 +49,7 @@
             <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
         @enderror
 
-        <div class="form-group">
+        <div class="col-md-3 form-group">
             <label for="Status">Status</label>
             <select name="Status" wire:model.lazy="status" class="form-control" required>
                 <option value="active">Active</option>
@@ -58,19 +59,7 @@
                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
             @enderror
         </div>
-
-        <div class="form-group">
-            <label for="Qualification">Qualification</label>
-            <input type="text" name="Qualification" wire:model.lazy="qualification"
-                placeholder="Enter Employee Qualification" class="form-control" required cols="30"
-                rows="5"></textarea>
-        </div>
-        @error('qualification')
-            <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
-        @enderror
-
-
-        <div class="form-group">
+        <div class="col-md-3 form-group">
             <label for="Job">Position</label>
             <select name="Job" wire:model.lazy="position" class="form-control" required>
                 <option value="">Choose Job</option>
@@ -82,9 +71,16 @@
                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
             @enderror
         </div>
-
-
-        <div class="form-group">
+        <div class="col-md-6 form-group">
+            <label for="Qualification">Qualification</label>
+            <input type="text" name="Qualification" wire:model.lazy="qualification"
+                placeholder="Enter Employee Qualification" class="form-control" required cols="30"
+                rows="5"></textarea>
+        </div>
+        @error('qualification')
+            <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+        @enderror
+        <div class="col-md-6 form-group">
             <label for="Salary">Salary <small class="text-sm text-success">USD</small></label>
             <input type="number" min="1" name="Salary" wire:model.lazy="salary"
                 placeholder="Enter Employee Salary" class="form-control" required cols="30"
@@ -93,16 +89,17 @@
         @error('salary')
             <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
         @enderror
-
         <center>
-            <div class="form-group">
+            <div class="col-md-2 form-group">
                 <input type="submit" class="btn btn-primary" value="Create">
             </div>
         </center>
         <center>
-            <div class="form-group">
-                <a wire:click="show_index" href="#">Cancel</a>
+            <div class="col-md-2 form-group">
+                <a wire:click="show_index" class="btn btn-secondary" href="#">Cancel</a>
             </div>
         </center>
+    </div>
+
     </form><br>
 </div>

@@ -20,7 +20,8 @@
                     <form accept-charset="utf-8" class="shadow rounded p-3" wire:submit.prevent="add_room()">
                         <div class="text-capitalize bg-dark p-2 shadow mb-3 text-center text-lg text-light rounded">
                             {{ __('Edit Room') }}</div>
-                        <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-4 form-group">
                             <label for="department">Department</label>
                             <select name="department" wire:model.lazy="department" class="form-control" required>
                                 <option selected value="">Choose Department</option>
@@ -35,7 +36,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-4 form-group">
                             <label for="type">Room Type</label>
                             <select required wire:model.lazy="type" class="form-control" name="type"
                                 id="">
@@ -49,7 +50,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="form-group">
+                        <div class="col-md-4 form-group">
                             <label for="status">Status</label>
                             <select required wire:model.lazy="status" class="form-control" name="status"
                                 id="">
@@ -62,6 +63,7 @@
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
+                    </div>
                         <div class="form-group">
                             <input type="submit" class="btn btn-primary" value="Save">
                         </div>

@@ -2,9 +2,9 @@
 
 namespace App\Http\Livewire\Admins;
 
+use Livewire\Component;
 use App\Models\doctor;
 use App\Models\employee;
-use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
@@ -90,7 +90,7 @@ class Employees extends Component
             "position" => $this->position,
             "status" => $this->status,
             "image" => $image
-        ]);
+        ]);  
 
         if ($this->position == "doctor") {
             doctor::create([
