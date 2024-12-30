@@ -34,5 +34,18 @@ class employemanager extends Model
             'basic_salary',
             'contract_type',
             'work_shift_hours',
+            'casual_leave',
+            'annual_leave',
+            'sick_leave',
+            'maternity_leave',
+            'paternity_leave',
+            'account_title',
+            'bank_account',
+            'bank_name',
+            'branch_code',
+            'bank_branch',
+            'resume_file',
+            'resignation_letter',
+            'joining_letter'
     ];
 }

@@ -34,10 +34,16 @@
                     <a href="{{ route('admin_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
                 </li>
                 <li>
-                    <a href="{{ route('app') }}"><i class="fas fa-file-alt"></i> Doctor Appointment</a>
+                    <a href="{{ route('attendence') }}"><i class="fas fa-file-alt"></i> Attendence</a>
                 </li>
                 <li>
-                    <a href="{{ route('employeinfo') }}"><i class="fas fa-file-alt"></i> Employe Info</a>
+                    <a href="{{ route('staffattendance') }}"><i class="fas fa-file-alt"></i>Read Attendence</a>
+                </li>
+                <li>
+                    <a href="{{ route('employeinfo') }}"><i class="fas fa-file-alt"></i>HRM</a>
+                </li>
+                <li>
+                    <a href="{{ route('app') }}"><i class="fas fa-file-alt"></i> Doctor Appointment</a>
                 </li>
                 {{-- <li>
                     <a href="{{ route('admin_docters') }}"><i class="fas fa-file-alt"></i>Docters</a>
@@ -128,6 +134,9 @@
                 <li>
                     <a href="{{ route('doctor_contactedus') }}"><i class="fas fa-file-alt"></i>Contacted Messages</a>
                 </li>
+                <li>
+                    <a href="{{ route('changepassword') }}"><i class="fas fa-file-alt"></i> Change Password</a>
+                </li>
                 @endcan
 
                 {{-- Pharmacist Menues --}}
@@ -178,15 +187,16 @@
                         Requests</a>
                 </li>
                 @endcan
-            </ul>
+            </ul> 
         </nav>
         <div id="body" class="active">
             <nav class="navbar navbar-expand-lg fixed-top navbar-white bg-white">
                 <button type="button" id="sidebarCollapse" class="btn btn-light"><i
                         class="fas fa-bars"></i><span></span></button>
+                        <h3 class="ml-3 text-info">Hospital Management System</h3>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="nav navbar-nav ml-auto">
-                        <li class="nav-item dropdown">
+                        {{-- <li class="nav-item dropdown">
                             <div class="nav-dropdown">
                                 <a href="" class="nav-item nav-link dropdown-toggle text-secondary"
                                     data-toggle="dropdown"><i class="fas fa-link"></i> <span>Quick Access</span> <i
@@ -209,7 +219,7 @@
                                     </ul>
                                 </div>
                             </div>
-                        </li>
+                        </li> --}}
                         <li class="nav-item dropdown">
                             <div class="nav-dropdown">
                                 <a href="" class="nav-item nav-link dropdown-toggle text-secondary"
@@ -218,14 +228,51 @@
                                         class="fas fa-caret-down"></i></a>
                                 <div class="dropdown-menu dropdown-menu-right nav-link-menu">
                                     <ul class="nav-list">
-                                        <li><a href="" class="dropdown-item"><i
-                                                    class="fas fa-address-card"></i>
-                                                Profile</a></li>
+                                        @can('isadmin')
+                                        <li><a href="{{ route('changepassword') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
+                                        @can('isreceptionist')
+                                        <li><a href="{{ route('changepassword_receptionist') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
+                                        @can('isaccountant')
+                                        <li><a href="{{ route('changepassword_accountant') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
+                                        @can('isdoctor')
+                                        <li><a href="{{ route('changepassword_doctor') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
+                                        @can('ispharmacist')
+                                        <li><a href="{{ route('changepassword_pharmacist') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
+                                        @can('ispathologist')
+                                        <li><a href="{{ route('changepassword_pathologist') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
+                                        @can('isradiologist')
+                                        <li><a href="{{ route('changepassword_radiologist') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
+                                        @can('ispatient')
+                                        <li><a href="{{ route('changepassword_patient') }}" class="dropdown-item"><i
+                                            class="fas fa-address-card"></i> Change Password</a>
+                                        </li>
+                                        @endcan
                                         <li><a href="" class="dropdown-item"><i class="fas fa-envelope"></i>
                                                 Messages</a></li>
-                                        <li><a href="" class="dropdown-item"><i class="fas fa-cog"></i>
+                                        {{-- <li><a href="" class="dropdown-item"><i class="fas fa-cog"></i>
                                                 Settings</a>
-                                        </li>
+                                        </li> --}}
                                         <div class="dropdown-divider"></div>
                                         <li>
                                             <form method="POST" action="{{ route('logout') }}">

@@ -20,5 +20,10 @@ class employee extends Model
         "status",
         "image",
     ];
+    public function attendances()
+{
+    return $this->hasMany(EmployeeAttendance::class);
+}
+
 
 }

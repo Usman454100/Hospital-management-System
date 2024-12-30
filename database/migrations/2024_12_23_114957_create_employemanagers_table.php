@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateEmployemanagersTable extends Migration
 {
-    /** 
+    /**
      * Run the migrations.
      *
      * @return void
@@ -36,10 +36,27 @@ class CreateEmployemanagersTable extends Migration
         $table->string('specialization')->nullable();
         $table->text('note')->nullable();
         $table->string('cnic_no')->unique();
+        //Payroll
         $table->decimal('basic_salary', 10, 2);
         $table->enum('contract_type', ['Permanent', 'Probation']);
         $table->integer('work_shift_hours');
-        $table->timestamps();
+        //Leaves Count
+        $table->string('casual_leave');
+        $table->string('annual_leave');
+        $table->string('sick_leave');
+        $table->string('maternity_leave');
+        $table->string('paternity_leave');
+        //Bank Account Details
+        $table->string('account_title');
+        $table->string('bank_account');
+        $table->string('bank_name');
+        $table->string('branch_code');
+        $table->string('bank_branch');
+        //Upload Files
+        $table->string('resume_file');
+        $table->string('resignation_letter');
+        $table->string('joining_letter');
+            $table->timestamps();
         });
     }
 

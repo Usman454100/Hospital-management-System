@@ -35,9 +35,7 @@ class AppServiceProvider extends ServiceProvider
 
         // This Content Is Hide For Accountant And Show Another
         Gate::define('isadmin', function(User $user){
-            if( $user->role->name === 'admin'
-                ){
-
+            if( $user->role->name === 'admin'){
                 return true;
             }else{
                 return false;
