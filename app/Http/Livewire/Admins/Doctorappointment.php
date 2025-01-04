@@ -4,7 +4,7 @@ namespace App\Http\Livewire\Admins;
 
 use Livewire\Component;
 use App\Models\doctorappointments;
-use App\Models\doctor;
+use App\Models\employee;
 use Livewire\WithPagination;
 class Doctorappointment extends Component
 {
@@ -22,8 +22,8 @@ class Doctorappointment extends Component
     public function render()
     {
         return view('livewire.admins.doctorappointment',[
-            'doctors' => doctor::all(),
-            'appointment' => doctorappointments::all(),
+            'employees' => employee::where('position','doctor')->get(),
+            'appointment' => doctorappointments::with('employee')->get(),
         ])->layout('admins.layouts.app');
     }
     public function makeappointment()

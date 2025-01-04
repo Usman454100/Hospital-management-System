@@ -43,7 +43,7 @@ class Employeattendence extends Component
         $this->employees = $employeesQuery->get()->map(function ($employee) {
             return [
                 'id' => $employee->id,
-                'name' => $employee->name,
+                'first_name' => $employee->first_name,
                 'position' => $employee->position,
                 'status' => 'present', // Default status
                 'entry_time' => '09:00', // Default entry time
@@ -69,7 +69,7 @@ class Employeattendence extends Component
             $attendance = EmployeeAttendance::where('employee_id', $employee['id'])
                 ->where('attendance_date', $this->attendanceDate)
                 ->first();
-
+ 
             if ($attendance) {
                 // Update employee data with attendance info
                 $employee['status'] = $attendance->status;

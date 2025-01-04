@@ -41,8 +41,8 @@
                             @forelse ($attendance as $row)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $row->employee->name }}</td>
-                                    <td>{{ $row->employee->position }}</td>
+                                    <td>{{ $row->employee->first_name ?? 'N/A' }}</td>
+                                    <td>{{ $row->employee->position ?? 'N/A' }}</td>
                                     <td>{{ $row->status }}</td>
                                     <td>{{ \Carbon\Carbon::parse($row->entry_time)->format('g:i A') }}</td>
                                     <td>{{ \Carbon\Carbon::parse($row->exit_time)->format('g:i A') }}</td>

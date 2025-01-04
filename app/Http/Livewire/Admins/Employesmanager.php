@@ -8,25 +8,18 @@ use App\Models\employemanager;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Storage;
 class Employesmanager extends Component
-{
+{ 
     use WithFileUploads;// For photo upload
     public $check = true;
-    public $role,$department,$specialist,$first_name, $last_name,  $father_name, 
-           $gender, $marital_status, $blood_group,$date_of_birth,$date_of_joining,
-           $phone, $emergency_contact, $email, $photo, $current_address, $qualification,
-           $work_experience, $specialization, $note, $cnic_no, $basic_salary, $contract_type,
-           $work_shift_hours, $e_id,$casual_leave,$annual_leave,$sick_leave,$maternity_leave,
-           $paternity_leave,$account_title,$bank_account,$bank_name,$branch_code,$bank_branch,
-           $resume_file,$resignation_letter,$joining_letter;
+    public $role,$department,$specialist,$first_name, $last_name,  $father_name, $gender, $marital_status, $blood_group, $date_of_birth, $date_of_joining,
+           $phone, $emergency_contact, $email, $photo, $current_address, $qualification,$work_experience, $specialization, $note, $cnic_no, $basic_salary,
+           $contract_type,$work_shift_hours, $e_id,$casual_leave,$annual_leave,$sick_leave,$maternity_leave,$paternity_leave,$account_title,$bank_account,
+           $bank_name,$branch_code,$bank_branch, $resume_file,$resignation_letter,$joining_letter;
            //Create A TABs
            public $_page;
            public $_filter;
            public $selectedFilter;
            public $editMode = false; //Update Condition
-
-
-
-
            //For Create A Tab
            public function mount()
            {
@@ -45,10 +38,6 @@ class Employesmanager extends Component
            {
                $this->check = false;
            }
-
-
-
-
            //Validation Rules
            protected function rules()
            {
@@ -92,10 +81,6 @@ class Employesmanager extends Component
             'joining_letter'   => 'nullable|file|max:2048',
                ];
            }
-
-
-
-
           // Show All Data
           public function render()
           {      
@@ -114,9 +99,6 @@ class Employesmanager extends Component
 
             }  
             }
-
-
-
     //Save Data in DB
         public function saveinfo()
     {
@@ -139,10 +121,6 @@ class Employesmanager extends Component
     $this->resetfilter();
     $this->check = true;
     }
-
-
-
-
    //Reset All input Fields
     public function resetfilter()
     {
@@ -156,9 +134,6 @@ class Employesmanager extends Component
             'resume_file','resignation_letter','joining_letter'
         ]);
     }
-
-
-
     //Delete Data From DB
     public function delete($id)
     {
@@ -192,9 +167,6 @@ class Employesmanager extends Component
             session()->flash('error', 'Employee not found.');
         }
     }
-    
-
-
    //Edit Data to Show Data In Input Fields
     public function edit($id)
     {
@@ -240,17 +212,13 @@ class Employesmanager extends Component
            //Save And Update Condition
            $this->editMode = true;
     }
-
-
     //Update Data in DB
     public function updateinfo()
     {
         // Validate the incoming data
         $validation = $this->validate();
-    
         // Find the employee record
         $employee = employemanager::findOrFail($this->e_id);
-    
         // Delete existing files if a new file is uploaded
         if ($this->photo && $employee->photo) {
             Storage::disk('public')->delete($employee->photo);
@@ -264,13 +232,11 @@ class Employesmanager extends Component
         if ($this->joining_letter && $employee->joining_letter) {
             Storage::disk('public')->delete($employee->joining_letter);
         }
-    
         // Store new files and update paths
         $photoPath = $this->photo ? $this->photo->store('photos', 'public') : $employee->photo;
         $resumePath = $this->resume_file ? $this->resume_file->store('resumes', 'public') : $employee->resume_file;
         $resignationPath = $this->resignation_letter ? $this->resignation_letter->store('resignations', 'public') : $employee->resignation_letter;
         $joiningPath = $this->joining_letter ? $this->joining_letter->store('joining_letters', 'public') : $employee->joining_letter;
-    
         // Update the database record
         $employee->update(array_merge($validation, [
             'photo' => $photoPath,
@@ -278,14 +244,11 @@ class Employesmanager extends Component
             'resignation_letter' => $resignationPath,
             'joining_letter' => $joiningPath,
         ]));
-    
         // Provide feedback to the user
         session()->flash('message', 'Employee Updated Successfully.');
-    
         // Reset component state
         $this->resetfilter();
         $this->editMode = false;
         $this->check = true;
     }
-    
 }

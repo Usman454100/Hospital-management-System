@@ -123,7 +123,7 @@ class Operationreport extends Component
     {
         if ($this->_page == "index") {
             return view('livewire.admins.operationreport.index', [
-                'reports' => ModelsOperationreport::latest()->paginate(10),
+                'reports' => ModelsOperationreport::with('doctor')->latest()->paginate(10),
             ])->layout('admins.layouts.app');
         } elseif ($this->_page == "create") {
             return view('livewire.admins.operationreport.create', [

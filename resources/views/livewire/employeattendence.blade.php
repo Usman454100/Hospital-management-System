@@ -52,7 +52,7 @@
                         @forelse ($employees as $index => $employee)
                             <tr>
                                 <td style="font-size:14px">{{ $employee['id'] }}</td>
-                                <td style="width: 13%;font-size:14px">{{ $employee['name'] }}</td>
+                                <td style="width: 13%;font-size:14px">{{ $employee['first_name'] }}</td>
                                 <td style="font-size:14px">{{ ucfirst($employee['position']) }}</td>
                                 <td style="font-size:13px">
                                     @foreach (['present', 'absent', 'halfday', 'late', 'holiday', 'halfday_second_shift'] as $status)

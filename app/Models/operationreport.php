@@ -23,6 +23,6 @@ class operationreport extends Model
 
     public function doctor()
     {
-        return $this->belongsTo(doctor::class);
+        return $this->belongsTo(employee::class);
     }
 }

@@ -33,70 +33,95 @@
                 <li>
                     <a href="{{ route('admin_dashboard') }}"><i class="fas fa-home"></i> Dashboard</a>
                 </li>
+                {{-- DropDown Menu --}}
+                <li class="nav-item ml-1">
+                    <a class="nav-link collapsed text-truncate" href="#submenu1" data-toggle="collapse" data-target="#submenu1"><i class="fa fa-file-alt"></i>  Reports</a>
+                    <div class="collapse" id="submenu1" aria-expanded="false">
+                        <ul class="flex-column pl-2 nav">
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('staffattendance') }}"><i class="fas fa-file-alt"></i> <span>Read Attendance</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('admin_operations_report') }}"><i class="fas fa-file-alt"></i> <span>Operation Report</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('admin_birth_report') }}"><i class="fas fa-file-alt"></i> <span>Birth Report</span></a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li> 
+                    <a href="{{ route('employees') }}"><i class="fas fa-file-alt"></i>Employees</a>
+                </li>
                 <li>
                     <a href="{{ route('attendence') }}"><i class="fas fa-file-alt"></i> Attendence</a>
                 </li>
-                <li>
+                <li> 
+                    <a href="{{ route('doctoravailable') }}"><i class="fas fa-file-alt"></i>Doctor Profile</a>
+                </li>
+                {{-- <li>
                     <a href="{{ route('staffattendance') }}"><i class="fas fa-file-alt"></i>Read Attendence</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('employeinfo') }}"><i class="fas fa-file-alt"></i>HRM</a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ route('app') }}"><i class="fas fa-file-alt"></i> Doctor Appointment</a>
                 </li>
                 {{-- <li>
                     <a href="{{ route('admin_docters') }}"><i class="fas fa-file-alt"></i>Docters</a>
                 </li> --}}
-                <li>
+                {{-- <li>
                     <a href="{{ route('admin_operations_report') }}"><i class="fas fa-file-alt"></i>Operation
                         report</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('admin_birth_report') }}"><i class="fas fa-file-alt"></i>Birth Report</a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ route('admin_patients') }}"><i class="fas fa-file-alt"></i>Patients</a>
                 </li>
                 {{-- <li>
                     <a href="{{ route('nurses') }}"><i class="fas fa-file-alt"></i>Nurses</a>
                 </li>--}}
-                <li> 
-                    <a href="{{ route('employees') }}"><i class="fas fa-file-alt"></i>Employees</a>
-                </li>
-                <li>
+                {{-- <li>
                     <a href="{{ route('departments') }}"><i class="fas fa-file-alt"></i>Department</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('Rooms') }}"><i class="fas fa-file-alt"></i>Rooms</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('patients_beds') }}"><i class="fas fa-file-alt"></i>Beds</a>
-                </li>
+                </li> --}}
                 <li>
                     <a href="{{ route('patient_bills') }}"><i class="fas fa-file-alt"></i>Bills</a>
                 </li>
                 <li>
                     <a href="{{ route('medicinesStore') }}"><i class="fas fa-file-alt"></i>Medicines Store</a>
                 </li>
-                <li>
+                {{-- <li>
                     <a href="{{ route('hods') }}"><i class="fas fa-file-alt"></i>HOD's</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('blocks') }}"><i class="fas fa-file-alt"></i>Blocks</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('requestedAppointment') }}"><i class="fas fa-file-alt"></i>Appointment
                         Requests</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('subscibers') }}"><i class="fas fa-file-alt"></i>Subscribers</a>
                 </li>
                 <li>
                     <a href="{{ route('contactedus') }}"><i class="fas fa-file-alt"></i>Contacted Messages</a>
-                </li>
-                <li>
+                </li> --}}
+                {{-- <li>
                     <a href="{{ route('admin_settings') }}"><i class="fas fa-cog"></i>Settings</a>
+                </li> --}}
+                <li class="nav-item">
+                    <a class="nav-link collapsed text-truncate" href="{{ route('admin_settings') }}" data-toggle="collapse" data-target="#submenu2"><i class="fas fa-cog"></i> Settings</a></a>
+                    <div class="collapse" id="submenu2" aria-expanded="false">
+                        <ul class="flex-column pl-2 nav">
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('patients_beds') }}"><span><i class="fas fa-file-alt"></i> Beds</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('Rooms') }}"><span><i class="fas fa-file-alt"></i> Rooms</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('blocks') }}"><span><i class="fas fa-file-alt"></i> Blocks</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('departments') }}"><span><i class="fas fa-file-alt"></i> Departments</span></a></li>
+                        </ul>
+                    </div>
                 </li>
                 @endcan
 

@@ -15,7 +15,7 @@ class CreateEmployemanagersTable extends Migration
     {
         Schema::create('employemanagers', function (Blueprint $table) {
         $table->id();
-        $table->string('role');
+        $table->enum("position", ["nurse", "doctor", "accountant", "pharmacist", "receptionist", "cleaner", "security", "other"]);
         $table->string('department');
         $table->string('specialist');
         $table->string('first_name');

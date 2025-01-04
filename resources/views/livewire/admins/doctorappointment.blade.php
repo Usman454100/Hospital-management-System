@@ -6,7 +6,7 @@
                 <div class="card">
                     <div class="card-header bg-dark text-white text-center">
                         <h5>Make Appointment</h5>
-                    </div>
+                    </div> 
                     <div class="card-body">
                             <form wire:submit.prevent="{{ $editMode ? 'updateappointment' : 'makeappointment' }}">
                             <div class="row">
@@ -36,8 +36,9 @@
                             </div>
                             <div class="col-md-6 form-group">
                                 <select wire:model="doctor_id" class="form-control" required>
-                                    @forelse ($doctors as $doctor)
-                                        <option value="{{ $doctor->id }}">{{ $doctor->employ->name }} - {{ $doctor->employ->qualification }}</option>
+                                    <option value="" seletced>Select Doctor</option>
+                                    @forelse ($employees as $row)
+                                        <option value="{{ $row->id }}">Dr. {{ $row->first_name }} {{ $row->last_name }} - {{ $row->specialist }}</option>
                                     @empty
                                         <option value="">No Doctor Found!</option>
                                     @endforelse
@@ -81,14 +82,14 @@
                                         <th>Message</th>
                                         <th>Action</th>
                                     </tr>
-                                    @forelse ($appointment as $app)
+                                    @forelse ($appointment as $employees => $app)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $app->name }}</td>
                                             <td>{{ $app->email }}</td>
                                             <td>{{ $app->address }}</td>
-                                            <td>{{ $app->phone }}</td>
-                                            <td>{{ $app->doctor->employ->name }}  {{ $app->doctor->employ->qualification }}</td>
+                                            <td>{{ $app->phone }}</td> 
+                                            <td>{{ $app->name ?? 'Not Assigned' }}</td>
                                             <td>{{ $app->time }}</td>
                                             <td>{{ $app->message }}</td>
                                             <td><button title="delete request" onclick="return confirm('Are You Sure ?')"

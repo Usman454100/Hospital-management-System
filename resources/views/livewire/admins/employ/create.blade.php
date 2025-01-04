@@ -8,7 +8,7 @@
             <input type="text" name="name" id="name" wire:model.lazy="name" placeholder="Enter Employee Name"
                 class="form-control" required cols="30" rows="5"></textarea>
         </div>
-        @error('name')
+        @error('name') 
             <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
         @enderror
 

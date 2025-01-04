@@ -17,8 +17,8 @@ class doctorappointments extends Model
         'message',
         'time'
     ];
-    public function doctor()
+    public function employee()
     {
-        return $this->belongsTo(doctor::class);
+        return $this->belongsTo(employee::class);
     }
 }

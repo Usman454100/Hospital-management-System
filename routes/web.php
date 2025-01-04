@@ -51,6 +51,7 @@ Route::middleware(['auth', 'checksuperadmin'])->group(function () {
         Route::get('/changepassword', App\Http\Livewire\Changepassword::class)->name('changepassword');
         Route::get('/attendence', App\Http\Livewire\Employeattendence::class)->name('attendence');
         Route::get('/staffattendance', App\Http\Livewire\Staffattendance::class)->name('staffattendance');
+        Route::get('/doctoravailable', App\Http\Livewire\Admins\Doctoravailable::class)->name('doctoravailable');
     });
 
 
