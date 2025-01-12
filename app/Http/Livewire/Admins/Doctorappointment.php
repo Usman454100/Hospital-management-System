@@ -3,105 +3,170 @@
 namespace App\Http\Livewire\Admins;
 
 use Livewire\Component;
-use App\Models\doctorappointments;
-use App\Models\employee;
+use App\Models\doctorappointments; 
+use App\Models\doctoravailabilty;
 use Livewire\WithPagination;
 class Doctorappointment extends Component
 {
     use WithPagination;
-    public $doctorappointments;
-    public $a_id;
-    public $name;
-    public $email;
-    public $phone;
-    public $doctor_id;
-    public $message;
-    public $address;
-    public $time;
-    public $editMode = false;
+    public $patient_name, $email, $phone, $address, $cnic, $age, $doctor_id, $fee, $shift, $slot, $payment_mode, $message;
+    public $doctors = [];
+    public $slots = [];
+    public $searchKey;
+    public $showModal = false; // Control modal visibility
+    public $appointmentData = []; // Store data for the popup
+    public $appointments = []; // Store searched appointments
+    public $heldAppointments = []; // Store held appointments
+    public $showHeldHistory = false; // Control held history visibility
+
+    public function mount()
+    {
+        $this->doctors = doctoravailabilty::all();
+        $this->heldAppointments = session('held_appointments', []); // Load held appointments from session
+    }
+
+    public function updatedDoctorId($value)
+    {
+        $this->updateDoctorDetails($value);
+    }
+
+    public function updateDoctorDetails($doctorId)
+    {
+        $doctor = doctoravailabilty::find($doctorId);
+        $this->fee = $doctor->amount ?? null;
+        $this->shift = $doctor->shift ?? null;
+        $this->slots = $this->generateSlots($doctor->schedule ?? null);
+    }
+    private function generateSlots($scheduleJson)
+    {
+    $slots = [];
+    if ($scheduleJson) {
+        $schedule = json_decode($scheduleJson, true);
+        foreach ($schedule as $day => $times) { 
+            foreach ($times as $time) {
+                $from = $this->convertTo12HourFormat($time['from']);
+                $to = $this->convertTo12HourFormat($time['to']);
+                $slots[] = "{$day} : {$from}  -  {$to}";
+            }
+        }
+    }
+    return $slots;
+}
+
+private function convertTo12HourFormat($time)
+{
+    $timeObject = new \DateTime($time);
+    return $timeObject->format('h:i A'); // Formats to 12-hour with AM/PM
+}
+
+
+public function hold()
+{
+    $data = $this->validateData();
+    $heldAppointments = session()->get('held_appointments', []);
+    $heldAppointments[] = $data;
+    session()->put('held_appointments', $heldAppointments);
+
+    $this->heldAppointments = $heldAppointments; // Update local variable
+    session()->flash('message', 'Appointment Held Successfully.');
+    $this->resetForm();
+}
+
+
+    public function save()
+    {
+        $this->appointmentData = doctorappointments::create($this->validateData());
+        $this->showModal = true;
+        session()->flash('message', 'Appointment Saved Successfully.');
+        $this->resetForm();
+    }
+    public function toggleHeldHistory()
+    {
+        $this->showHeldHistory = !$this->showHeldHistory;
+    }
+    public function selectHeldAppointment($index)
+    {
+        $appointment = $this->heldAppointments[$index] ?? null; 
+
+        if ($appointment) {
+            $this->fill($appointment);
+            $this->updateDoctorDetails($this->doctor_id);
+            unset($this->heldAppointments[$index]);
+            session()->put('held_appointments', $this->heldAppointments);
+        }
+    }
+
+    public function search()
+    {
+        // Check session data first
+        if (session()->has('appointment_data') && empty($this->searchKey)) {
+            $this->fill(session()->get('appointment_data'));
+            return;
+        }
+
+        // Otherwise, search in the database
+        $this->appointments = doctorappointments::where('cnic', $this->searchKey)
+            ->orWhere('email', $this->searchKey)
+            ->orWhere('phone', $this->searchKey)
+            ->get();
+
+        if ($this->appointments) {
+            $this->fill($this->appointments->toArray());
+            $this->updateDoctorDetails($this->doctor_id); // Load slots for the doctor
+        } else {
+            session()->flash('alert','No Data Availlable.');
+            $this->resetForm();
+        }
+    }
+    public function fillAppointmentDetails($id)
+{
+    $appointment = doctorappointments::find($id);
+
+    if ($appointment) {
+        $this->patient_name = $appointment->patient_name;
+        $this->email = $appointment->email;
+        $this->phone = $appointment->phone;
+        $this->address = $appointment->address;
+        $this->cnic = $appointment->cnic;
+        $this->age = $appointment->age;
+        $this->doctor_id = $appointment->doctor_id;
+        $this->fee = $appointment->fee;
+        $this->shift = $appointment->shift;
+        $this->slot = $appointment->slot;
+        $this->payment_mode = $appointment->payment_mode;
+        $this->message = $appointment->message;
+
+        $this->updateDoctorDetails($this->doctor_id);
+    } else {
+        session()->flash('alert', 'Appointment not found.');
+    }
+}
+
+
+    private function validateData()
+    {
+        return $this->validate([
+            'patient_name' => 'required|string|max:255',
+            'email' => 'required|email',
+            'phone' => 'required|string',
+            'address' => 'required|string',
+            'cnic' => 'required|string|max:15',
+            'age' => 'required|integer|min:1',
+            'doctor_id' => 'required|exists:employees,id',
+            'shift' => 'required|string',
+            'slot' => 'required|string',
+            'fee' => 'required|numeric',
+            'payment_mode' => 'required|string',
+            'message' => 'nullable|string',
+        ]);
+    }
+
+    private function resetForm()
+    {
+        $this->reset(['patient_name', 'email', 'phone', 'address', 'cnic', 'age', 'doctor_id', 'fee', 'shift', 'slot', 'payment_mode', 'message']);
+    }
     public function render()
     {
-        return view('livewire.admins.doctorappointment',[
-            'employees' => employee::where('position','doctor')->get(),
-            'appointment' => doctorappointments::with('employee')->get(),
-        ])->layout('admins.layouts.app');
-    }
-    public function makeappointment()
-    {
-        $this->validate([
-            "name" => "required",
-            "email" => "required",
-            "phone" => "required",
-            "doctor_id" => "required",
-            "message" => "required",
-            "address" => "required",
-            "time" => "required",
-        ]);
-
-        $app = new doctorappointments();
-        $app->name = $this->name;
-        $app->email = $this->email;
-        $app->phone = $this->phone;
-        $app->address = $this->address;
-        $app->doctor_id = $this->doctor_id;
-        $app->time = $this->time;
-        $app->message = $this->message;
-        $app->save();
-        session()->flash('success','Congratulation! Your Appointment Submitted Successfully.');
-        $this->resetfilters();
-    }
-    public function resetfilters()
-    {
-        $this->reset(
-            $this->name = 'name',
-            $this->email = 'email',
-            $this->address = 'address',
-            $this->phone = 'phone',
-            $this->time = 'time',
-            $this->doctor_id = 'doctor_id',
-            $this->message = 'message',
-        );
-    }
-    public function delete($id)
-    {
-        $doctorappointments = doctorappointments::find($id)->delete();
-        session()->flash('success','Appointment Deleted Successfully.');
-    }
-    public function edit($id)
-    {
-        $this->a_id = $id;
-        $app = doctorappointments::find($id);
-        $this->name = $app->name;
-        $this->email = $app->email;
-        $this->phone = $app->phone;
-        $this->address = $app->address;
-        $this->doctor_id = $app->doctor_id;
-        $this->time = $app->time;
-        $this->message = $app->message;
-        $this->editMode = true;
-    }
-    public function updateappointment()
-    {
-        $this->validate([
-            "name" => "required",
-            "email" => "required",
-            "phone" => "required",
-            "doctor_id" => "required",
-            "message" => "required",
-            "address" => "required",
-            "time" => "required",
-        ]);
-        $app = doctorappointments::find($this->a_id);
-        $app->name = $this->name;
-        $app->email = $this->email;
-        $app->phone = $this->phone;
-        $app->address = $this->address;
-        $app->doctor_id = $this->doctor_id;
-        $app->time = $this->time;
-        $app->message = $this->message;
-        $app->save();
-        session()->flash('success','Congratulation! Your Appointment Updated Successfully.');
-        $this->resetfilters();
-        $this->editMode = false;
+        return view('livewire.admins.doctorappointment')->layout('admins.layouts.app');
     }
 }

@@ -9,16 +9,12 @@ class doctorappointments extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'address',
-        'doctor_id',
-        'message',
-        'time'
+        'patient_name', 'email', 'phone', 'address', 'cnic', 'age', 'doctor_id',
+        'fee', 'shift', 'slot', 'payment_mode', 'message',
     ];
-    public function employee()
+    public function doctor()
     {
-        return $this->belongsTo(employee::class);
+        return $this->belongsTo(doctoravailabilty::class, 'doctor_id');
     }
+    
 }

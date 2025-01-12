@@ -15,13 +15,18 @@ class CreateDoctorappointmentsTable extends Migration
     {
         Schema::create('doctorappointments', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 150)->default('text');
-            $table->string('email', 150)->nullable()->default('text');
-            $table->string('phone', 13);
-            $table->string('address', 150);
-            $table->foreignId("doctor_id")->constrained()->cascadeOnDelete();
-            $table->string('message', 600)->default('text');
-            $table->timestamp('time')->nullable(); 
+            $table->string('patient_name');
+            $table->string('email');
+            $table->string('phone');
+            $table->string('address');
+            $table->string('cnic');
+            $table->integer('age');
+            $table->foreignId('doctor_id')->constrained('doctoravailabilties')->onDelete('cascade');
+            $table->string('shift');
+            $table->string('slot');
+            $table->decimal('fee', 8, 2);
+            $table->string('payment_mode');
+            $table->text('message')->nullable();
             $table->timestamps();
         });
     }

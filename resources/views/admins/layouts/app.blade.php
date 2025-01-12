@@ -38,7 +38,7 @@
                     <a class="nav-link collapsed text-truncate" href="#submenu1" data-toggle="collapse" data-target="#submenu1"><i class="fa fa-file-alt"></i>  Reports</a>
                     <div class="collapse" id="submenu1" aria-expanded="false">
                         <ul class="flex-column pl-2 nav">
-                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('staffattendance') }}"><i class="fas fa-file-alt"></i> <span>Read Attendance</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('staffattendance') }}"><i class="fas fa-file-alt"></i> <span>Attendance Report</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('admin_operations_report') }}"><i class="fas fa-file-alt"></i> <span>Operation Report</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('admin_birth_report') }}"><i class="fas fa-file-alt"></i> <span>Birth Report</span></a></li>
                         </ul>

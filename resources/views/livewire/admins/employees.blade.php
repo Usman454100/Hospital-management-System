@@ -3,10 +3,10 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col">
-                <h3 class="text-info">{{ env('APP_NAME') }} HRM</h3>
+                {{-- <h3 class="text-info">{{ env('APP_NAME') }} HRM</h3> --}}
                 <div class="card">
-                    <div class="card-header bg-dark text-white text-center">
-                        <h5>{{ $editMode ? 'Update' : 'Create' }} HRM</h5> 
+                    <div class="card-header text-info text-center">
+                        <h5>{{ $editMode ? 'Update' : 'Create' }} Human Resource Management System</h5> 
                     </div>
                     <div class="card-body">
                             <form wire:submit.prevent="{{ $editMode ? 'updateinfo()' : 'saveinfo()' }}"> 
@@ -266,14 +266,14 @@
                     <div class="col"> 
                         <h3 class="text-info">{{ env('APP_NAME') }} HRM</h3>
                         <div class="card">
-                            <div class="card-header bg-dark text-white text-center">
+                            <div class="card-header text-center">
                                 {{-- Show Position In tab --}}
                         <div class="text-start my-2">
                             <button type="button" wire:click="set_filter('all')"
-                            class="btn {{ $selectedFilter === 'all' ? 'btn-outline-primary' : 'btn-outline-light' }} btn-sm mr-2">All</button>
+                            class="btn {{ $selectedFilter === 'all' ? 'btn-info' : 'btn-outline-info' }} btn-sm mr-2">All</button>
                         @foreach ($positions as $filter)
                             <button type="button" wire:click="set_filter('{{ $filter }}')"
-                            class="btn {{ $selectedFilter === $filter ? 'btn-outline-primary' : 'btn-outline-light' }} btn-sm mr-2">{{ ($filter) }}</button>
+                            class="btn {{ $selectedFilter === $filter ? 'btn-info' : 'btn-outline-info' }} btn-sm mr-2">{{ ($filter) }}</button>
                         @endforeach
                         <div onclick="@this.call('true'); @this.call('resetfilter')" class="btn btn-primary btn-sm">Add New</div>
                         </div>
@@ -292,41 +292,9 @@
                                         <th>ID</th>
                                         <th>Position</th>
                                         <th>Photo</th>
-                                        <th>Department</th>
-                                        <th>First Name</th>
-                                        <th>Last Name</th>
-                                        <th>E-Mail</th>
+                                        <th>Name</th>
                                         <th>Father Name</th>
-                                        <th>Gender</th>
-                                        <th>Marital Status</th>
-                                        <th>Blood Group</th>
-                                        <th>DOB</th>
-                                        <th>DOJ</th>
-                                        <th>Phone</th>
-                                        <th>Emergency Contact</th>
-                                        <th>Specialist</th>
-                                        <th>Current Address</th>
-                                        <th>Qualification</th>
-                                        <th>Work Experience</th>
-                                        <th>Specialization</th>
-                                        <th>Note</th>
-                                        <th>CNIC</th>
-                                        <th>Salary</th>
-                                        <th>Contract</th>
-                                        <th>Shift</th>
-                                        <th>Casual Leave</th>
-                                        <th>Annual Leave</th>
-                                        <th>Sick Leave</th>
-                                        <th>Maternity Leave</th>
-                                        <th>Paternity Leave</th>
-                                        <th>Account Title</th>
-                                        <th>Bank Account No</th>
-                                        <th>Bank Name</th>
-                                        <th>Branch Code</th>
-                                        <th>Bank Branch Name</th>
-                                        <th>Resume file</th>
-                                        <th>Resignation Letter  file</th>
-                                        <th>Joining Letter file</th>
+                                        <th>E-Mail</th>
                                         <th>Action</th>
                                     </tr>
                                     @forelse ($employe as $row)
@@ -335,103 +303,23 @@
                                             <td>{{ $row->position }}</td>
                                             <td>
                                                 @if($row->photo)
-                                                    <img src="{{ asset('storage/' . $row->photo) }}" onclick="window.open(this.src, '_blank')" alt="" class="rounded" style="width: 50px;height:50px">
+                                                    <img src="{{ asset('storage/' . $row->photo) }}" onclick="window.open(this.src, '_blank')" alt="" style="width: 40px;height:40px;border-radius:40px">
                                                 @else
                                                     <span>No Photo</span>
                                                 @endif
                                             </td>
-                                            <td>{{ $row->department }}</td>
-                                            <td>{{ $row->first_name }}</td>
-                                            <td>{{ $row->last_name }}</td>
-                                            <td>{{ $row->email }}</td>
+                                            <td>{{ $row->first_name .' '. $row->last_name}}</td>
                                             <td>{{ $row->father_name }}</td>
-                                            <td>{{ $row->gender }}</td>
-                                            <td>{{ $row->marital_status }}</td>
-                                            <td>{{ $row->blood_group }}</td>
-                                            <td>{{ $row->date_of_birth }}</td>
-                                            <td>{{ $row->date_of_joining }}</td>
-                                            <td>{{ $row->phone }}</td>
-                                            <td>{{ $row->emergency_contact }}</td>
-                                            <td>{{ $row->specialist }}</td>
-                                            <td>{{ $row->current_address }}</td>
-                                            <td>{{ $row->qualification }}</td>
-                                            <td>{{ $row->work_experience }}</td>
-                                            <td>{{ $row->specialization }}</td>
-                                            <td>{{ $row->note }}</td>
-                                            <td>{{ $row->cnic_no }}</td>
-                                            <td>{{ $row->basic_salary }}</td>
-                                            <td>{{ $row->contract_type }}</td>
-                                            <td>{{ $row->work_shift_hours }}</td>
-                                            <td>{{ $row->casual_leave }}</td>
-                                            <td>{{ $row->annual_leave }}</td>
-                                            <td>{{ $row->sick_leave }}</td>
-                                            <td>{{ $row->maternity_leave }}</td>
-                                            <td>{{ $row->paternity_leave }}</td>
-                                            <td>{{ $row->account_title }}</td>
-                                            <td>{{ $row->bank_account }}</td>
-                                            <td>{{ $row->bank_name }}</td>
-                                            <td>{{ $row->branch_code }}</td>
-                                            <td>{{ $row->bank_branch }}</td>
+                                            <td>{{ $row->email }}</td>
                                             <td>
-                                                @if($row->resume_file)
-                                                    <img src="{{ asset('storage/' . $row->resume_file) }}" onclick="window.open(this.src, '_blank')" alt="" class="rounded" style="width: 50px;height:50px">
-                                                @else
-                                                    <span>No Photo</span>
-                                                @endif
-                                            </td>
-                                            <td>
-                                                @if($row->resignation_letter)
-                                                    <img src="{{ asset('storage/' . $row->resignation_letter) }}" onclick="window.open(this.src, '_blank')" alt="" class="rounded" style="width: 50px;height:50px">
-                                                @else
-                                                    <span>No Photo</span>
-                                                @endif
-                                            </td>
-                                            <td>
-                                                @if($row->joining_letter)
-                                                    <img src="{{ asset('storage/' . $row->joining_letter) }}" onclick="window.open(this.src, '_blank')" alt="" class="rounded" style="width: 50px;height:50px">
-                                                @else
-                                                    <span>No Photo</span>
-                                                @endif
-                                            </td>
-                                            <td><div title="delete request" onclick="return confirm('Are You Sure ?')"
-                                                wire:click="delete({{ $row->id }})" class="btn btn-outline-danger btn-rounded"><i class="fas fa-trash"></i></div>
+                                                <button wire:click="showEmployee({{ $row->id }})" class="btn btn-outline-warning btn-rounded"><i class="fa-regular fa-eye"></i></button>
                                                 <button onclick="@this.call('true');@this.call('edit',({{ $row->id }}))" class="btn btn-outline-info btn-rounded"><i class="fas fa-pen"></i></button>
+                                                <div title="delete request" onclick="return confirm('Are You Sure ?')"
+                                                wire:click="delete({{ $row->id }})" class="btn btn-outline-danger btn-rounded"><i class="fas fa-trash"></i></div>
                                             </td>
                                         </tr>
                                     @empty
                                     <tr>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
-                                        <td colspane="7" class="text-warning">{{ __('Null') }}</td>
                                         <td colspane="7" class="text-warning">{{ __('Null') }}</td>
                                         <td colspane="7" class="text-warning">{{ __('Null') }}</td>
                                         <td colspane="7" class="text-warning">{{ __('Null') }}</td>
@@ -447,5 +335,191 @@
                     </div>
                 </div>
             </div>       
+    @endif
+    <!-- Modal for Viewing Employee Details -->
+    @if ($modalVisible)
+        <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-hidden="true" style="background: rgba(0, 0, 0, 0.5);">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Employee Details</h5>
+                        <button type="button" class="close" wire:click="closeModal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" style="max-height: 400px; overflow-y: auto;font-size:13px">
+                        @if ($selectedEmployee)
+                        <div class="row my-2">
+                            <div class="col-md-9">
+                                <h5 class="mt-2">
+                                    {{ $selectedEmployee->first_name .' '. $selectedEmployee->last_name }} <br> {{ $selectedEmployee->father_name }}
+                                </h5>
+                            </div>
+                            <div class="col-md-3">
+                                @if($selectedEmployee->photo)
+                                    <img src="{{ asset('storage/' . $selectedEmployee->photo) }}" onclick="window.open(this.src, '_blank')" alt="" class="border-0 shadow rounded"  style="width: 80px;height:80px;">
+                                @else
+                                    <span>No Photo</span>
+                                @endif
+                            </div>
+                        </div>
+                        <table class="table responsive table-sm">
+                            <tbody>
+                                <tr>
+                                    <th>Position</th>
+                                    <td>{{ $selectedEmployee->position }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Department</th>
+                                    <td>{{ $selectedEmployee->department }}</td>
+                                </tr>
+                                <tr>
+                                    <th>E-Mail</th>
+                                    <td>{{ $selectedEmployee->email }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Gender</th>
+                                    <td>{{ $selectedEmployee->gender }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Marital Status</th>
+                                    <td>{{ $selectedEmployee->marital_status }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Blood Group</th>
+                                    <td>{{ $selectedEmployee->blood_group }}</td>
+                                </tr>
+                                <tr>
+                                    <th>DOB</th>
+                                    <td>{{ $selectedEmployee->date_of_birth }}</td>
+                                </tr>
+                                <tr>
+                                    <th>DOJ</th>
+                                    <td>{{ $selectedEmployee->date_of_joining }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Phone</th>
+                                    <td>{{ $selectedEmployee->phone }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Emergency Contact</th>
+                                    <td>{{ $selectedEmployee->emergency_contact }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Specialist</th>
+                                    <td>{{ $selectedEmployee->specialist }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Current Address</th>
+                                    <td>{{ $selectedEmployee->current_address }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Work Experience</th>
+                                    <td>{{ $selectedEmployee->work_experience }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Specialization</th>
+                                    <td>{{ $selectedEmployee->specialization }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Note</th>
+                                    <td>{{ $selectedEmployee->note }}</td>
+                                </tr>
+                                <tr>
+                                    <th>CNIC</th>
+                                    <td>{{ $selectedEmployee->cnic_no }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Salary</th>
+                                    <td>{{ $selectedEmployee->basic_salary }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Contract</th>
+                                    <td>{{ $selectedEmployee->contract_type }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Shift</th>
+                                    <td>{{ $selectedEmployee->work_shift_hours }} Hours</td>
+                                </tr>
+                                <tr>
+                                    <th>Casual Leave</th>
+                                    <td>{{ $selectedEmployee->casual_leave }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Annual Leave</th>
+                                    <td>{{ $selectedEmployee->annual_leave }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Sick Leave</th>
+                                    <td>{{ $selectedEmployee->sick_leave }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Maternity Leave</th>
+                                    <td>{{ $selectedEmployee->maternity_leave }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Paternity Leave</th>
+                                    <td>{{ $selectedEmployee->paternity_leave }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Account Title</th>
+                                    <td>{{ $selectedEmployee->account_title }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Bank Account No</th>
+                                    <td>{{ $selectedEmployee->bank_account }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Bank Name</th>
+                                    <td>{{ $selectedEmployee->bank_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Branch Code</th>
+                                    <td>{{ $selectedEmployee->branch_code }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Bank Branch Name</th>
+                                    <td>{{ $selectedEmployee->bank_branch }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Resume file</th>
+                                    <td>
+                                        @if($selectedEmployee->resume_file)
+                                        <img src="{{ asset('storage/' . $selectedEmployee->resume_file) }}" onclick="window.open(this.src, '_blank')" alt="" class="rounded" style="width: 50px;height:50px">
+                                        @else
+                                        <span>No Photo</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Resignation Letter file</th>
+                                    <td>
+                                        @if($selectedEmployee->resignation_letter)
+                                        <img src="{{ asset('storage/' . $selectedEmployee->resignation_letter) }}" onclick="window.open(this.src, '_blank')" alt="" class="rounded" style="width: 50px;height:50px">
+                                        @else
+                                        <span>No Photo</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Joining Letter file</th>
+                                    <td>
+                                        @if($selectedEmployee->joining_letter)
+                                        <img src="{{ asset('storage/' . $selectedEmployee->joining_letter) }}" onclick="window.open(this.src, '_blank')" alt="" class="rounded" style="width: 50px;height:50px">
+                                        @else
+                                        <span>No Photo</span>
+                                        @endif
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        @endif
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" wire:click="closeModal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     @endif
 </div>

@@ -21,6 +21,8 @@ class Employees extends Component
            public $_filter;
            public $selectedFilter;
            public $editMode = false; //Update Condition
+           public $selectedEmployee; // Holds data for the selected employee
+           public $modalVisible = false; // For controlling modal visibility
            //For Create A Tab
            public function mount()
            {
@@ -138,6 +140,19 @@ class Employees extends Component
             'account_title','bank_account','bank_name','branch_code','bank_branch',
             'resume_file','resignation_letter','joining_letter'
         ]);
+    }
+    //Show Single Data
+    public function showEmployee($id)
+    {
+        // Find the selected employee by ID and set it
+        $this->selectedEmployee = employee::findOrFail($id);
+        $this->modalVisible = true; // Show the modal
+    }
+
+    public function closeModal()
+    {
+        $this->modalVisible = false; // Hide the modal
+        $this->selectedEmployee = null; // Reset selected employee
     }
     //Delete Data From DB
     public function delete($id)

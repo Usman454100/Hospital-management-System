@@ -48,9 +48,9 @@ class Doctoravailable extends Component
     }
 
     public function updatedDoctorname($value)
-    {
+    { 
         $doctor = doctoravailabilty::where('doctor_id', $value)->first();
-
+ 
         if ($doctor) {
             $this->doctorId = $doctor->id;
             $this->duration = $doctor->consultation_duration;
@@ -59,7 +59,8 @@ class Doctoravailable extends Component
             $this->amount = $doctor->amount;
             $this->room = $doctor->room_assignment;
             $this->specialization = $doctor->specializations;
-            $this->schedule = json_decode($doctor->schedule, true);
+            // $this->schedule = json_decode($doctor->schedule, true);
+            $this->schedule = json_decode(is_string($doctor->schedule) ? $doctor->schedule : json_encode($doctor->schedule), true);
         } else {
             $this->resetForm();
             $this->doctorname = $value;

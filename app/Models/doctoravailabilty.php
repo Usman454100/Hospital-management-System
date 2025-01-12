@@ -18,4 +18,7 @@ class doctoravailabilty extends Model
         'specializations', 
         'schedule',
     ];
+    protected $casts = [
+        'schedule' => 'array',
+    ];
 }

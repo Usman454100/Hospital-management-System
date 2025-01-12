@@ -48,7 +48,7 @@
                                         <select wire:model="shift" class="form-control">
                                             <option value="" selected> Select Shift</option>
                                             <option value="Morning">Morning</option>
-                                            <option value="Morning">Evening</option>
+                                            <option value="Evening">Evening</option>
                                         </select>
                                         @error('shift') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
