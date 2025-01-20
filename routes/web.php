@@ -52,6 +52,13 @@ Route::middleware(['auth', 'checksuperadmin'])->group(function () {
         Route::get('/attendence', App\Http\Livewire\Employeattendence::class)->name('attendence');
         Route::get('/staffattendance', App\Http\Livewire\Staffattendance::class)->name('staffattendance');
         Route::get('/doctoravailable', App\Http\Livewire\Admins\Doctoravailable::class)->name('doctoravailable');
+        Route::get('/appointmentreport', App\Http\Livewire\Admins\Appointmentreport::class)->name('appointmentreport');
+        Route::get('/incomes', App\Http\Livewire\Admins\Incomes::class)->name('incomes');
+        Route::get('/expenses', App\Http\Livewire\Admins\Expenses::class)->name('expenses');
+        Route::get('/incomereport', App\Http\Livewire\Admins\Incomereport::class)->name('incomereport');
+        Route::get('/expensereport', App\Http\Livewire\Admins\Expensereport::class)->name('expensereport');
+        Route::get('/incometypes', App\Http\Livewire\Admins\Incometypes::class)->name('incometypes');
+        Route::get('/expensestype', App\Http\Livewire\Admins\Expensestype::class)->name('expensestype');
     });
 
 

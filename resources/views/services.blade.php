@@ -14,42 +14,42 @@
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon1.png" alt="#" /></span>
                       <h4>PREMIUM FACILITIES</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Luxurious, Exclusive, Comfortable, High-quality.</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon2.png" alt="#" /></span>
                       <h4>LARGE LABORATORY</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>This facility designed for advanced scientific research</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon3.png" alt="#" /></span>
                       <h4>DETAILED SPECIALIST</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Their work is characterized by accuracy and meticulous.</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon4.png" alt="#" /></span>
                       <h4>CHILDREN CARE CENTER</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>These centers provide care and safe environment.</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon5.png" alt="#" /></span>
                       <h4>FINE INFRASTRUCTURE</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Fine infrastructure refers to the high-quality systems</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon6.png" alt="#" /></span>
                       <h4>ANYTIME BLOOD BANK</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Anytime Blood Bank is a dedicated service 24/7</p>
                    </div>
                 </div>
              </div>

@@ -3,12 +3,6 @@
 @section('content')
 <div id="doctors" class="parallax section db" data-stellar-background-ratio="0.4" style="background:#fff;" data-scroll-id="doctors" tabindex="-1">
     <div class="container">
-  
-     <div class="heading">
-           <span class="icon-logo"><img src="images/icon-logo.png" alt="#"></span>
-           <h2>The Specialist Clinic</h2>
-        </div>
-  
         <div class="row dev-list text-center">
             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 wow fadeIn" data-wow-duration="1s" data-wow-delay="0.2s" style="visibility: visible; animation-duration: 1s; animation-delay: 0.2s; animation-name: fadeIn;">
                 <div class="widget clearfix">

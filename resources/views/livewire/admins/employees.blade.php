@@ -287,7 +287,7 @@
                                </button>
                               </div>
                             @endif
-                                <table class="table responsive table-xs">
+                                <table class="table responsive table-xs" >
                                     <tr>
                                         <th>ID</th>
                                         <th>Position</th>
@@ -363,7 +363,7 @@
                                 @endif
                             </div>
                         </div>
-                        <table class="table responsive table-sm">
+                        <table class="table responsive table-sm" >
                             <tbody>
                                 <tr>
                                     <th>Position</th>

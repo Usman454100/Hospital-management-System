@@ -1,12 +1,13 @@
 @extends('layouts.app')
 @section('content')
-<div id="home" class="parallax first-section wow fadeIn" data-stellar-background-ratio="0.4" style="background-image:url('images/slider-bg.png');" {{ $app = App\Models\settings::latest()->first() }}>
+<div id="home" class="parallax first-section wow fadeIn" data-stellar-background-ratio="0.4" style="background-image:url('images/dream.jpg');" {{ $app = App\Models\settings::latest()->first() }}>
    <div class="container">
       <div class="row">
          <div class="col-md-12 col-sm-12">
             <div class="text-contant">
                <h2>
-                  <span class="center"><span class="icon"><img src="{{ ($app) ? config('app.url').'storage/'. $app->icon_logo_path:'images/icon-logo.png' }}" alt="#" /></span></span>
+                     <img src="{{ asset('images/heart-logo.png') }}" alt="#" />
+                  </span></span>
                   <a href="" class="typewrite" data-period="2000" data-type='[ "Welcome to Life Care", "We Care Your Health", "We are Expert!" ]'>
                   <span class="wrap"></span>
                   </a>
@@ -26,7 +27,7 @@
             <div class="service-time one" style="background:#2895f1;">
                <span class="info-icon"><i class="fa fa-ambulance" aria-hidden="true"></i></span>
                <h3>Emergency Case</h3>
-               <p>Dignissimos ducimus qui blanditii sentium volta tum deleniti atque cori as quos dolores et quas mole.</p>
+               <p>An emergency case involves critical, time-sensitive care for patients facing life-threatening conditions.</p>
             </div>
          </div>
       </div>
@@ -50,7 +51,8 @@
             <div class="service-time three" style="background:#0060b1;">
                <span class="info-icon"><i class="fa fa-hospital-o" aria-hidden="true"></i></span>
                <h3>Clinic Timetable</h3>
-               <p>Dignissimos ducimus qui blanditii sentium volta tum deleniti atque cori as quos dolores et quas mole.</p>
+               <p>
+                  A clinic timetable outlines scheduled hours for consultations, treatments, and services, ensuring efficient patient.</p>
             </div>
          </div>
       </div>
@@ -59,7 +61,7 @@
 <div id="about" class="section wow fadeIn">
    <div class="container">
       <div class="heading">
-         <span class="icon-logo"><img src="{{ ($app) ? 'storage/'.$app->icon_logo_path:'images/icon-logo.png' }}" alt="#"></span>
+         <span class="icon-logo"><img src="{{ asset('images/heart-logo.png') }}" alt="#"></span>
          <h2>The Specialist Clinic</h2>
       </div>
       <!-- end title -->
@@ -68,8 +70,9 @@
             <div class="message-box">
                <h4>What We Do</h4>
                <h2>Clinic Service</h2>
-               <p class="lead">Quisque eget nisl id nulla sagittis auctor quis id. Aliquam quis vehicula enim, non aliquam risus. Sed a tellus quis mi rhoncus dignissim.</p>
-               <p> Integer rutrum ligula eu dignissim laoreet. Pellentesque venenatis nibh sed tellus faucibus bibendum. Sed fermentum est vitae rhoncus molestie. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.  </p>
+               <p class="lead">
+                  A clinic in a hospital offers health services to help people feel better. It provides care for common illnesses, minor injuries, and regular check-ups. Doctors, nurses, and other medical staff work together to give the best care. <br> Some clinics focus on special areas like child health, women's health, or skin problems. You can also get tests like blood tests or X-rays at the clinic. The clinic is a place to visit when you need medical advice or treatment but don’t need to stay overnight. It makes it easy to get help quickly and keep your health on track.
+               </p>
                <a href="#services" data-scroll class="btn btn-light btn-radius btn-brd grd1 effect-1">Learn More</a>
             </div>
             <!-- end messagebox -->
@@ -141,42 +144,42 @@
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon1.png" alt="#" /></span>
                       <h4>PREMIUM FACILITIES</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Luxurious, Exclusive, Comfortable, High-quality.</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon2.png" alt="#" /></span>
                       <h4>LARGE LABORATORY</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>This facility designed for advanced scientific research</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon3.png" alt="#" /></span>
                       <h4>DETAILED SPECIALIST</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Their work is characterized by accuracy and meticulous.</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon4.png" alt="#" /></span>
                       <h4>CHILDREN CARE CENTER</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>These centers provide care and safe environment.</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon5.png" alt="#" /></span>
                       <h4>FINE INFRASTRUCTURE</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Fine infrastructure refers to the high-quality systems</p>
                    </div>
                 </div>
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">
                       <span class="icon-service"><img src="images/service-icon6.png" alt="#" /></span>
                       <h4>ANYTIME BLOOD BANK</h4>
-                      <p>Lorem Ipsum is simply dummy text of the printing.</p>
+                      <p>Anytime Blood Bank is a dedicated service 24/7</p>
                    </div>
                 </div>
              </div>
@@ -193,8 +196,8 @@
   <div class="container">
 
    <div class="heading">
-         <span class="icon-logo"><img src="{{ ($app) ? 'storage/'.$app->icon_logo_path:'images/icon-logo.png' }}" alt="#"></span>
-         <h2>The Specialist Clinic</h2>
+         <span class="icon-logo"><img src="{{ asset('images/heart-logo.png') }}" alt="#"></span>
+         <h2>The Specialist Doctor</h2>
       </div>
 
       <div class="row dev-list text-center">
@@ -388,7 +391,7 @@
 <div id="testimonials" class="section wb wow fadeIn">
    <div class="container">
       <div class="heading">
-         <span class="icon-logo"><img src="{{ ($app) ? 'storage/'.$app->icon_logo_path:'images/icon-logo.png' }}" alt="#"></span>
+         <span class="icon-logo"><img src="{{ asset('images/heart-logo.png') }}" alt="#"></span>
          <h2>Testimonials</h2>
       </div>
       <!-- end title -->
@@ -397,7 +400,7 @@
             <div class="testimonial clearfix">
                <div class="desc">
                   <h3><i class="fa fa-quote-left"></i> The amazing clinic! Wonderful Support!</h3>
-                  <p class="lead">They have got my project on time with the competition with a sed highly skilled, and experienced & professional team.</p>
+                  <p class="lead">The hospital staff provided exceptional care and support during my stay, making my recovery process smooth and quick.</p>
                </div>
                <div class="testi-meta">
                   <img src="images/testi_01.png" alt="" class="img-responsive alignleft">
@@ -412,7 +415,7 @@
             <div class="testimonial clearfix">
                <div class="desc">
                   <h3><i class="fa fa-quote-left"></i> Thanks for Help us!</h3>
-                  <p class="lead">They have got my project on time with the competition with a sed highly skilled, and experienced & professional team.</p>
+                  <p class="lead">I felt comfortable and well cared for at every stage of treatment. The doctors and nurses were highly professional.</p>
                </div>
                <div class="testi-meta">
                   <img src="images/testi_02.png" alt="" class="img-responsive alignleft">
@@ -431,7 +434,7 @@
             <div class="testimonial clearfix">
                <div class="desc">
                   <h3><i class="fa fa-quote-left"></i> The amazing clinic! Wonderful Support!</h3>
-                  <p class="lead">They have got my project on time with the competition with a sed highly skilled, and experienced & professional team.</p>
+                  <p class="lead">From the moment I arrived, I received top-notch care. The team ensured my well-being and helped me feel at ease.</p>
                </div>
                <div class="testi-meta">
                   <img src="images/testi_03.png" alt="" class="img-responsive alignleft">
@@ -446,7 +449,7 @@
             <div class="testimonial clearfix">
                <div class="desc">
                   <h3><i class="fa fa-quote-left"></i> Thanks for Help us!</h3>
-                  <p class="lead">They have got my project on time with the competition with a sed highly skilled, and experienced & professional team.</p>
+                  <p class="lead">A wonderful hospital with dedicated professionals. They offered great medical services and made me feel like family treatment.</p>
                </div>
                <div class="testi-meta">
                   <img src="images/testi_01.png" alt="" class="img-responsive alignleft">
@@ -464,12 +467,12 @@
 </div>
 <!-- end section -->
 <div id="getintouch" class="section wb wow fadeIn" style="padding-bottom:0;">
-   <div class="container">
+   {{-- <div class="container">
       <div class="heading">
-         <span class="icon-logo"><img src="{{ ($app) ? 'storage/'.$app->icon_logo_path:'images/icon-logo.png' }}" alt="#"></span>
+         <span class="icon-logo"><img src="{{ asset('images/heart-logo.png') }}" alt="#"></span>
          <h2>Get in Touch</h2>
       </div>
-   </div>
+   </div> --}}
 @livewire('contactus')
 </div>
 

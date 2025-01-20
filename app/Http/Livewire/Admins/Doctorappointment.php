@@ -9,12 +9,12 @@ use Livewire\WithPagination;
 class Doctorappointment extends Component
 {
     use WithPagination;
-    public $patient_name, $email, $phone, $address, $cnic, $age, $doctor_id, $fee, $shift, $slot, $payment_mode, $message;
+    public $patient_name, $email, $phone, $address, $cnic, $age, $doctor_id, $fee, $shift, $slot, $payment_mode, $message,$gender,$discount, $token;
     public $doctors = [];
     public $slots = [];
     public $searchKey;
-    public $showModal = false; // Control modal visibility
-    public $appointmentData = []; // Store data for the popup
+    public $showModal = false; // Control modal visibility 
+    public $appointmentData = []; // Store data for the popup 
     public $appointments = []; // Store searched appointments
     public $heldAppointments = []; // Store held appointments
     public $showHeldHistory = false; // Control held history visibility
@@ -29,7 +29,16 @@ class Doctorappointment extends Component
     {
         $this->updateDoctorDetails($value);
     }
-
+    public function updatedDiscount($value)
+    {
+        $this->applyDiscount($value);
+    }
+    private function applyDiscount($discount)
+    {
+        $doctor = doctoravailabilty::find($this->doctor_id);
+        $originalFee = $doctor->amount ?? 0;
+        $this->fee = $originalFee - ($originalFee * ($discount / 100));
+    }
     public function updateDoctorDetails($doctorId)
     {
         $doctor = doctoravailabilty::find($doctorId);
@@ -75,7 +84,13 @@ public function hold()
 
     public function save()
     {
-        $this->appointmentData = doctorappointments::create($this->validateData());
+        $validatedData = $this->validateData();
+    
+        // Generate the token based on today's date and doctor_id
+        $validatedData['token'] = doctorappointments::generateToken($this->doctor_id);
+    
+        $this->appointmentData = doctorappointments::create($validatedData);
+    
         $this->showModal = true;
         session()->flash('message', 'Appointment Saved Successfully.');
         $this->resetForm();
@@ -126,6 +141,8 @@ public function hold()
         $this->patient_name = $appointment->patient_name;
         $this->email = $appointment->email;
         $this->phone = $appointment->phone;
+        $this->gender = $appointment->gender;
+        $this->discount = $appointment->discount;
         $this->address = $appointment->address;
         $this->cnic = $appointment->cnic;
         $this->age = $appointment->age;
@@ -149,6 +166,8 @@ public function hold()
             'patient_name' => 'required|string|max:255',
             'email' => 'required|email',
             'phone' => 'required|string',
+            'gender' => 'required|string',
+            'discount' => 'required|string',
             'address' => 'required|string',
             'cnic' => 'required|string|max:15',
             'age' => 'required|integer|min:1',
@@ -163,7 +182,7 @@ public function hold()
 
     private function resetForm()
     {
-        $this->reset(['patient_name', 'email', 'phone', 'address', 'cnic', 'age', 'doctor_id', 'fee', 'shift', 'slot', 'payment_mode', 'message']);
+        $this->reset(['patient_name', 'email', 'phone', 'address', 'cnic', 'age', 'doctor_id', 'fee', 'shift', 'slot', 'payment_mode', 'message','gender','discount']);
     }
     public function render()
     {

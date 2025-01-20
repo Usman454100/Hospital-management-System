@@ -52,7 +52,7 @@ class Employeattendence extends Component
         })->toArray();
 
         // Load attendance data
-        $this->loadAttendance();
+        $this->loadAttendance(); 
         
         // Apply status filter if not 'all'
         if ($this->selectedStatusFilter !== 'all') {

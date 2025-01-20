@@ -1,10 +1,8 @@
 <div id="getintouch" class="section wb wow fadeIn" style="padding-bottom:0;">
-    <div class="container">
-        <div class="heading">
-            <span class="icon-logo"><img src="images/icon-logo.png" alt="#"></span>
-            <h2>Get in Touch</h2>
-        </div>
-    </div>
+    <div class="heading">
+        <span class="icon-logo"><img src="{{ asset('images/heart-logo.png') }}" alt="#"></span>
+        <h2>Get in Touch</h2>
+     </div>
     <div class="contact-section">
         <div class="form-contant">
             <form id="ajax-contact" wire:submit.prevent="add_to_contact">
@@ -52,6 +50,8 @@
                 </script>
             @endif
         </div>
-        <div id="googleMap" style="width:100%;height:450px;"></div>
+        <div  style="width:100%;height:450px;">
+            <img src="{{ asset('images/hospital-Map.jpeg') }}" alt="">
+        </div>
     </div>
 </div>

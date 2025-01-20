@@ -35,12 +35,35 @@
                 </li>
                 {{-- DropDown Menu --}}
                 <li class="nav-item ml-1">
-                    <a class="nav-link collapsed text-truncate" href="#submenu1" data-toggle="collapse" data-target="#submenu1"><i class="fa fa-file-alt"></i>  Reports</a>
+                    <a class="nav-link collapsed text-truncate" href="" data-toggle="collapse" data-target="#submenu1"><i class="fa fa-file-alt"></i>  Reports</a>
                     <div class="collapse" id="submenu1" aria-expanded="false">
                         <ul class="flex-column pl-2 nav">
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('staffattendance') }}"><i class="fas fa-file-alt"></i> <span>Attendance Report</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('appointmentreport') }}"><i class="fas fa-file-alt"></i> <span>Appointment Report</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('admin_operations_report') }}"><i class="fas fa-file-alt"></i> <span>Operation Report</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('admin_birth_report') }}"><i class="fas fa-file-alt"></i> <span>Birth Report</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('incomereport') }}"><i class="fas fa-file-alt"></i> <span>Income Report</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('expensereport') }}"><i class="fas fa-file-alt"></i> <span>Expense Report</span></a></li>
+                        </ul>
+                    </div>
+                </li>
+                {{-- DropDown Menu --}}
+                <li class="nav-item ml-1">
+                    <a class="nav-link collapsed text-truncate" href="" data-toggle="collapse" data-target="#submenu2"><i class="fa fa-file-alt"></i>  Finance</a>
+                    <div class="collapse" id="submenu2" aria-expanded="false">
+                        <ul class="flex-column pl-2 nav">
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('incomes') }}"><i class="fas fa-file-alt"></i> <span> Income </span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('expenses') }}"><i class="fas fa-file-alt"></i> <span> Expenses</span></a></li>
+                        </ul>
+                    </div>
+                </li>
+                {{-- DropDown Menu --}}
+                <li class="nav-item ml-1">
+                    <a class="nav-link collapsed text-truncate" href="" data-toggle="collapse" data-target="#submenu3"><i class="fa fa-file-alt"></i>  Setup</a>
+                    <div class="collapse" id="submenu3" aria-expanded="false">
+                        <ul class="flex-column pl-2 nav">
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('incometypes') }}"><i class="fas fa-file-alt"></i> <span> Income Types</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('expensestype') }}"><i class="fas fa-file-alt"></i> <span> Expense Types</span></a></li>
                         </ul>
                     </div>
                 </li>

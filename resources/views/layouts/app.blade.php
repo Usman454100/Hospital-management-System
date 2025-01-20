@@ -12,6 +12,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -52,31 +53,32 @@
         <div class="header-top wow fadeIn">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}"><img
-                        src="{{ config('app.url') . 'storage/' . $settings["logo"] }}"
-                        alt="logo image "></a>
+                        {{-- src="{{ config('app.url') . 'storage/' . $settings["logo"] }}" --}}
+                        src="{{ asset('images/logo.png') }}"
+                        alt="logo image" ></a>
                 <div class="right-header">
-                    <div class="header-info">
-                        <div class="info-inner">
-                            <span class="icontop"><img src="{{ config('app.url') }}images/phone-icon.png" alt="#"></span>
-                            <span class="iconcont"><a
-                                    href="tel:{{ $settings["phone"] ?? '123 123 123' }}">{{ $settings["phone"] ?? '123 123 123' }}</a></span>
+                    <div class="header-info ">
+                        <div class="info-inner mt-5">
+                            {{-- <span class="icontop"><img src="{{ config('app.url') }}images/phone-icon.png" alt="#"></span> --}}
+                            <span><a
+                                    href="tel:{{ $settings["business_phone"] ?? '123 123 123' }}"><i class="fa-solid fa-square-phone" style="font-size:20px"></i> {{ $settings["business_phone"] ?? '123 123 123' }}</a></span>
                         </div>
                         <div class="info-inner">
-                            <span class="icontop"><i class="fa fa-envelope" aria-hidden="true"></i></span>
-                            <span class="iconcont"><a data-scroll
-                                    href="mailto:{{ $settings["email"] ?? 'talibhussain@gmail.com' }}">{{ $settings["email"] ?? 'talibhussain@gmail.com' }}</a></span>
+                            {{-- <span class="icontop"><i class="fa fa-envelope" aria-hidden="true"></i></span> --}}
+                            <span><a data-scroll
+                                    href="mailto:{{ $settings["address"] ?? '' }}"><i class="fa-solid fa-square-envelope"  style="font-size:20px"></i> {{ $settings["address"] ?? '' }}</a></span>
                         </div>
-                        <div class="info-inner">
+                        {{-- <div class="info-inner">
                             <span class="icontop"><i class="fa fa-clock-o" aria-hidden="true"></i></span>
                             <span class="iconcont"><a data-scroll href="#">Daily:
                                     {{ $settings["working_horse"] ?? '7:00 AM - 8:00 PM' }}</a></span>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
         </div>
         <div class="header-bottom wow fadeIn">
-            <div class="container-fluid">
+            <div class="container-fluid" style="padding-left: 300px">
                 <nav class="main-menu">
                     <div class="navbar-header">
                         <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
@@ -85,7 +87,7 @@
                     </div>
 
                     <div id="navbar" class="navbar-collapse collapse">
-                        <ul class="nav navbar-nav">
+                        <ul class="nav navbar-nav" style="text-align: center">
                             <li onclick="check_active('Home')"><a id="Home" href="{{ url('/') }}">Home</a></li>
                             <li onclick="check_active('Services')"><a id="Services" data-scroll
                                     href="{{ url('/services') }}">Services</a></li>
@@ -106,7 +108,7 @@
                         </ul>
                     </div>
                 </nav>
-                @livewire('search')
+                {{-- @livewire('search') --}}
             </div>
         </div>
     </header>
@@ -119,7 +121,7 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="logo padding">
-                        <a href="{{ url('/') }}"><img src="{{ 'storage/'.$settings["logo"] ??  config("app.url").'images/logo.png' }}"
+                        <a href="{{ url('/') }}"><img src="{{ asset('images/logo.png') }}"
                                 alt=""></a>
                         <p>{{ $settings["description"] ?? 'hi this isLocavore pork belly scen ester pine est chill wave microdosing pop uple itarian cliche artisan.' }}
                         </p>
