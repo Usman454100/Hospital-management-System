@@ -17,7 +17,6 @@ class CreateBirthreportsTable extends Migration
             $table->id();
             $table->string("description");
             $table->foreignId('patient_id')->constrained();
-            $table->foreignId('doctor_id')->constrained();
             $table->string("gender");
             $table->timestamps();
             $table->softDeletes();

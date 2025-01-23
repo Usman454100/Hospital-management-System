@@ -1,18 +1,25 @@
 <div>
+    <link href="/css/card.css" rel="stylesheet">
+    @if (session()->has('message'))
+       <div class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="alert shadow alert-sm" style="max-width: 340px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
+                    <span>{{ session('message') }}</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                   </div>
+            </div>
+        </div>
+       </div>
+    @endif
     <div class="container">
         <div class="row">
             <div class="col">
-                <div class="card">
-                    <div class="card-header">
+                <div class="custom-card card">
+                    <div class="card-header py-3">
                         <h3>Available Doctor Slot</h3>
-                        @if (session()->has('success'))
-                               <div class="alert alert-success">
-                               {{ session('success') }}
-                               <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                               <span aria-hidden="true">&times;</span>
-                               </button>
-                              </div>
-                            @endif
                     </div>
                     <div class="card-body">
                         <form wire:submit.prevent="save">
@@ -20,7 +27,7 @@
                                 <div class="col-md-4">
                                     <div class="form-group">
                                         <label>Doctor <span class="text-danger">*</span></label>
-                                        <select wire:model="doctorname" class="form-control">
+                                        <select wire:model="doctorname" class="form-control form-control-sm">
                                             <option value="" selected>Select Doctor</option>
                                             @if(!empty($employedoctor) && $employedoctor->isNotEmpty())
                                             @foreach ($employedoctor as $row)
@@ -38,14 +45,14 @@
                                 <div class="col-md-3">
                                     <div class="from-group">
                                         <label>Consultation Duration <span class="text-danger">*</span></label>
-                                        <input type="number" wire:model="duration" class="form-control" placeholder="Minutes">
+                                        <input type="number" wire:model="duration" class="form-control form-control-sm" placeholder="Minutes">
                                         @error('duration') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="from-group">
                                         <label>Shift <span class="text-danger">*</span></label>
-                                        <select wire:model="shift" class="form-control">
+                                        <select wire:model="shift" class="form-control form-control-sm">
                                             <option value="" selected> Select Shift</option>
                                             <option value="Morning">Morning</option>
                                             <option value="Evening">Evening</option>
@@ -55,7 +62,7 @@
                                 </div>
                                 <div class="col-md-3">
                                     <label>Charge <span class="text-danger">*</span></label>
-                                        <select wire:model="charges" class="form-control">
+                                        <select wire:model="charges" class="form-control form-control-sm">
                                             <option value="" selected> Select Fee</option>
                                             <option value="Appointment Fee">Appointment Fee</option>
                                             <option value="Consultance Fee">Consultance Fee</option>
@@ -65,7 +72,7 @@
                                 <div class="col-md-3">
                                     <div class="from-group">
                                         <label>Amount <span class="text-danger">*</span></label>
-                                        <input type="number" wire:model="amount" class="form-control" placeholder="Amount">
+                                        <input type="number" wire:model="amount" class="form-control form-control-sm" placeholder="Amount">
                                         @error('amount') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
@@ -74,8 +81,9 @@
                                 <div class="col-md-3">
                                     <div class="form-group">
                                         <label>Rooms Assignement <span class="text-danger">*</span></label>
-                                        <select wire:model="room" class="form-control">
+                                        <select wire:model="room" class="form-control form-control-sm">
                                             <option value="" selected>Select Rooms</option>
+                                            <option value="Private">Private</option>
                                             @if(!empty($rooms) && $rooms->isNotEmpty())
                                             @foreach ($rooms as $row)
                                                 <option value="{{ $row->id .' '. $row->type }}">{{ $row->id .' '. $row->type }}</option>
@@ -90,7 +98,7 @@
                                 <div class="col-md-9">
                                     <div class="from-group">
                                         <label>Specializations <span class="text-danger">*</span></label>
-                                        <input type="text" wire:model="specialization" class="form-control" >
+                                        <input type="text" wire:model="specialization" class="form-control form-control-sm" >
                                         @error('specialization') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
@@ -118,12 +126,12 @@
                                                 <div class="row">
                                                     <div class="col-md-5">
                                                         <label>Time From <span class="text-danger">*</span></label>
-                                                        <input type="time" wire:model.defer="schedule.{{ $day }}.{{ $index }}.from" class="form-control" required>
+                                                        <input type="time" wire:model.defer="schedule.{{ $day }}.{{ $index }}.from" class="form-control form-control-sm" required>
                                                         @error("schedule.$day.$index.from") <span class="text-danger">{{ $message }}</span> @enderror
                                                     </div>
                                                     <div class="col-md-5">
                                                         <label>Time To <span class="text-danger">*</span></label>
-                                                        <input type="time" wire:model.defer="schedule.{{ $day }}.{{ $index }}.to" class="form-control" required>
+                                                        <input type="time" wire:model.defer="schedule.{{ $day }}.{{ $index }}.to" class="form-control form-control-sm" required>
                                                         @error("schedule.$day.$index.to") <span class="text-danger">{{ $message }}</span> @enderror
                                                     </div>
                                                     <div class="col-md-2">

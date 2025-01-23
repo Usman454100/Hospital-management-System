@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreatePatientCheckupsTable extends Migration
+class CreateAppointmentsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,14 @@ class CreatePatientCheckupsTable extends Migration
      */
     public function up()
     {
-        Schema::create('patient_checkups', function (Blueprint $table) {
+        Schema::create('appointments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained();
-            $table->foreignId('doctor_id')->constrained();
-            $table->string('description');
+            $table->timestamp('intime');
+            $table->timestamp('outtime')->nullable();
             $table->enum('status', ['pending', 'completed'])->default('pending');
+            $table->string('description');
+            $table->string('prescription')->nullable();
             $table->timestamps();
         });
     }
@@ -30,6 +32,6 @@ class CreatePatientCheckupsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('patient_checkups');
+        Schema::dropIfExists('appointments');
     }
 }

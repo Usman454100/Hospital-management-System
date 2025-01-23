@@ -18,14 +18,14 @@
 
                                     @foreach ($settings as $key => $value)
                                     <div class="form-group">
-                                        <label for="{{ $key }}" class="form-control-label">{{ ucfirst($key) }}</label>
+                                        <label for="{{ $key }}" class="form-control form-control-sm-label">{{ ucfirst($key) }}</label>
                                         @if ($key == 'logo' || $key == 'icon')
-                                        <input type="file" wire:model="{{ $key }}" id="{{ $key }}" name="{{ $key }}" class="form-control-file">
+                                        <input type="file" wire:model="{{ $key }}" id="{{ $key }}" name="{{ $key }}" class="form-control form-control-sm-file">
                                         @if ($value)
                                         <p class="mt-2">Current {{ ucfirst($key) }}: <img src="{{ asset('storage/' . $value) }}" width="50" height="50" alt="{{ $key }}"></p>
                                         @endif
                                         @else
-                                        <input type="text" wire:model="settings.{{ $key }}" id="{{ $key }}" name="{{ $key }}" class="form-control" placeholder="{{ ucfirst($key) }}">
+                                        <input type="text" wire:model="settings.{{ $key }}" id="{{ $key }}" name="{{ $key }}" class="form-control form-control-sm" placeholder="{{ ucfirst($key) }}">
                                         @endif
                                     </div>
                                     @endforeach

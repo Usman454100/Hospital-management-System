@@ -23,7 +23,7 @@
                         <div class="form-group">
                             <label for="Price">Medicine Price</label>
                             <input type="number" name="Price" id="" wire:model.lazy="price"
-                                placeholder="Enter Medicine Price" class="form-control" required cols="30"
+                                placeholder="Enter Medicine Price" class="form-control form-control-sm" required cols="30"
                                 rows="5"></textarea>
                         </div>
                         @error('price')
@@ -33,7 +33,7 @@
                         <div class="form-group">
                             <label for="quantity">Medicine Quantity</label>
                             <input type="number" name="quantity" wire:model.lazy="quantity"
-                                placeholder="Enter Medicine Quantity" class="form-control" required cols="30"
+                                placeholder="Enter Medicine Quantity" class="form-control form-control-sm" required cols="30"
                                 rows="5"></textarea>
                         </div>
                         @error('quantity')
@@ -43,7 +43,7 @@
                         <div class="form-group">
                             <label for="code">Medicine Code</label>
                             <input type="text" name="code" wire:model.lazy="code"
-                                placeholder="Enter Medicine Code" class="form-control" required cols="30"
+                                placeholder="Enter Medicine Code" class="form-control form-control-sm" required cols="30"
                                 rows="5"></textarea>
                         </div>
                         @error('code')

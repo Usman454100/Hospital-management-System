@@ -103,7 +103,7 @@ class Doctoravailable extends Component
                 'specializations' => $this->specialization,
                 'schedule' => json_encode($this->schedule),
             ]);
-            session()->flash('success', 'Doctor Profile updated successfully!');
+            session()->flash('message', 'Doctor Profile updated successfully!');
         } else {
             doctoravailabilty::create([
                 'doctor_id' => $this->doctorname,
@@ -115,7 +115,7 @@ class Doctoravailable extends Component
                 'specializations' => $this->specialization,
                 'schedule' => json_encode($this->schedule),
             ]);
-            session()->flash('success', 'Doctor Profile created successfully!');
+            session()->flash('message', 'Doctor Profile created successfully!');
         }
 
         $this->resetForm();

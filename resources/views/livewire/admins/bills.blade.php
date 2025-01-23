@@ -23,7 +23,7 @@
 
                         <div class="form-group">
                             <label for="pat">Patient ID</label>
-                            <select name="pat" wire:model.lazy="patients_id" class="form-control" required>
+                            <select name="pat" wire:model.lazy="patients_id" class="form-control form-control-sm" required>
                                 <option selected>Choose Patient</option>
                                 @forelse ($patients as $patient)
                                     <option value="{{ $patient->id }}">{{ $patient->name }}</option>
@@ -39,7 +39,7 @@
                         <div class="form-group">
                             <label for="amount">Amount</label>
                             <input type="number" placeholder="Enter Amount KPR" name="amount" wire:model.lazy="amount"
-                                class="form-control">
+                                class="form-control form-control-sm">
                             @error('amount')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
@@ -47,7 +47,7 @@
 
                         <div class="form-group">
                             <label for="payed">Payed</label>
-                            <input type="checkbox" name="payed" wire:model.lazy="payed" class="form-control">
+                            <input type="checkbox" name="payed" wire:model.lazy="payed" class="form-control form-control-sm">
                             @error('payed')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror

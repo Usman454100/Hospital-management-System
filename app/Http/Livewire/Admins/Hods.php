@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Admins;
 
 use App\Models\hod;
 use App\Models\doctor;
+use App\Models\employee;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -83,14 +84,17 @@ class Hods extends Component
                 'hods' => hod::latest()->paginate(10),
             ])->layout('admins.layouts.app');
         } else if ($this->_page == "create") {
-            $ids = hod::pluck('doctor_id')->toArray();
+            // $ids = hod::pluck('doctor_id')->toArray();
             return view('livewire.admins.hod.create', [
-                'doctors' => doctor::whereNotIn('id', $ids)->get()
+                // 'doctors' => doctor::whereNotIn('id', $ids)->get()
+                'doctors' => employee::where('doctor')->get()
             ]);
         } else if ($this->_page == "edit") {
             $ids = hod::pluck('doctor_id')->toArray();
             return view('livewire.admins.hod.edit', [
-                'doctors' => doctor::whereNotIn('id', $ids)->get()
+                // 'doctors' => doctor::whereNotIn('id', $ids)->get()
+                'doctors' => employee::where('doctor')->get()
+
             ]);
         }
     }

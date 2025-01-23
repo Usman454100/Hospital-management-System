@@ -9,19 +9,18 @@ class CreateEmployeeAttendancesTable extends Migration
     /**
      * Run the migrations.
      *
-     * @return void 
+     * @return void
      */
     public function up()
     {
         Schema::create('employee_attendances', function (Blueprint $table) {
             $table->id(); 
-            $table->unsignedBigInteger('employee_id');
+            $table->foreignId('employee_id')->references('id')->on('employees')->onDelete('cascade');
             $table->string('status');
             $table->time('entry_time')->nullable();
             $table->time('exit_time')->nullable();
             $table->date('attendance_date');
             $table->timestamps();
-            $table->foreign('employee_id')->references('id')->on('employees')->onDelete('cascade');
         });
     }
 

@@ -47,7 +47,9 @@
 #sidebar ul li a:hover,
 #sidebar ul li a.active {
     color: #fff;
-    background: #2196F3;
+    background: linear-gradient(150deg, #39b49b, #2575fc);
+    border-radius : 15px;
+    margin : 5px;
 }
 
 #sidebar ul li.active>a,

@@ -106,7 +106,7 @@ class Appiontment extends Component
         return view('livewire.admins.appiontment',[
             'patients'=> patient::all(),
             'nurses'=> nurse::all(),
-            'doctors'=> doctor::all(),
+            // 'doctors'=> doctor::all(),
             'appointments'=> appointment::all(),
         ])->layout('admins.layouts.app');
     }

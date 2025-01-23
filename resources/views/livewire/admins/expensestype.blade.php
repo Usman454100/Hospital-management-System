@@ -1,21 +1,31 @@
 <div>
+    <link href="/css/card.css" rel="stylesheet">
+    @if (session()->has('message'))
+       <div class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
+                    <span>{{ session('message') }}</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                   </div>
+            </div>
+        </div>
+       </div>
+    @endif
     <div class="container">
         <div class="row">
             <div class="col">
-                <div class="card">
-                    <div class="card-header d-flex">
+                <div class="custom-card card">
+                    <div class="card-header card-header-sm d-flex">
                         <h5>Expense Types</h5>
-                        <span class="text-info ml-5">
-                            @if (session()->has('message'))
-                                {{ session('message') }}
-                            @endif
-                        </span>
                     </div>
                     <div class="card-body">
                             <form wire:submit.prevent="{{ $editMode ? 'update()' : 'save()' }}">
                                 <div class="row mb-2">
                                     <div class="col-md-4">
-                                        <input type="text" wire:model="expense_type" class="form-control form-control-sm" placeholder="Add Expense Type">
+                                        <input type="text" wire:model="expense_type" class="form-control form-control-sm form-control form-control-sm-sm" placeholder="Add Expense Type">
                                         @error('expense_type') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-2 "><button type="submit" class="btn btn-sm btn-info float-left">{{ $editMode ? 'Update' : 'Save' }}</button></div>

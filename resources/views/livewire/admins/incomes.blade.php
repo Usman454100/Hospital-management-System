@@ -1,10 +1,11 @@
 <div>
+    <link href="/css/card.css" rel="stylesheet">
     @if ($check === true)
     <div class="container">
         <div class="row">
             <div class="col">
-                <div class="card">
-                    <div class="card-header">
+                <div class="custom-card card">
+                    <div class="card-header py-3">
                         <h5>Income Source</h5>
                     </div>
                     <div class="card-body">
@@ -12,7 +13,7 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <select class="form-control" wire:model="income_type">
+                                        <select class="form-control form-control-sm" wire:model="income_type">
                                             <option value="" selected>Income Type</option>
                                            @foreach ($incometype as $row)
                                                <option value="{{ $row->income_type }}">{{ $row->income_type }}</option>
@@ -23,7 +24,7 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <input type="text" class="form-control" wire:model="name" placeholder="Name">
+                                        <input type="text" class="form-control form-control-sm" wire:model="name" placeholder="Name">
                                         @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
@@ -31,13 +32,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <input type="text" class="form-control" wire:model="invoice_number" placeholder="Invoice  Number">
+                                        <input type="text" class="form-control form-control-sm" wire:model="invoice_number" placeholder="Invoice  Number">
                                         @error('invoice_number') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <input type="date" class="form-control" wire:model="date" placeholder="Date">
+                                        <input type="date" class="form-control form-control-sm" wire:model="date" placeholder="Date">
                                         @error('date') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
@@ -45,13 +46,13 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <input type="number" class="form-control" wire:model="amount" placeholder="Amount (Rs) ">
+                                        <input type="number" class="form-control form-control-sm" wire:model="amount" placeholder="Amount (Rs) ">
                                         @error('amount') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <input type="file" class="form-control" wire:model="document" placeholder="document ">
+                                        <input type="file" class="form-control form-control-sm" wire:model="document" placeholder="document ">
                                         @error('document') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     {{-- New Photo Preview 
@@ -64,7 +65,7 @@
                             <div class="row">
                                 <div class="col">
                                     <div class="form-group">
-                                        <textarea class="form-control" wire:model="description" placeholder="Write Some Description... "></textarea>
+                                        <textarea class="form-control form-control-sm" wire:model="description" placeholder="Write Some Description... "></textarea>
                                         @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
@@ -84,26 +85,28 @@
         </div>
     </div>
     @else
+    @if (session()->has('message'))
+       <div class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
+                    <span>{{ session('message') }}</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                   </div>
+            </div>
+        </div>
+       </div>
+    @endif
     <div class="container">
         <div class="row">
             <div class="col">
-                <div class="card">
-                    <div class="row">
-                        <div class="col-md-5">
-                        @if (session()->has('message'))
-                           <div class="alert alert-success alert-sm">
-                           {{ session('message') }}
-                           <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                           <span aria-hidden="true">&times;</span>
-                           </button>
-                          </div>
-                        @endif
-                        </div>
-                    </div>
-                    <div class="card-header">
+                <div class="custom-card card">
+                    <div class="card-header py-3">
                         <div class="row">
                             <div class="col-md-10"><h5>Income Source </h5></div>
-                            <div class="col-md-2"><div class="btn btn-sm btn-info" wire:click="true()">Add New</div></div>
+                            <div class="col-md-2"><div class="btn btn-sm btn-outline-light" wire:click="true()" style="border-radius:15px">Add New</div></div>
                         </div>
                     </div>
                     <div class="card-body">

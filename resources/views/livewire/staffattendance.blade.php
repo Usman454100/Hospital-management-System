@@ -1,23 +1,38 @@
 <div>
+    <link href="/css/card.css" rel="stylesheet">
+    @if (session()->has('message'))
+       <div class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
+                    <span>{{ session('message') }}</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                   </div>
+            </div>
+        </div>
+       </div>
+    @endif
     <div class="container">
         <div class="row">
             <div class="col">
-                <div class="card">
-                    <div class="card-header">
+                <div class="custom-card card">
+                    <div class="card-header card-header-sm">
                          <!-- Position Filter Buttons -->
                          <div class="row">
                             <div class="col-md-9">
-                                <div class="mb-3">
-                                    <button wire:click="filterByPosition(null)" class="btn btn-outline-info btn-sm mr-2">All</button>
+                                <div class="float-left">
+                                    <button wire:click="filterByPosition(null)" class="btn btn-outline-light btn-sm mr-2" style="border-radius:15px">All</button>
                                     @foreach ($positions as $position)
-                                        <button wire:click="filterByPosition('{{ $position }}')" class="btn btn-outline-info btn-sm mr-2">
+                                        <button wire:click="filterByPosition('{{ $position }}')" class="btn btn-outline-light btn-sm mr-2" style="border-radius:15px">
                                             {{ $position }}
                                         </button>
                                     @endforeach
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <input type="date" wire:model="attendanceDate"  class="form-control">
+                                <input type="date" wire:model="attendanceDate"  class="form-control form-control-sm bg-none" style="border-radius:15px">
                             </div>
                          </div>
                         

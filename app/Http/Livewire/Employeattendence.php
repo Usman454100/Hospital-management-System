@@ -113,7 +113,7 @@ class Employeattendence extends Component
             );
         }
 
-        session()->flash('success', 'Attendance saved successfully.');
+        session()->flash('message', 'Attendance saved successfully.');
     }
 
     public function render()

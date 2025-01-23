@@ -11,7 +11,7 @@
                 @empty
                     <option value="" class="text-red">{{ __('No Doctor Found!') }}</option>
                 @endforelse
-            </select>
+            </select> 
             @error('doctor')
                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
             @enderror

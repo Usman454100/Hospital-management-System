@@ -23,7 +23,7 @@
 
                         <div class="form-group">
                             <label for="patient">Select Patient</label>
-                            <select name="patient" wire:model.lazy="patient" class="form-control" required>
+                            <select name="patient" wire:model.lazy="patient" class="form-control form-control-sm" required>
                                 @forelse ($patients as $patient)
                                     <option value="{{ $patient->id }}">{{ $patient->name }}</option>
                                 @empty
@@ -37,7 +37,7 @@
 
                         <div class="form-group">
                             <label for="Nurse">Select Nurse</label>
-                            <select name="Nurse" wire:model.lazy="nurse" class="form-control" required>
+                            <select name="Nurse" wire:model.lazy="nurse" class="form-control form-control-sm" required>
                                 @forelse ($nurses as $nurse)
                                     <option value="{{ $nurse->id }}">{{ $nurse->name }}</option>
                                 @empty
@@ -52,7 +52,7 @@
 
                         <div class="form-group">
                             <label for="Doctor">Select Doctor</label>
-                            <select name="Doctor" wire:model.lazy="doctor" class="form-control" required>
+                            <select name="Doctor" wire:model.lazy="doctor" class="form-control form-control-sm" required>
                                 @forelse ($doctors as $doctor)
                                     <option value="{{ $doctor->id }}">{{ $doctor->name }}</option>
                                 @empty
@@ -66,7 +66,7 @@
 
                         <div class="form-group">
                             <label for="end_time">Start Time Of Appointment</label>
-                            <input type="datetime-local" name="end_time" class="form-control"
+                            <input type="datetime-local" name="end_time" class="form-control form-control-sm"
                                 placeholder="Set End Time Of Appointment" wire:model.lazy="start_timeee" />
                             <p class="text-info">Current Value: {{ $start_timeee }}</p>
                             @error('start_timeee')
@@ -76,7 +76,7 @@
 
                         <div class="form-group">
                             <label for="end_time">End Time Of Appointment</label>
-                            <input type="datetime-local" name="end_time" class="form-control"
+                            <input type="datetime-local" name="end_time" class="form-control form-control-sm"
                                 placeholder="Set End Time Of Appointment" wire:model.lazy="endtime" />
                             <p class="text-info">Current Value: {{ $endtime }}</p>
                             @error('endtime')

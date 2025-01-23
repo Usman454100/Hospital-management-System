@@ -127,13 +127,13 @@ class Operationreport extends Component
             ])->layout('admins.layouts.app');
         } elseif ($this->_page == "create") {
             return view('livewire.admins.operationreport.create', [
-                'doctors' => doctor::all(),
+                // 'doctors' => doctor::all(),
                 'patients' => patient::all(),
             ])->layout('admins.layouts.app');
         } elseif ($this->_page == "edit") {
             return view('livewire.admins.operationreport.edit', [
                 'report' => ModelsOperationreport::findOrFail($this->edit_operation_report_id),
-                'doctors' => doctor::all(),
+                // 'doctors' => doctor::all(),
                 'patients' => patient::all(),
             ])->layout('admins.layouts.app');
         }

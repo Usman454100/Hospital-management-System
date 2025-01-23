@@ -21,7 +21,7 @@
     <!-- Mobile Metas -->
     <meta name="viewport" content="initial-scale=1, maximum-scale=1">
     <!-- Site Icons -->
-    <link rel="shortcut icon" href="{{ config('app.url') . 'storage/' . $settings["icon"]}} " type="image/x-icon" />
+    {{-- <link rel="shortcut icon" href="{{ config('app.url') . 'storage/' . $settings["icon"]}} " type="image/x-icon" /> --}}
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="{{ config('app.url') }}css/bootstrap.min.css">

@@ -105,7 +105,7 @@ class Birthreport extends Component
     {
         return view('livewire.admins.birthreport',[
             'BirthReports' => ModelsBirthreport::latest()->paginate(10),
-            'doctors' => doctor::all(),
+            // 'doctors' => doctor::all(),
             'patients' => patient::all(),
         ])->layout('admins.layouts.app'); 
     }

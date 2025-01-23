@@ -8,9 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class doctoravailabilty extends Model
 {
     use HasFactory;
+    protected $table = 'doctoravailabilties';
     protected $fillable = [
         'doctor_id', 
-        'consultation_duration', 
+        'consultation_duration',  
         'shift', 
         'charge_type', 
         'amount',

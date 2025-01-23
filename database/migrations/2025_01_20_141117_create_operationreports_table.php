@@ -17,7 +17,6 @@ class CreateOperationreportsTable extends Migration
             $table->id();
             $table->foreignId("patient_id")->constrained()->cascadeOnDelete();
             $table->text("description");
-            $table->foreignId("doctor_id")->constrained()->cascadeOnDelete();
             $table->enum("status", ["pending", "completed"])->default("pending");
             $table->timestamps();
             $table->softDeletes();

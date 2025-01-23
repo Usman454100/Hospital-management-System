@@ -129,7 +129,7 @@ public function hold()
             $this->fill($this->appointments->toArray());
             $this->updateDoctorDetails($this->doctor_id); // Load slots for the doctor
         } else {
-            session()->flash('alert','No Data Availlable.');
+            session()->flash('message','No Data Availlable.');
             $this->resetForm();
         }
     }
@@ -155,7 +155,7 @@ public function hold()
 
         $this->updateDoctorDetails($this->doctor_id);
     } else {
-        session()->flash('alert', 'Appointment not found.');
+        session()->flash('message', 'Appointment not found.');
     }
 }
 

@@ -23,7 +23,7 @@
                         <div class="form-group">
                             <label for="Name">Name</label>
                             <input type="text" name="Name" wire:model.lazy="name" placeholder="Enter Name"
-                                class="form-control" />
+                                class="form-control form-control-sm" />
                             @error('name')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
@@ -31,7 +31,7 @@
                         <div class="form-group">
                             <label for="Email">Email</label>
                             <input type="Email" name="Email" wire:model.lazy="email" placeholder="Enter Email"
-                                class="form-control" />
+                                class="form-control form-control-sm" />
                             @error('email')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
@@ -39,7 +39,7 @@
                         <div class="form-group">
                             <label for="Address">Address</label>
                             <input type="text" name="Address" wire:model.lazy="address" placeholder="Enter Address"
-                                class="form-control" />
+                                class="form-control form-control-sm" />
                             @error('address')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
@@ -47,14 +47,14 @@
                         <div class="form-group">
                             <label for="Phone">Phone</label>
                             <input type="number" min="0" max="10000000000000" name="Phone"
-                                wire:model.lazy="phone" placeholder="Enter Phone" class="form-control" />
+                                wire:model.lazy="phone" placeholder="Enter Phone" class="form-control form-control-sm" />
                             @error('phone')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="form-group">
                             <label for="Department">Gender</label>
-                            <select name="Department" wire:model.lazy="gender" class="form-control">
+                            <select name="Department" wire:model.lazy="gender" class="form-control form-control-sm">
                                 <option value="Male" class="text-red">{{ __('Male') }}</option>
                                 <option value="Female" class="text-red">{{ __('Female') }}</option>
                             </select>
@@ -65,7 +65,7 @@
                         <div class="form-group">
                             <label for="qualification">Qualification</label>
                             <input type="text" name="qualification" wire:model.lazy="qualification"
-                                placeholder="Enter qualification" class="form-control" />
+                                placeholder="Enter qualification" class="form-control form-control-sm" />
                             @error('qualification')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
@@ -74,7 +74,7 @@
                             x-on:livewire-upload-finish="isUploading = false"
                             x-on:livewire-upload-error="isUploading = false"
                             x-on:livewire-upload-progress="progress = $event.detail.progress">
-                            <label class="form-control-label">Photo</label>
+                            <label class="form-control form-control-sm-label">Photo</label>
                             <div class="custom-file">
                                 <input type="file" name="Photo" wire:model.lazy="photo" class="custom-file-input ">
                                 <label class="custom-file-label">{{ __('Choose Photo') }}</label>
@@ -106,7 +106,7 @@
                         <div class="form-group">
                             <label for="position">Position</label>
                             <input type="text" name="position" wire:model.lazy="position"
-                                placeholder="Enter Nurse Position" class="form-control" />
+                                placeholder="Enter Nurse Position" class="form-control form-control-sm" />
                             @error('position')
                                 <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
                             @enderror
@@ -115,7 +115,7 @@
                         <div class="form-group">
                             <label for="reg">Registered</label>
                             <input type="checkbox" wire:model.lazy="registered" class="form-check">
-                            {{-- <select name="reg" wire:model.lazy="registered" class="form-control"> --}}
+                            {{-- <select name="reg" wire:model.lazy="registered" class="form-control form-control-sm"> --}}
                             {{-- <option selected  class="text-red">{{ __('Choose') }}</option> --}}
                             {{-- <option value="1" class="text-red">{{ __('Registered') }}</option> --}}
                             {{-- <option value="0" class="text-red">{{ __('UnRegistered') }}</option> --}}

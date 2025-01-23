@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateHodsTable extends Migration
+class CreateDoctorsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,8 @@ class CreateHodsTable extends Migration
      */
     public function up()
     {
-        Schema::create('hods', function (Blueprint $table) {
+        Schema::create('doctors', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('doctor_id')->constraned();
             $table->timestamps();
         });
     }
@@ -27,6 +26,6 @@ class CreateHodsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('hods');
+        Schema::dropIfExists('doctors');
     }
 }

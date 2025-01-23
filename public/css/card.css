@@ -1,0 +1,47 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    /* justify-content: center;
+    align-items: center; */
+    height: 100vh;
+    margin: 0;
+  }
+
+  .custom-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .custom-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, #39b49b, #2575fc);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    padding: 20px;
+  }
+
+  .card-body {
+    padding: 20px;
+    /* text-align: center; */
+  }
+
+  .card-body h5 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #343a40;
+  }
+
+  .card-body p {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 20px;
+  }

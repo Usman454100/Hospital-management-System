@@ -25,8 +25,8 @@
 <body class="clinic_version">
 
     <div class="wrapper">
-        <nav id="sidebar" class=" mt-4" >
-            <ul class="mt-5 list-unstyled components text-secondary">
+        <nav id="sidebar" class=" mt-4">
+            <ul class="mt-5 list-unstyled components text-secondary" >
 
                 {{-- Admin Menues --}}
                 @can('isadmin')
@@ -83,7 +83,7 @@
                     <a href="{{ route('employeinfo') }}"><i class="fas fa-file-alt"></i>HRM</a>
                 </li> --}}
                 <li>
-                    <a href="{{ route('app') }}"><i class="fas fa-file-alt"></i> Doctor Appointment</a>
+                    <a href="{{ route('app') }}"><i class="fas fa-file-alt"></i> Appointment</a>
                 </li>
                 {{-- <li>
                     <a href="{{ route('admin_docters') }}"><i class="fas fa-file-alt"></i>Docters</a>
@@ -114,11 +114,11 @@
                     <a href="{{ route('patient_bills') }}"><i class="fas fa-file-alt"></i>Bills</a>
                 </li>
                 <li>
-                    <a href="{{ route('medicinesStore') }}"><i class="fas fa-file-alt"></i>Medicines Store</a>
+                    <a href="{{ route('medicinesStore') }}"><i class="fas fa-file-alt"></i>Medicines</a>
                 </li>
-                {{-- <li>
+                <li>
                     <a href="{{ route('hods') }}"><i class="fas fa-file-alt"></i>HOD's</a>
-                </li> --}}
+                </li>
                 {{-- <li>
                     <a href="{{ route('blocks') }}"><i class="fas fa-file-alt"></i>Blocks</a>
                 </li> --}}
@@ -136,8 +136,8 @@
                     <a href="{{ route('admin_settings') }}"><i class="fas fa-cog"></i>Settings</a>
                 </li> --}}
                 <li class="nav-item">
-                    <a class="nav-link collapsed text-truncate" href="{{ route('admin_settings') }}" data-toggle="collapse" data-target="#submenu2"><i class="fas fa-cog"></i> Settings</a></a>
-                    <div class="collapse" id="submenu2" aria-expanded="false">
+                    <a class="nav-link collapsed text-truncate" href="{{ route('admin_settings') }}" data-toggle="collapse" data-target="#submenu4"><i class="fas fa-cog"></i> Settings</a></a>
+                    <div class="collapse" id="submenu4" aria-expanded="false">
                         <ul class="flex-column pl-2 nav">
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('patients_beds') }}"><span><i class="fas fa-file-alt"></i> Beds</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('Rooms') }}"><span><i class="fas fa-file-alt"></i> Rooms</span></a></li>
@@ -238,11 +238,11 @@
             </ul> 
         </nav>
         <div id="body" class="active">
-            <nav class="navbar navbar-expand-lg fixed-top navbar-white bg-white">
-                <button type="button" id="sidebarCollapse" class="btn btn-light"><i
+            <nav class="navbar navbar-expand-lg fixed-top navbar-white bg-white"  style="background: linear-gradient(135deg, #39b49b, #2575fc);">
+                <button type="button" id="sidebarCollapse" class="btn btn-light btn-sm"><i
                         class="fas fa-bars"></i><span></span></button>
-                        <h3 class="ml-3 text-info">Hospital Management System</h3>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <h5 class="ml-3 mt-2 text-light">Hospital Management System</h5>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent" >
                     <ul class="nav navbar-nav ml-auto">
                         {{-- <li class="nav-item dropdown">
                             <div class="nav-dropdown">
@@ -270,11 +270,11 @@
                         </li> --}}
                         <li class="nav-item dropdown">
                             <div class="nav-dropdown">
-                                <a href="" class="nav-item nav-link dropdown-toggle text-secondary"
+                                <a href="" class="nav-item nav-link dropdown-toggle text-light"
                                     data-toggle="dropdown"><i class="fas fa-user"></i>
                                     <span>{{ auth()->user()->name ?? '' }}</span> <i style="font-size: .8em;"
                                         class="fas fa-caret-down"></i></a>
-                                <div class="dropdown-menu dropdown-menu-right nav-link-menu">
+                                <div class="dropdown-menu dropdown-menu-right nav-link-menu" >
                                     <ul class="nav-list">
                                         @can('isadmin')
                                         <li><a href="{{ route('changepassword') }}" class="dropdown-item"><i
@@ -353,6 +353,12 @@
                     {{-- <script src="{{  config('app.url') }}assets/vendor/chartsjs/Chart.min.js"></script> --}}
                     {{-- <script src="{{  config('app.url') }}assets/js/dashboard-charts.js"></script> --}}
                     <script src="{{ config('app.url') }}assets/js/script.js"></script>
+                    <script>
+                        document.getElementById('sidebarCollapse').addEventListener('click', function () {
+                            const sidebar = document.getElementById('sidebar');
+                            sidebar.classList.toggle('d-none'); // Toggles the Bootstrap 'd-none' class
+                        });
+                    </script>   
+                     
 </body>
-
 </html>

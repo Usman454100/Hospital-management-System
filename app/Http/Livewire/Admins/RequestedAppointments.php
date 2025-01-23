@@ -137,12 +137,12 @@ class RequestedAppointments extends Component
         } elseif ($this->_page == "create") {
             return view('livewire.admins.requested-appointments.create', [
                 'patients' => patient::all(),
-                'doctors' => doctor::all(),
+                // 'doctors' => doctor::all(),
             ])->layout('admins.layouts.app');
         } elseif ($this->_page == "edit") {
             return view('livewire.admins.requested-appointments.edit', [
                 'appointment' => requestedAppointment::findOrFail($this->edit_operation_report_id),
-                'doctors' => doctor::all(),
+                // 'doctors' => doctor::all(),
                 'patients' => patient::all(),
             ])->layout('admins.layouts.app');
         }

@@ -24,7 +24,7 @@
                     <div class="row">
                         <div class="col-md-6 form-group">
                             <label for="patient">Patient</label>
-                            <select name="patient" wire:model.lazy="patient" class="form-control" required>
+                            <select name="patient" wire:model.lazy="patient" class="form-control form-control-sm" required>
                                 <option value="" selected>Choose Patient</option>
                                 @forelse ($patients as $patient)
                                     <option value="{{ $patient->name }}">{{ $patient->name }}</option>
@@ -39,7 +39,7 @@
                         </div>
                         <div class="col-md-6 form-group">
                             <label for="Docter">Docter</label>
-                            <select name="Docter" class="form-control" wire:model.lazy="doctor" required>
+                            <select name="Docter" class="form-control form-control-sm" wire:model.lazy="doctor" required>
                                 <option value="" selected>Choose Doctor</option>
                                 @forelse ($doctors as $doctor)
                                     <option value="{{ $doctor->name }}">{{ $doctor->name }}</option>
@@ -53,7 +53,7 @@
                         </div>
                         <div class="col form-group">
                             <label for="Details">Details</label>
-                            <textarea name="Details" id="Details" wire:model.lazy="details" placeholder="Enter Birth Details" class="form-control"
+                            <textarea name="Details" id="Details" wire:model.lazy="details" placeholder="Enter Birth Details" class="form-control form-control-sm"
                                 required cols="30" rows="5"></textarea>
                         </div>
                         @error('details')

@@ -19,7 +19,6 @@ class CreateRequestedAppointmentsTable extends Migration
             $table->string('email', 150)->nullable()->default('text');
             $table->string('phone', 13);
             $table->string('address', 150);
-            $table->foreignId("doctor_id")->constrained()->cascadeOnDelete();
             $table->string('message', 600)->default('text');
             $table->timestamp('stime')->nullable();
             $table->timestamps();

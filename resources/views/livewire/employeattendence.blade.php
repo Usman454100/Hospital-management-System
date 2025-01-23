@@ -1,15 +1,16 @@
 <div>
-    <div class="card">
-        <div class="card-header">
+    <link href="/css/card.css" rel="stylesheet">
+    <div class="custom-card card">
+        <div class="card-header py-2">
             <div class="row">
-                <div class="col">
+                <div class="col mt-2">
                     <button type="button" wire:click="set_filter('all')"
-                        class="btn {{ $selectedFilter === 'all' ? 'btn-outline-primary' : 'btn-outline-info' }} btn-sm">All</button>
+                        class="btn {{ $selectedFilter === 'all' ? 'btn-outline-light' : 'btn-outline-light' }} btn-sm" style="border-radius: 15px">All</button>
                     @foreach ($positions as $filter)
                         <button type="button" wire:click="set_filter('{{ $filter }}')"
-                            class="btn {{ $selectedFilter === $filter ? 'btn-outline-primary' : 'btn-outline-info' }} btn-sm">{{ ucfirst($filter) }}</button>
+                            class="btn {{ $selectedFilter === $filter ? 'btn-outline-light' : 'btn-outline-light' }} btn-sm" style="border-radius: 15px">{{ ucfirst($filter) }}</button>
                     @endforeach
-                    <input type="date" wire:model="attendanceDate" class="form-control d-inline-block w-auto" style="margin-left: 200px">
+                    <input type="date" wire:model="attendanceDate" class="form-control form-control-sm d-inline-block w-auto" style="margin-left: 200px;border-radius: 15px">
                     
                     <!-- Status Filter Buttons -->
                     <div class="mt-4">
@@ -60,8 +61,8 @@
                                         value="{{ $status }}"> {{ ucfirst($status) }} </label>
                                     @endforeach
                                 </td>                                
-                                <td><input type="time" wire:model.defer="employees.{{ $index }}.entry_time" class="form-control" style="font-size:11px"></td>
-                                <td><input type="time" wire:model.defer="employees.{{ $index }}.exit_time" class="form-control" style="font-size:11px"></td>
+                                <td><input type="time" wire:model.defer="employees.{{ $index }}.entry_time" class="form-control form-control-sm" style="font-size:11px;border-radius: 15px"></td>
+                                <td><input type="time" wire:model.defer="employees.{{ $index }}.exit_time" class="form-control form-control-sm" style="font-size:11px;border-radius: 15px"></td>
                             </tr>
                         @empty
                         <tr>

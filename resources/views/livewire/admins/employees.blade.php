@@ -1,18 +1,19 @@
 <div>
+    <link href="/css/card.css" rel="stylesheet">
     @if ($check == true) 
-    <div class="container">
+    <div class="container-fluid">
         <div class="row justify-content-center">
             <div class="col">
                 {{-- <h3 class="text-info">{{ env('APP_NAME') }} HRM</h3> --}}
-                <div class="card">
-                    <div class="card-header text-info text-center">
+                <div class="custom-card card">
+                    <div class="card-header text-light text-center">
                         <h5>{{ $editMode ? 'Update' : 'Create' }} Human Resource Management System</h5> 
                     </div>
                     <div class="card-body">
                             <form wire:submit.prevent="{{ $editMode ? 'updateinfo()' : 'saveinfo()' }}"> 
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                        <select wire:model="position" class="form-control">
+                                        <select wire:model="position" class="form-control form-control-sm">
                                             <option value="" selected>Employe Position</option>
                                             @foreach ($positions as $row)
                                                 <option value="{{ $row }}">{{ $row }}</option>
@@ -21,7 +22,7 @@
                                         @error('position') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <select wire:model="department" class="form-control">
+                                        <select wire:model="department" class="form-control form-control-sm">
                                             <option value="" selected>Department</option>
                                             <option value="ICU">ICU</option>
                                             <option value="OPD">OPD</option>
@@ -31,27 +32,27 @@
                                         @error('department') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="specialist" class="form-control" placeholder="Specialist">
+                                        <input type="text" wire:model="specialist" class="form-control form-control-sm" placeholder="Specialist">
                                          @error('specialist') <span class="text-danger">{{ $message }}</span> @enderror
                                      </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                       <input type="text" wire:model="first_name" class="form-control" placeholder="First Name">
+                                       <input type="text" wire:model="first_name" class="form-control form-control-sm" placeholder="First Name">
                                         @error('first_name') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="last_name" class="form-control" placeholder="Last Name">
+                                        <input type="text" wire:model="last_name" class="form-control form-control-sm" placeholder="Last Name">
                                         @error('last_name') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="father_name" class="form-control" placeholder="Father Name">
+                                        <input type="text" wire:model="father_name" class="form-control form-control-sm" placeholder="Father Name">
                                         @error('father_name') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                        <select wire:model="gender" class="form-control">
+                                        <select wire:model="gender" class="form-control form-control-sm">
                                             <option value="" selected>Gender</option>
                                             <option value="Male">Male</option>
                                             <option value="Female">Female</option>
@@ -60,7 +61,7 @@
                                         @error('gender') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <select wire:model="marital_status" class="form-control">
+                                        <select wire:model="marital_status" class="form-control form-control-sm">
                                             <option value="" selected>Martial Status</option>
                                             <option value="Single">Single</option>
                                             <option value="Married">Married</option>
@@ -69,7 +70,7 @@
                                         @error('marital_status') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <select wire:model="blood_group" class="form-control">
+                                        <select wire:model="blood_group" class="form-control form-control-sm">
                                             <option value="" selected>Blood Group</option>
                                             <option value="A+" class="text-red">A+</option>
                                             <option value="A-" class="text-red">A-</option>
@@ -85,14 +86,14 @@
                                     <div class="col-md-4 form-group">
                                         <div class="row">
                                             <div class="col-md-4 mt-2"><strong class="text-secondary">Birth Date</strong></div>
-                                            <div class="col-md-8"><input type="date" wire:model="date_of_birth" class="form-control" placeholder="Birth Date"></div>
+                                            <div class="col-md-8"><input type="date" wire:model="date_of_birth" class="form-control form-control-sm" placeholder="Birth Date"></div>
                                             @error('date_of_birth') <span class="text-danger">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                     <div class="col-md-4 form-group">
                                         <div class="row">
                                             <div class="col-md-4 mt-2"><strong class="text-secondary">Join Date</strong></div>
-                                            <div class="col-md-8"><input type="date" wire:model="date_of_joining" class="form-control" placeholder="Joining Date"></div>
+                                            <div class="col-md-8"><input type="date" wire:model="date_of_joining" class="form-control form-control-sm" placeholder="Joining Date"></div>
                                             @error('date_of_joining') <span class="text-danger">{{ $message }}</span> @enderror
                                         </div>
  
@@ -100,22 +101,22 @@
                                     <div class="col-md-4 form-group">
                                         <div class="row">
                                             <div class="col-md-4 mt-2"><strong class="text-secondary">Phone No</strong></div>
-                                            <div class="col-md-8"><input type="number" wire:model="phone" class="form-control" placeholder="Phone No"></div>
+                                            <div class="col-md-8"><input type="number" wire:model="phone" class="form-control form-control-sm" placeholder="Phone No"></div>
                                             @error('phone') <span class="text-danger">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                       <input type="number" wire:model="emergency_contact" class="form-control" placeholder="Emergency Contact">
+                                       <input type="number" wire:model="emergency_contact" class="form-control form-control-sm" placeholder="Emergency Contact">
                                         @error('emergency_contact') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="email" wire:model="email" class="form-control" placeholder="E-Mail">
+                                        <input type="email" wire:model="email" class="form-control form-control-sm" placeholder="E-Mail">
                                         @error('email') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="file" wire:model="{{ 'photo' }}" class="form-control">
+                                        <input type="file" wire:model="{{ 'photo' }}" class="form-control form-control-sm">
                                         @error('photo') <span class="text-danger">{{ $message }}</span> @enderror
                                     {{-- New Photo Preview  --}}
                                     @if ($photo)
@@ -126,40 +127,40 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                       <input type="text" wire:model="current_address" class="form-control" placeholder="Current Address">
+                                       <input type="text" wire:model="current_address" class="form-control form-control-sm" placeholder="Current Address">
                                         @error('current_address') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="qualification" class="form-control" placeholder="Qualification">
+                                        <input type="text" wire:model="qualification" class="form-control form-control-sm" placeholder="Qualification">
                                         @error('qualification') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="work_experience" class="form-control" placeholder="Work Experience">
+                                        <input type="text" wire:model="work_experience" class="form-control form-control-sm" placeholder="Work Experience">
                                         @error('work_experience') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                       <input type="text" wire:model="specialization" class="form-control" placeholder="Specialization">
+                                       <input type="text" wire:model="specialization" class="form-control form-control-sm" placeholder="Specialization">
                                         @error('specialization') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="cnic_no" class="form-control" placeholder="CNIC No">
+                                        <input type="text" wire:model="cnic_no" class="form-control form-control-sm" placeholder="CNIC No">
                                         @error('cnic_no') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="note" class="form-control" placeholder="Note">
+                                        <input type="text" wire:model="note" class="form-control form-control-sm" placeholder="Note">
                                         @error('note') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <h5>Payroll</h5>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                       <input type="number" wire:model="basic_salary" class="form-control" placeholder="Salary">
+                                       <input type="number" wire:model="basic_salary" class="form-control form-control-sm" placeholder="Salary">
                                         @error('basic_salary') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <select wire:model="contract_type" class="form-control">
+                                        <select wire:model="contract_type" class="form-control form-control-sm">
                                             <option value="" selected>Contract Type</option>
                                             <option value="Permanent">Permanent</option>
                                             <option value="Contract">Contract</option>
@@ -169,53 +170,53 @@
                                         @error('contract_type') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="number" wire:model="work_shift_hours" class="form-control" placeholder="Working Hours">
+                                        <input type="number" wire:model="work_shift_hours" class="form-control form-control-sm" placeholder="Working Hours">
                                         @error('work_shift_hours') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <h5>Leaves Count</h5>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                       <input type="number" wire:model="casual_leave" class="form-control" placeholder="Casual Leave">
+                                       <input type="number" wire:model="casual_leave" class="form-control form-control-sm" placeholder="Casual Leave">
                                         @error('casual_leave') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="number" wire:model="annual_leave" class="form-control" placeholder="Annual Leave">
+                                        <input type="number" wire:model="annual_leave" class="form-control form-control-sm" placeholder="Annual Leave">
                                         @error('annual_leave') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="number" wire:model="sick_leave" class="form-control" placeholder="Sick Leave">
+                                        <input type="number" wire:model="sick_leave" class="form-control form-control-sm" placeholder="Sick Leave">
                                         @error('sick_leave') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="number" wire:model="maternity_leave" class="form-control" placeholder="Maternity Leave">
+                                        <input type="number" wire:model="maternity_leave" class="form-control form-control-sm" placeholder="Maternity Leave">
                                         @error('maternity_leave') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="number" wire:model="paternity_leave" class="form-control" placeholder="Paternity Leave">
+                                        <input type="number" wire:model="paternity_leave" class="form-control form-control-sm" placeholder="Paternity Leave">
                                         @error('paternity_leave') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
                                 <h5>Bank Account Details</h5>
                                 <div class="row">
                                     <div class="col-md-4 form-group">
-                                       <input type="text" wire:model="account_title" class="form-control" placeholder="Account Title">
+                                       <input type="text" wire:model="account_title" class="form-control form-control-sm" placeholder="Account Title">
                                         @error('account_title') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="bank_account" class="form-control" placeholder="Bank Account No">
+                                        <input type="text" wire:model="bank_account" class="form-control form-control-sm" placeholder="Bank Account No">
                                         @error('bank_account') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="bank_name" class="form-control" placeholder="Bank Name">
+                                        <input type="text" wire:model="bank_name" class="form-control form-control-sm" placeholder="Bank Name">
                                         @error('bank_name') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="branch_code" class="form-control" placeholder="Branch Code">
+                                        <input type="text" wire:model="branch_code" class="form-control form-control-sm" placeholder="Branch Code">
                                         @error('branch_code') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                     <div class="col-md-4 form-group">
-                                        <input type="text" wire:model="bank_branch" class="form-control" placeholder="Bank Branch Name">
+                                        <input type="text" wire:model="bank_branch" class="form-control form-control-sm" placeholder="Bank Branch Name">
                                         @error('bank_branch') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
                                 </div>
@@ -223,7 +224,7 @@
                                 <div class="row">
                                     <div class="col-md-4 form-group">
                                         <label class="text-secondary">Resume file</label>
-                                       <input type="file" wire:model="resume_file" class="form-control" placeholder="Resume file">
+                                       <input type="file" wire:model="resume_file" class="form-control form-control-sm" placeholder="Resume file">
                                         @error('resume_file') <span class="text-danger">{{ $message }}</span> @enderror
                                     {{-- New Photo Preview  --}}
                                     @if ($resume_file)
@@ -233,7 +234,7 @@
                                     </div>
                                     <div class="col-md-4 form-group">
                                         <label class="text-secondary">Resignation Letter  file</label>
-                                        <input type="file" wire:model="resignation_letter" class="form-control" placeholder="Resignation Letter  file">
+                                        <input type="file" wire:model="resignation_letter" class="form-control form-control-sm" placeholder="Resignation Letter  file">
                                         @error('resignation_letter') <span class="text-danger">{{ $message }}</span> @enderror
                                     {{-- New Resignation Letter  file Preview  --}}
                                     @if ($resignation_letter)
@@ -243,7 +244,7 @@
                                     </div>
                                     <div class="col-md-4 form-group">
                                         <label class="text-secondary">Joining Letter file</label>
-                                        <input type="file" wire:model="joining_letter" class="form-control" placeholder="Joining Letter">
+                                        <input type="file" wire:model="joining_letter" class="form-control form-control-sm" placeholder="Joining Letter">
                                         @error('joining_letter') <span class="text-danger">{{ $message }}</span> @enderror
                                     {{-- New Joining Letter file Preview  --}}
                                     @if ($joining_letter)
@@ -260,33 +261,45 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
     @else
-    <div class="container" >
+    @if (session()->has('message'))
+       <div class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
+                    <span>{{ session('message') }}</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                   </div>
+            </div>
+        </div>
+       </div>
+    @endif
+    <div class="container-fluid" >
                 <div class="row">
                     <div class="col"> 
                         <h3 class="text-info">{{ env('APP_NAME') }} HRM</h3>
-                        <div class="card">
-                            <div class="card-header text-center">
+                        <div class="custom-card card">
+                            <div class="card-header card-header-sm text-center">
                                 {{-- Show Position In tab --}}
-                        <div class="text-start my-2">
-                            <button type="button" wire:click="set_filter('all')"
-                            class="btn {{ $selectedFilter === 'all' ? 'btn-info' : 'btn-outline-info' }} btn-sm mr-2">All</button>
-                        @foreach ($positions as $filter)
-                            <button type="button" wire:click="set_filter('{{ $filter }}')"
-                            class="btn {{ $selectedFilter === $filter ? 'btn-info' : 'btn-outline-info' }} btn-sm mr-2">{{ ($filter) }}</button>
-                        @endforeach
-                        <div onclick="@this.call('true'); @this.call('resetfilter')" class="btn btn-primary btn-sm">Add New</div>
-                        </div>
+                                <div class="">
+                                    <div class="text-start" style="float: left">
+                                        <button type="button" wire:click="set_filter('all')"
+                                        class="btn {{ $selectedFilter === 'all' ? 'btn-light' : 'btn-outline-light' }} btn-sm mr-2" style="border-radius : 15px">All</button>
+                                    @foreach ($positions as $filter)
+                                        <button type="button" wire:click="set_filter('{{ $filter }}')"
+                                        class="btn {{ $selectedFilter === $filter ? 'btn-light' : 'btn-outline-light' }} btn-sm mr-2" style="border-radius : 15px">{{ ($filter) }}</button>
+                                    @endforeach
+                                    </div>
+                                    <div class="text-end" style="float: right">
+                                        <div onclick="@this.call('true'); @this.call('resetfilter')" class="btn btn-outline-light btn-sm" style="border-radius : 15px">Add New</div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="card-body" style="overflow: scroll;display: grid;">
-                            @if (session()->has('message'))
-                               <div class="alert alert-success">
-                               {{ session('message') }}
-                               <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                               <span aria-hidden="true">&times;</span>
-                               </button>
-                              </div>
-                            @endif
+                            <div class="card-body">
                                 <table class="table responsive table-xs" >
                                     <tr>
                                         <th>ID</th>
