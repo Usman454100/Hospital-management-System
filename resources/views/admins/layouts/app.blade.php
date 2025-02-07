@@ -64,8 +64,15 @@
                         <ul class="flex-column pl-2 nav">
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('incometypes') }}"><i class="fas fa-file-alt"></i> <span> Income Types</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('expensestype') }}"><i class="fas fa-file-alt"></i> <span> Expense Types</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('reporttest') }}"><i class="fas fa-file-alt"></i> <span>Reports Type</span></a></li>
                         </ul>
                     </div>
+                </li>
+                <li> 
+                    <a href="{{ route('possystem') }}"><i class="fas fa-file-alt"></i>POS System</a>
+                </li>
+                <li> 
+                    <a href="{{ route('pathologist') }}"><i class="fas fa-file-alt"></i>Pathologist</a>
                 </li>
                 <li> 
                     <a href="{{ route('employees') }}"><i class="fas fa-file-alt"></i>Employees</a>

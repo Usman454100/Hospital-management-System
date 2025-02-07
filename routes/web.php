@@ -59,6 +59,9 @@ Route::middleware(['auth', 'checksuperadmin'])->group(function () {
         Route::get('/expensereport', App\Http\Livewire\Admins\Expensereport::class)->name('expensereport');
         Route::get('/incometypes', App\Http\Livewire\Admins\Incometypes::class)->name('incometypes');
         Route::get('/expensestype', App\Http\Livewire\Admins\Expensestype::class)->name('expensestype');
+        Route::get('/possystem', App\Http\Livewire\Admins\Possystem::class)->name('possystem');
+        Route::get('/pathologist', App\Http\Livewire\Admins\Pathologist::class)->name('pathologist');
+        Route::get('/reporttest', App\Http\Livewire\Reporttest::class)->name('reporttest');
     });
 
 

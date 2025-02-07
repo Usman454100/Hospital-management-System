@@ -1,107 +1,150 @@
 <?php
-
 namespace App\Http\Livewire\Admins;
 
 use Livewire\Component;
-use \App\Models\medicine;
+use App\Models\Medicine;
 use Livewire\WithPagination;
 
 class Medicinestore extends Component
 {
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
+    public $medicine_name, $medicine_code, $category, $description, $brand, $price, $purchase_price;
+    public $stock_quantity, $expiration_date, $supplier_name, $dosage;
+    public $editing = false, $medicineId;
+    public $editMode = false;
+    public $check = false;
+    public $modalVisible = false;
+    public $search = ''; // Search input
+    protected $queryString = ['search']; // Bind search query to URL
 
-    public $price;
-    public $quantity;
-    public $code;
-
-    public $edit_medicine_id;
-    public $button_text = "Add New Medicine";
-
-
-
-    public function add_medicine()
+    public function true() { $this->check = true; }
+    public function false() { $this->check = false; }
+    public function editMode() { $this->editMode = false; }
+    public function updatingSearch()
     {
-        if ($this->edit_medicine_id) {
-
-            $this->update($this->edit_medicine_id);
-
-        }else{
-            $this->validate([
-                'price' => 'required|numeric',
-                'quantity' => 'required|numeric',
-                'code' => 'required',
-                ]);
-
-                medicine::create([
-                'price'         => $this->price,
-                'quantity'         => $this->quantity,
-                'code'         => $this->code,
-            ]);
-
-            $this->price="";
-            $this->quantity="";
-            $this->code="";
-
-            session()->flash('message', 'Medicine Created successfully.');
-        }
-
+        $this->resetPage(); // Reset pagination when searching
     }
-
-
-     public function edit($id)
-    {
-        $Medicine = medicine::findOrFail($id);
-        $this->edit_medicine_id = $id;
-
-        $this->price = $Medicine->price;
-        $this->quantity = $Medicine->quantity;
-        $this->code = $Medicine->code;
-
-        $this->button_text="Update Medicine";
-    }
-
-    public function update($id)
+    public function save()
     {
         $this->validate([
-                'price' => 'required|numeric',
-                'quantity' => 'required|numeric',
-                'code' => 'required',
-            ]);
+            'medicine_name' => 'required|string|max:255',
+            'medicine_code' => 'required|unique:medicines,medicine_code,',
+            'category' => 'required|string|max:255',
+            'description' => 'required|string',
+            'brand' => 'required|string|max:255',
+            'price' => 'required|numeric',
+            'purchase_price' => 'required|numeric',
+            'stock_quantity' => 'required|integer',
+            'expiration_date' => 'required|date',
+            'supplier_name' => 'required|string|max:255',
+            'dosage' => 'required|string|max:255',
+        ]);
 
-        $Medicine = medicine::findOrFail($id);
-        $Medicine->price = $this->price;
-        $Medicine->quantity = $this->quantity;
-        $Medicine->code = $this->code;
+        Medicine::create([
+            'medicine_name' => $this->medicine_name,
+            'medicine_code' => $this->medicine_code,
+            'category' => $this->category,
+            'description' => $this->description,
+            'brand' => $this->brand,
+            'price' => $this->price,
+            'purchase_price' => $this->purchase_price,
+            'stock_quantity' => $this->stock_quantity,
+            'expiration_date' => $this->expiration_date,
+            'supplier_name' => $this->supplier_name,
+            'dosage' => $this->dosage,
+        ]);
 
-        $Medicine->save();
+        session()->flash('message', 'Medicine Added Successfully.');
+        $this->resetform();
+        $this->check = false;
+    }
 
-        $this->price="";
-        $this->quantity="";
-        $this->code="";
+    public function edit($id)
+    {
+        $medicine = Medicine::find($id);
+        $this->medicineId = $medicine->id;
+        $this->medicine_name = $medicine->medicine_name;
+        $this->medicine_code = $medicine->medicine_code;
+        $this->category = $medicine->category;
+        $this->description = $medicine->description;
+        $this->brand = $medicine->brand;
+        $this->price = $medicine->price;
+        $this->purchase_price = $medicine->purchase_price;
+        $this->stock_quantity = $medicine->stock_quantity;
+        $this->expiration_date = $medicine->expiration_date;
+        $this->supplier_name = $medicine->supplier_name;
+        $this->dosage = $medicine->dosage;
+        $this->editMode = true;
+    }
 
-        $this->edit_medicine_id="";
+    public function update()
+    {
+        $this->validate([
+            'medicine_name' => 'required|string|max:255',
+            'medicine_code' => 'required',
+            'category' => 'required|string|max:255',
+            'description' => 'required|string',
+            'brand' => 'required|string|max:255',
+            'price' => 'required|numeric',
+            'purchase_price' => 'required|numeric',
+            'stock_quantity' => 'required|integer',
+            'expiration_date' => 'required|date',
+            'supplier_name' => 'required|string|max:255',
+            'dosage' => 'required|string|max:255',
+        ]);
+
+        $medicine = Medicine::find($this->medicineId);
+        $medicine->update([
+            'medicine_name' => $this->medicine_name,
+            'medicine_code' => $this->medicine_code,
+            'category' => $this->category,
+            'description' => $this->description,
+            'brand' => $this->brand,
+            'price' => $this->price,
+            'purchase_price' => $this->purchase_price,
+            'stock_quantity' => $this->stock_quantity,
+            'expiration_date' => $this->expiration_date,
+            'supplier_name' => $this->supplier_name,
+            'dosage' => $this->dosage,
+        ]);
 
         session()->flash('message', 'Medicine Updated Successfully.');
+        $this->resetform();
+        $this->editMode = false;
+        $this->check = false;
+    }
 
-        $this->button_text = "Add New Medicine";
-
-}
-
-     public function delete($id)
+    public function delete($id)
     {
-        medicine::findOrFail($id)->delete();
+        $medicine = Medicine::find($id);
+        $medicine->delete();
         session()->flash('message', 'Medicine Deleted Successfully.');
+        $this->resetform();
+    }
 
-            $this->price="";
-            $this->quantity="";
-            $this->code="";
-}
+    public function showmedicine($id)
+    {
+        $this->medicine = Medicine::findOrFail($id);
+        $this->modalVisible = true;
+    }
+
+    public function closeModal()
+    {
+        $this->modalVisible = false;
+    }
+
+    public function resetform()
+    {
+        $this->reset(['medicine_name', 'medicine_code', 'category', 'description', 'brand', 'price', 'purchase_price', 'stock_quantity', 'expiration_date', 'supplier_name', 'dosage', 'medicineId']);
+    }
+
     public function render()
     {
-        return view('livewire.admins.medicinestore',[
-            'medicines' => medicine::latest()->paginate(10)
-        ])->layout('admins.layouts.app');
+        $medicines = Medicine::where('medicine_name', 'like', '%' . $this->search . '%')
+        ->orwhere('medicine_code', 'like', '%' . $this->search . '%')
+        ->orderBy('medicine_name', 'asc')
+        ->get();
+        return view('livewire.admins.medicinestore', compact('medicines'))->layout('admins.layouts.app');
     }
 }

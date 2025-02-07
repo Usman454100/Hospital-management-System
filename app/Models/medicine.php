@@ -4,14 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class medicine extends Model
 {
-    use HasFactory,softDeletes;
-    protected $fillable=[
+    use HasFactory;
+    protected $fillable = [
+        'medicine_name',
+        'medicine_code',
+        'category',
+        'description',
+        'brand',
         'price',
-        'quantity',
-        'code',
+        'purchase_price',
+        'stock_quantity',
+        'expiration_date',
+        'supplier_name',
+        'dosage',
     ];
 }
