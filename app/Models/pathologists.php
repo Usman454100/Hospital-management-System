@@ -9,19 +9,10 @@ class pathologists extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'patient_name',
-        'email',
-        'phone',
-        'cnic',
-        'age',
-        'gender',
-        'address',
-        'report',
-        'discount',
-        'price',
-        'date',
+        'patient_name','email','phone','cnic','age','gender','address','recive_date','report'
     ];
     protected $casts = [
-        'report' => 'array'
+        'report' => 'array',
+        'recive_date' => 'datetime',
     ];
 }

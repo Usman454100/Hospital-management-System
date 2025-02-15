@@ -10,14 +10,15 @@ class rooms extends Model
 {
     use HasFactory,SoftDeletes;
     protected $fillable=[
-        'department_id',
+        'block_id',
         'type',
+        'room_no',
         'status'
 ];
 
-    public function department()
+    public function block()
     {
-        return $this->belongsTo(department::class);
+        return $this->belongsTo(block::class);
     }
 
     public function beds()

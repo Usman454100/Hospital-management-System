@@ -1,44 +1,35 @@
 <div>
-    <div class="content">
-        <div class="container">
-            <div class="page-title">
-                <h3 class="text-info">{{ env('APP_NAME') }} Rooms</h3>
-            </div>
-            <div>
-                @if (session()->has('message'))
-                    <div class="alert alert-success">
-                        {{ session('message') }}
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+    <div>
+    <link href="/css/card.css" rel="stylesheet">
+    <div class="container">
+        <div class="row">
+            <div class="col"> 
+                <div class="custom-card card">
+                    <div class="card-header py-2 d-flex justify-content-between">
+                        <h5 class="mt-2">Update Room</h5>
+                        <div wire:click="show_index" class="btn btn-sm btn-outline-light mt-2" style="border-radius:30px">Cancel</div>
                     </div>
-                @endif
-            </div>
-            <div class="box box-primary">
-                <div class="box-body">
-                    <div class="text-info" wire:loading>Loading..</div>
-                    <form accept-charset="utf-8" class="shadow rounded p-3" wire:submit.prevent="add_room()">
-                        <div class="text-capitalize bg-dark p-2 shadow mb-3 text-center text-lg text-light rounded">
-                            {{ __('Edit Room') }}</div>
-                    <div class="row">
-                        <div class="col-md-4 form-group">
-                            <label for="department">Department</label>
-                            <select name="department" wire:model.lazy="department" class="form-control" required>
-                                <option selected value="">Choose Department</option>
-                                @forelse ($departments as $department)
-                                    <option value="{{ $department->id }}">{{ $department->name }}</option>
+                    <div class="card-body">
+                        <form wire:submit.prevent="add_room()">
+                            <div class="row">
+                                <div class="col-md-3 form-group">
+                            <label>Block</label>
+                            <select wire:model.lazy="block_id" class="form-control form-control-sm">
+                                <option selected value="">Choose Block</option>
+                                @forelse ($blocks as $block)
+                                    <option value="{{ $block->id }}">{{ $block->blockname }}</option>
                                 @empty
                                     <option value="">Null</option>
                                 @endforelse
                             </select>
 
-                            @error('department')
-                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                            @error('block_id')
+                                <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="col-md-4 form-group">
+                        <div class="col-md-3 form-group">
                             <label for="type">Room Type</label>
-                            <select required wire:model.lazy="type" class="form-control" name="type"
+                            <select wire:model.lazy="type" class="form-control form-control-sm" name="type"
                                 id="">
                                 <option value="">Select Type</option>
                                 <option value="ward">Ward</option>
@@ -47,12 +38,19 @@
                                 <option value="general">general</option>
                             </select>
                             @error('type')
-                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                                <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="col-md-4 form-group">
+                         <div class="col-md-3 form-group">
+                            <label>Room No</label>
+                            <input type="text" wire:model="room_no" class="form-control form-control-sm">
+                            @error('room_no')
+                                <span class="text-danger">{{ $message }}</span>
+                            @enderror
+                        </div>
+                        <div class="col-md-3 form-group">
                             <label for="status">Status</label>
-                            <select required wire:model.lazy="status" class="form-control" name="status"
+                            <select wire:model.lazy="status" class="form-control form-control-sm" name="status"
                                 id="">
                                 <option value="">Select Status</option>
                                 <option value="available">Available</option>
@@ -60,14 +58,18 @@
                                 <option value="maintenance">Maintenance</option>
                             </select>
                             @error('status')
-                                <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                                <span class="text-danger">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
                         <div class="form-group">
-                            <input type="submit" class="btn btn-primary" value="Save">
+                            <button type="submit" class="btn btn-sm btn-info">Update Room</button>
                         </div>
-                    </form><br>
+                            </div>   
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
+</div>

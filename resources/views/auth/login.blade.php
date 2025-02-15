@@ -8,18 +8,19 @@
         <div class="card-body p-5">
             <div class="row justify-content-center">
                 <div class="col-lg-3"></div>
-                <div class="col-lg-6">
+                <div class="col-lg-6"> 
+                    @error('email')
+                        <span class="invalid-feedback" role="alert">
+                            <strong>{{ $message }}</strong>
+                        </span>
+                    @enderror
                     <form method="POST" class="py-3" action="{{ route('login') }}">
                         @csrf
                         <div class="form-group">
-                            <label for="email" class="form-label">{{ __('E-Mail') }}</label>
+                            <label for="email" class="form-label"> <br> {{ __('E-Mail') }}</label>
                             <input type="email" name="email" id="email" class="form-control"
                                 value="{{ old('email') }}" required>
-                            @error('email')
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $message }}</strong>
-                                </span>
-                            @enderror
+                            
                         </div>
                         <div class="form-group">
                             <label for="password" class="form-label">{{ __('Password') }}</label>

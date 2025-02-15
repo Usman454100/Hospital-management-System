@@ -11,10 +11,10 @@ class beds extends Model
     protected $fillable = [
         'room_id',
         'patient_id',
-        'status',
+        'status', 
         "alloted_time",
         "discharge_time",
-    ];
+    ]; 
 
     public function room()
     {
@@ -22,6 +22,6 @@ class beds extends Model
     }
     public function patient()
     {
-        return $this->belongsTo(patient::class);
+        return $this->belongsTo(doctorappointments::class);
     }
 }

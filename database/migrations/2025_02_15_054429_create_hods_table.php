@@ -15,6 +15,9 @@ class CreateHodsTable extends Migration
     {
         Schema::create('hods', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('employee_id')->constrained('employees')->onDelete('cascade');
+            $table->string('hod')->default('hod');
+            $table->foreignId('department_id')->constrained('departments')->onDelete('cascade'); 
             $table->timestamps();
         });
     }

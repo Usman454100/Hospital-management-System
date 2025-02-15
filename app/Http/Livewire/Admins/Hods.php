@@ -2,100 +2,72 @@
 
 namespace App\Http\Livewire\Admins;
 
-use App\Models\hod;
-use App\Models\doctor;
-use App\Models\employee;
 use Livewire\Component;
-use Livewire\WithPagination;
+use App\Models\Employee;
+use App\Models\Hod;
+use App\Models\Department;
 
 class Hods extends Component
 {
-    use WithPagination;
+    public $employee_id, $employees, $hods, $department, $email, $showforms = null, $assignedDoctors;
 
-    protected $paginationTheme = 'bootstrap';
-
-    public $doctor;
-
-    public $edit_hod_id;
-    public $button_text = "Add New HOD";
-
-    public $_page;
     public function mount()
     {
-        $this->_page = 'index';
+        $this->employees = Employee::where('position', 'doctor')->get();
+        $this->hods = Hod::all();
+        $this->assignedDoctors = Hod::pluck('employee_id')->toArray();
     }
 
-    public function show_create_form()
+    public function updatedEmployeeId($value)
     {
-        $this->_page = "create";
+        $doctor = Employee::find($value);
+        if ($doctor) {
+            $this->email = $doctor->email;
+            $this->department = $doctor->department; 
+        } else {
+            $this->email = null;
+            $this->department = null;
+        }
     }
 
-    public function show_edit_form($id)
+    public function showform()
     {
-        $this->_page = "edit";
-        $this->edit_hod_id = $id;
-        $item = hod::find($id);
-        $this->doctor = $item->doctor_id;
+        $this->showforms = !$this->showforms;
     }
 
-    public function show_index()
-    {
-        $this->_page = "index";
-    }
+    protected $rules = [
+        'employee_id' => 'required',
+        'department' => 'required',
+    ];
 
-    public function add_hod()
+    protected $messages = [
+        'employee_id.required' => 'The HOD Field Is Required.',
+        'department.required' => 'The Department Field Is Required.',
+    ];
+
+    public function save()
     {
-        $this->validate([
-            'doctor' => 'required|numeric|unique:hods,doctor_id,except,id',
+        $this->validate();
+
+        Hod::create([
+            'employee_id' => $this->employee_id,
+            'department_id' => Department::where('department', $this->department)->first()->id ?? null,
         ]);
-        hod::create([
-            'doctor_id' => $this->doctor,
-        ]);
-        $this->doctor = "";
-        session()->flash('message', 'HOD Added successfully.');
-        $this->_page = "index";
+
+        session()->flash('message', 'New HOD Created Successfully.');
+        $this->mount();
+        $this->reset(['employee_id', 'email', 'department']);
     }
 
-    public function update()
+    public function delete($id)
     {
-        $this->validate([
-            'doctor' => 'required|numeric',
-        ]);
-        $hod = hod::findOrFail($this->edit_hod_id);
-        $hod->doctor_id = $this->doctor;
-        $hod->save();
-        $this->doctor = "";
-        $this->edit_hod_id = "";
-        $this->_page = "index";
-        session()->flash('message', 'HOD Updated Successfully.');
-    }
-
-    public function delete($IdToDelete)
-    {
-        hod::findOrFail($IdToDelete)->delete();
+        Hod::find($id)?->delete();
         session()->flash('message', 'HOD Deleted Successfully.');
-        $this->doctor = "";
+        $this->mount();
     }
 
     public function render()
     {
-        if ($this->_page == "index") {
-            return view('livewire.admins.hod.hods', [
-                'hods' => hod::latest()->paginate(10),
-            ])->layout('admins.layouts.app');
-        } else if ($this->_page == "create") {
-            // $ids = hod::pluck('doctor_id')->toArray();
-            return view('livewire.admins.hod.create', [
-                // 'doctors' => doctor::whereNotIn('id', $ids)->get()
-                'doctors' => employee::where('doctor')->get()
-            ]);
-        } else if ($this->_page == "edit") {
-            $ids = hod::pluck('doctor_id')->toArray();
-            return view('livewire.admins.hod.edit', [
-                // 'doctors' => doctor::whereNotIn('id', $ids)->get()
-                'doctors' => employee::where('doctor')->get()
-
-            ]);
-        }
+        return view('livewire.admins.hod.hods')->layout('admins.layouts.app');
     }
 }

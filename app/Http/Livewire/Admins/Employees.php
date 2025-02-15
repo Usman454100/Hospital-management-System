@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Admins;
 
 use Livewire\Component;
 use App\Models\doctor;
+use App\Models\department;
 use App\Models\employee;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Storage;
@@ -28,6 +29,7 @@ class Employees extends Component
            {
                $this->_page = 'index';
                $this->_filter = 'all';
+               $this->departments = department::all();
            }
            public function set_filter($filter)
            {

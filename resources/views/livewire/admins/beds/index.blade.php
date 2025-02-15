@@ -1,46 +1,49 @@
 <div>
-    <div class="content">
-        <div class="container">
-            <div class="row page-title row">
-                <div class="col">
-                    <h3 class="text-info">{{ env('APP_NAME') }} Beds</h3>
-                </div>
-                <div class="col-auto">
-                    <button class="btn btn-primary" wire:click="show_create_form">Add New</button>
+    <link href="/css/card.css" rel="stylesheet">
+    @if (session()->has('message'))
+       <div class="container-fluid">
+        <div class="row justify-content-end"> 
+            <div class="col-md-4">
+                <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
+                    <span>{{ session('message') }}</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
             </div>
-            <div>
-                @if (session()->has('message'))
-                    <div class="alert alert-success">
-                        {{ session('message') }}
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+        </div>
+       </div>
+    @endif
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="custom-card card">
+                    <div class="card-header py-2 d-flex justify-content-between">
+                        <h5 class="mt-2">HMS Bed</h5>
+                        <div wire:click="show_create_form" class="btn btn-sm btn-outline-light mt-2" style="border-radius:30px">Add New</div>
                     </div>
-                @endif
-            </div>
-            <div class="box box-primary">
-                <div class="box-body">
-                    <div class="text-info" wire:loading>Loading..</div>
-                    <div class="text-capitalize bg-dark p-2 shadow mb-3 text-center text-lg text-light rounded">
-                        {{ __('All Beds') }}</div>
-                    <table class="table table-hover" style="" id="">
+                    <div class="card-body">
+                        <table class="table table-hover" style="" id="">
                         <thead>
                             <tr>
                                 <th class="text-center">Bed No</th>
                                 <th class="text-center">Room No</th>
                                 <th class="text-center">Patient</th>
+                                <th class="text-center">Phone</th>
+                                <th class="text-center">Status</th>
                                 <th class="text-center">Alloted Time</th>
                                 <th class="text-center">Descharge Time</th>
                                 <th class="text-center">Actions</th>
-                            </tr>
+                            </tr> 
                         </thead>
                         <tbody>
                             @forelse ($beds as $bed)
                                 <tr>
-                                    <td class="text-center">{{ $bed->id }}</td>
-                                    <td class="text-center">{{ $bed->room_id }}</td>
-                                    <td class="text-center">{{ $bed->patient->name ?? 'Null' }}</td>
+                                    <td class="text-center">Bed-{{ $bed->id }}</td>
+                                    <td class="text-center">{{ $bed->room->room_no }}</td>
+                                    <td class="text-center">{{ $bed->patient->patient_name }}</td>
+                                    <td class="text-center">{{ $bed->patient->phone }}</td>
+                                    <td class="text-center">{{ $bed->status }}</td>
                                     <td class="text-center">{{ $bed->alloted_time ?? 'Null' }}</td>
                                     <td class="text-center">{{ $bed->discharge_time ?? '--' }}</td>
                                     <td class="text-center">
@@ -64,6 +67,9 @@
                         </tbody>
                     </table>
                     {{ $beds->links() }}
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
+</div>

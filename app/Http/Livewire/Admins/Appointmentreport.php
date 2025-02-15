@@ -9,11 +9,11 @@ use Carbon\Carbon;
 class Appointmentreport extends Component
 {
     public $doctors;
-    public $selectedSource = []; // Selecte Source Payment Mode
-    public $selectedDoctor = []; // Selecte Doctor 
+    public $selectedSource = [];   // Selecte Source Payment Mode
+    public $selectedDoctor = [];  // Selecte Doctor 
     public $selectedShift = [];  // Selecte Shift
-    public $fromdate = null;  // Selecte From Date
-    public $todate = null;  // Selecte To Date
+    public $fromdate = null;    // Selecte From Date
+    public $todate = null;     // Selecte To Date
     public function mount()
     {
         $this->doctors = doctoravailabilty::all();

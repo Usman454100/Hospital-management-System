@@ -38,6 +38,9 @@
                     <a class="nav-link collapsed text-truncate" href="" data-toggle="collapse" data-target="#submenu1"><i class="fa fa-file-alt"></i>  Reports</a>
                     <div class="collapse" id="submenu1" aria-expanded="false">
                         <ul class="flex-column pl-2 nav">
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('userreport') }}"><i class="fas fa-file-alt"></i> <span>User Report</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('radiologistreport') }}"><i class="fas fa-file-alt"></i> <span>Radiologist Report</span></a></li>
+                            <li class="nav-item"><a class="nav-link pt-2" href="{{ route('pathologistreport') }}"><i class="fas fa-file-alt"></i> <span>Pathologist Report</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('staffattendance') }}"><i class="fas fa-file-alt"></i> <span>Attendance Report</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('appointmentreport') }}"><i class="fas fa-file-alt"></i> <span>Appointment Report</span></a></li>
                             <li class="nav-item"><a class="nav-link pt-2" href="{{ route('admin_operations_report') }}"><i class="fas fa-file-alt"></i> <span>Operation Report</span></a></li>
@@ -72,7 +75,13 @@
                     <a href="{{ route('possystem') }}"><i class="fas fa-file-alt"></i>POS System</a>
                 </li>
                 <li> 
+                    <a href="{{ route('reporcreateusercromemployeettest') }}"><i class="fas fa-file-alt"></i>Create User</a>
+                </li>
+                <li> 
                     <a href="{{ route('pathologist') }}"><i class="fas fa-file-alt"></i>Pathologist</a>
+                </li>
+                <li> 
+                    <a href="{{ route('radiologist') }}"><i class="fas fa-file-alt"></i>Radiologist</a>
                 </li>
                 <li> 
                     <a href="{{ route('employees') }}"><i class="fas fa-file-alt"></i>Employees</a>

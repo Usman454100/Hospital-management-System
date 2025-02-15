@@ -229,7 +229,7 @@ header {
 }
 .appointment-form {
     float: left;
-    width: 100%;
+    width: 500px;
     background: #fff;
     min-height: 425px;
     box-shadow: 0 0 50px -22px rgba(0, 0, 0, 0.3);
@@ -562,7 +562,7 @@ hr.hr1 {
     margin: 12px 0 0;
     box-shadow: none;
     color: #333;
-    height: 44px;
+    height: 34px;
 }
 .form-group textarea {
     float: left;

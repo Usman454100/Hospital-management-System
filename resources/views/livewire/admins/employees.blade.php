@@ -24,10 +24,9 @@
                                     <div class="col-md-4 form-group">
                                         <select wire:model="department" class="form-control form-control-sm">
                                             <option value="" selected>Department</option>
-                                            <option value="ICU">ICU</option>
-                                            <option value="OPD">OPD</option>
-                                            <option value="IPD">IPD</option>
-                                            <option value="Other">Other</option>
+                                            @foreach($departments as $department)
+                                            <option value="{{ $department->department }}">{{ $department->department }}</option>
+                                            @endforeach
                                         </select>
                                         @error('department') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>
@@ -164,7 +163,7 @@
                                             <option value="" selected>Contract Type</option>
                                             <option value="Permanent">Permanent</option>
                                             <option value="Contract">Contract</option>
-                                            <option value="Part_time">Part Time</option>
+                                            <option value="Part time">Part Time</option>
                                             <option value="Probation">Probation</option>
                                         </select>
                                         @error('contract_type') <span class="text-danger">{{ $message }}</span> @enderror

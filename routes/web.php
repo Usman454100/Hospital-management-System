@@ -61,7 +61,12 @@ Route::middleware(['auth', 'checksuperadmin'])->group(function () {
         Route::get('/expensestype', App\Http\Livewire\Admins\Expensestype::class)->name('expensestype');
         Route::get('/possystem', App\Http\Livewire\Admins\Possystem::class)->name('possystem');
         Route::get('/pathologist', App\Http\Livewire\Admins\Pathologist::class)->name('pathologist');
+        Route::get('/radiologist', App\Http\Livewire\Admins\Radiologist::class)->name('radiologist');
+        Route::get('/radiologistreport', App\Http\Livewire\Admins\Radiologistreport::class)->name('radiologistreport');
+        Route::get('/pathologistreport', App\Http\Livewire\Admins\Pathologistreport::class)->name('pathologistreport');
+        Route::get('/userreport', App\Http\Livewire\Admins\Userreport::class)->name('userreport');
         Route::get('/reporttest', App\Http\Livewire\Reporttest::class)->name('reporttest');
+        Route::get('/createusercromemployee', App\Http\Livewire\CreateUserFromEmployee::class)->name('reporcreateusercromemployeettest');
     });
 
 

@@ -1,53 +1,42 @@
 <?php
 
 namespace App\Http\Controllers\Auth;
+
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Login Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles authenticating users for the application and
-    | redirecting them to your home screen. The controller uses a trait
-    | to conveniently provide its functionality to your applications.
-    |
-    */
-
     use AuthenticatesUsers;
 
-    /** 
-     * Where to redirect users after login.
-     *
-     * @var string
-     */
-    // protected $redirectTo = RouteServiceProvider::HOME;
-
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
     }
 
+    /**
+     * Add 'is_active' condition to the login credentials.
+     */
+    protected function credentials(Request $request)
+    {
+        // Get the default credentials (email and password)
+        $credentials = $request->only($this->username(), 'password');
+
+        // Add condition to ensure the user is active
+        return array_merge($credentials, ['is_active' => 1]);
+    }
+
+    /**
+     * Redirect users based on their role after successful login.
+     */
     protected function redirectTo()
     {
-        // Get the authenticated user
         $user = Auth::user();
-        // Get the role name
         $roleName = $user->role->name ?? null;
 
-        // dd( $user->role."-----".$roleName);
-
-        // Redirect based on role name
         switch ($roleName) {
             case 'admin':
                 return '/admin/dashboard';
@@ -68,5 +57,23 @@ class LoginController extends Controller
             default:
                 return RouteServiceProvider::HOME;
         }
+    }
+
+    /**
+     * Handle failed login attempts for inactive users.
+     */
+    protected function sendFailedLoginResponse(Request $request)
+    {
+        $user = \App\Models\User::where($this->username(), $request->{$this->username()})->first();
+
+        if ($user && !$user->is_active) {
+            return redirect()->back()
+                ->withInput($request->only($this->username(), 'remember'))
+                ->withErrors([$this->username() => 'Your account is Blocked. Please contact the administrator.']);
+        }
+
+        return redirect()->back()
+            ->withInput($request->only($this->username(), 'remember'))
+            ->withErrors([$this->username() => trans('auth.failed')]);
     }
 }

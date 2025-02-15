@@ -5,6 +5,7 @@ use App\Models\User;
 use App\Models\role;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL; // Add this line to import the URL facade
 
 class AppServiceProvider extends ServiceProvider
 {

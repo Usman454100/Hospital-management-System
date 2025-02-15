@@ -2,19 +2,20 @@
 
 namespace App\Http\Livewire\Admins;
 
-use App\Models\department;
+use App\Models\block;
 use App\Models\rooms as ModelsRooms;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Rooms extends Component
 {
-    use WithPagination;
+    use WithPagination; 
 
     protected $paginationTheme = 'bootstrap';
 
-    public $department;
+    public $block_id;
     public $type;
+    public $room_no;
     public $status;
     public $edit_Room_id;
     public $button_text = "Add New Room";
@@ -35,10 +36,10 @@ class Rooms extends Component
         $this->_page = "edit";
         $this->edit_Room_id = $id;
         $item = ModelsRooms::findOrFail($id);
-        $this->department = $item->department_id;
+        $this->block_id = $item->block_id;
         $this->type = $item->type;
+        $this->room_no = $item->room_no;
         $this->status = $item->status;
-
     }
 
     public function show_index()
@@ -54,19 +55,22 @@ class Rooms extends Component
 
         } else {
             $this->validate([
-                'department' => 'required|numeric',
+                'block_id' => 'required|numeric',
+                'room_no' => 'required',
                 'type' => 'required|in:ward,private,semi-private,general',
                 'status' => 'required|in:available,occupied,maintenance',
             ]);
 
             ModelsRooms::create([
-                'department_id' => $this->department,
+                'block_id' => $this->block_id,
                 'type' => $this->type,
+                'room_no' => $this->room_no,
                 'status' => $this->status,
             ]);
 
-            $this->department = "";
+            $this->block_id = "";
             $this->type = "";
+            $this->room_no = "";
             $this->status = "";
 
             session()->flash('message', 'Room Created successfully.');
@@ -80,31 +84,31 @@ class Rooms extends Component
     {
         $Room = ModelsRooms::findOrFail($id);
         $this->edit_Room_id = $id;
-        $this->department = $Room->department_id;
+        $this->block_id = $Room->block_id;
         $this->type = $Room->type;
         $this->status = $Room->status ? 'checked' : '';
-
         $this->button_text = "Update Room";
     }
 
     public function update($id)
     {
         $this->validate([
-            'department' => 'required|numeric',
+            'block_id' => 'required|numeric',
+            'room_no' => 'required',
             'type' => 'required|in:ward,private,semi-private,general',
             'status' => 'required|in:available,occupied,maintenance',
         ]);
 
 
         $Room = ModelsRooms::findOrFail($id);
-        $Room->department_id = $this->department;
+        $Room->block_id = $this->block_id;
         $Room->type = $this->type;
+        $Room->room_no = $this->room_no;
         $Room->status = $this->status;
-
         $Room->save();
-
-        $this->department = "";
+        $this->block_id = "";
         $this->type = "";
+        $this->room_no = "";
         $this->status = "";
         $this->edit_Room_id = "";
 
@@ -119,11 +123,11 @@ class Rooms extends Component
         ModelsRooms::findOrFail($id)->delete();
         session()->flash('message', 'Room Deleted Successfully.');
 
-        $this->department = "";
+        $this->block_id = "";
         $this->type = "";
         $this->status = "";
         $this->button_text = "Add New Room";
-
+ 
     }
     public function render()
     {
@@ -133,11 +137,11 @@ class Rooms extends Component
             ])->layout('admins.layouts.app');
         } else if ($this->_page == "create") {
             return view('livewire.admins.rooms.create', [
-                'departments' => department::all()
+                'blocks' => block::all()
             ]);
         } else if ($this->_page == "edit") {
             return view('livewire.admins.rooms.edit', [
-                'departments' => department::all()
+                'blocks' => block::all()
             ]);
         }
     }

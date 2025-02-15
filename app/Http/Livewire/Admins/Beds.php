@@ -4,10 +4,10 @@ namespace App\Http\Livewire\Admins;
 
 use App\Models\beds as ModelsBeds;
 use App\Models\rooms;
-use App\Models\patient;
+use App\Models\doctorappointments; 
 use Livewire\Component;
 use Livewire\WithPagination;
-
+ 
 class Beds extends Component
 {
 
@@ -27,6 +27,9 @@ class Beds extends Component
     public function mount()
     {
         $this->_page = 'index';
+        $this->discharge_time = now()->format('Y-m-d\TH:i');
+        $this->alloted_time = now()->format('Y-m-d\TH:i');
+        $this->assignedDoctors = ModelsBeds::pluck('patient_id')->toArray();
     }
 
     public function show_create_form()
@@ -131,16 +134,17 @@ class Beds extends Component
     {
         if ($this->_page == "index") {
             return view('livewire.admins.beds.index', [
+                'doctorappointments' => doctorappointments::all(),
                 'beds' => ModelsBeds::latest()->paginate(10)
             ])->layout('admins.layouts.app');
         } else if ($this->_page == "create") {
             return view('livewire.admins.beds.create', [
-                'patients' => patient::all(),
+                'patients' => doctorappointments::all(),
                 'rooms' => rooms::where('status', 'available')->get(),
             ]);
         } else if ($this->_page == "edit") {
             return view('livewire.admins.beds.edit', [
-                'patients' => patient::all(),
+                'patients' => doctorappointments::all(),
                 'rooms' => rooms::where('status', 'available')->get(),
             ]);
         }

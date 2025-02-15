@@ -134,15 +134,5 @@
             </div>
         </div>
         @endcan
-        @canany(['isadmin','isreceptionist','ispatient'])
-        <div class="col-md-3">
-            <div class="card bg-warning text-white shadow shadow-lg" style="border-radius: 13px">
-                <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-calendar-plus"></i> Appointments</h5>
-                    <p class="card-text">{{ $requestedAppointment }}</p>
-                </div>
-            </div>
-        </div>
-        @endcanany
     </div>
 </div>

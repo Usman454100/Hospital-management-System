@@ -9,22 +9,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class hod extends Model
 {
     use HasFactory;
-    protected $fillable=[
-        'doctor_id',
-    ];
-
-    /**
-     * Get the department that owns the hod
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function department(): BelongsTo
+    protected $fillable = ['employee_id','hod','department_id'];
+    public function employee()
     {
-        return $this->belongsTo(department::class);
+        return $this->belongsTo(Employee::class, 'employee_id');
     }
-
-    public function doctor(): BelongsTo
+    public function department()
     {
-        return $this->belongsTo(doctor::class);
+        return $this->belongsTo(department::class, 'department_id');
     }
 }

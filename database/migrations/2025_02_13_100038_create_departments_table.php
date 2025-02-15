@@ -15,18 +15,13 @@ class CreateDepartmentsTable extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->text('description');
-            $table->string('photo_path');
-            $table->foreignId('hod_id')->constrand();
-            $table->foreignId('block_id')->constrand();
+            $table->string('department');
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Reverse the migrations. 
      *
      * @return void
      */

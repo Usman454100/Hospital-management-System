@@ -1,8 +1,8 @@
 <div>
-    <link href="/css/card.css" rel="stylesheet">
+     <link href="/css/card.css" rel="stylesheet">
     @if (session()->has('message'))
        <div class="container-fluid">
-        <div class="row justify-content-end">
+        <div class="row justify-content-end"> 
             <div class="col-md-4">
                 <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
                     <span>{{ session('message') }}</span>
@@ -18,22 +18,37 @@
         <div class="row">
             <div class="col">
                 <div class="custom-card card">
-                    <div class="card-header py-2">
-                        <h5 class="mt-2">Pathologist</h5>
+                    <div class="card-header py-2 d-flex justify-content-between">
+                        <h5 class="mt-2">Pathalogist</h5>
+                        <div wire:click="showheldhistory" class="btn btn-sm btn-outline-light mt-2" style="border-radius:30px">{{ $hekdhistory ? 'Hide Held History' : 'Show Held History'}}</div>
                     </div>
                     <div class="card-body">
-                        <!-- Search -->
-                        <div class="row justify-content-center mb-3">
+                       <!-- Search with Suggestions -->
+                        <div class="row justify-content-center mb-3 position-relative">
                             <div class="col-md-6">
                                 <div class="mb-3">
                                     <div class="d-flex">
-                                        <input type="text" wire:model="query" class="form-control form-control-sm me-2" placeholder="Enter CNIC, Phone, or Email">
-                                        <button wire:click="search" class="btn btn-primary btn-sm">Search</button>
+                                        <input type="search" wire:model.debounce.300ms="query" class="form-control form-control-sm me-2" placeholder="Enter CNIC, Phone, or Email">
                                     </div>
                                 </div>
+
+                                <!-- Suggestions Dropdown -->
+                                @if (!empty($patients))
+                                    <ul class="list-group position-absolute w-100" style="z-index: 1000;font-size:13px">
+                                        @forelse($patients as $patient)
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span>{{ $patient->patient_name }} </span> <span> {{ $patient->gender }}</span> <span> {{ $patient->phone }}</span> <span> {{ $patient->cnic }}</span>
+                                                <button wire:click="selectPatient({{ $patient->id }})" class="btn btn-sm btn-primary"><i class="fa fa-plus"></i></button>
+                                            </li>
+                                        @empty
+                                            <li class="list-group-item text-center text-muted">
+                                                Data not found
+                                            </li>
+                                        @endforelse
+                                    </ul>
+                                @endif
                             </div>
                         </div>
-                        <form wire:submit.prevent="save()">
                             <div class="row mb-3">
                                 <div class="col-md-6">
                                     <label class="text-secondary mb-0">Patient Name <span class="text-danger">*</span></label>
@@ -56,7 +71,7 @@
                                 </div>
                     
                                 <div class="col-md-6">
-                                    <label class="text-secondary">CNIC No <span class="text-danger">*</span></label>
+                                    <label class="text-secondary">CNIC No </label>
                                     <input type="number" id="cnic" wire:model="cnic" class="form-control form-control-sm">
                                     @error('cnic') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
@@ -79,78 +94,126 @@
                                     @error('gender') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                     
-                                <div class="col-md-6">
+                                <div class="col-md-3">
                                     <label class="text-secondary">Patient Address <span class="text-danger">*</span></label>
                                     <input type="text" id="address" wire:model="address" class="form-control form-control-sm">
                                     @error('address') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-3">
-                                    <label class="text-secondary">Report Type <span class="text-danger">*</span></label>
-                                    <!-- Multi-Select Dropdown -->
-                                     <input type="button" wire:click="tooglebutton" class="form-control form-control-sm d-flex justify-content-start" value="Select Report">
-                                        @if($showselect)
-                                            <!-- Multi-Select Dropdown -->
-                                            <div class="bg-light">
-                                                @foreach($reports as $report)
-                                                <a class="dropdown-item"><input type="checkbox" wire:model="report" value="{{ $report->report_name }}"> {{ $report->report_name }}</a>
-                                                @endforeach
-                                            </div>
-                                          @endif
-                                    @error('report') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div>
-                                <div class="col-md-3">
-                                    <label class="text-secondary">Discount <span class="text-danger">*</span></label>
-                                    <input type="number" wire:model="discount" class="form-control form-control-sm" placeholder="Enter discount">
-                                    @error('discount') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div>
-                                <div class="col-md-3">
-                                    <label class="text-secondary">Price <span class="text-danger">*</span></label>
-                                    <input type="number" wire:model="price" class="form-control form-control-sm" value="{{ $price }}" readonly>
-                                </div>
                                 <div class="col-md-3">
                                     <label class="text-secondary">Recive Report <span class="text-danger">*</span></label>
-                                    <input type="datetime-local" wire:model="date" class="form-control form-control-sm">
-                                    @error('date') <span class="text-danger">{{ $message }}</span> @enderror
+                                    <input type="datetime-local" wire:model="recive_date" class="form-control form-control-sm">
+                                    @error('recive_date') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>
-
+                            @foreach($reports as $index => $report)
+                                <div class="row mt-2">
+                                    <div class="col-md-3">
+                                        <label>Report Type <span class="text-danger">*</span></label>
+                                        <select wire:model="reports.{{ $index }}.report_id" wire:change="updateReportPrice({{ $index }})" class="form-control form-control-sm">
+                                            <option value="">Select Report</option>
+                                            @foreach($availablereports as $availableReport)
+                                                <option 
+                                                    value="{{ $availableReport->id }}" 
+                                                    @if(in_array($availableReport->id, array_column($reports, 'report_id')) && $reports[$index]['report_id'] != $availableReport->id) 
+                                                        disabled 
+                                                    @endif
+                                                >
+                                                    {{ $availableReport->report_name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error("reports.$index.report_id") <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Discount</label>
+                                        <input type="number" wire:model="reports.{{ $index }}.discount" class="form-control form-control-sm" placeholder="Enter discount">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Price <span class="text-danger">*</span></label>
+                                        <input type="number" wire:model="reports.{{ $index }}.price" class="form-control form-control-sm" readonly>
+                                        @error("reports.$index.price") <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
+                                    <div class="col-md-3 mt-1">
+                                        <button type="button" wire:click="removeReport({{ $index }})" class="btn btn-sm btn-danger mt-4">Remove</button>
+                                    </div>
+                                </div>
+                            @endforeach
                             <div class="form-group mt-2">
-                                <button type="submit" class="btn btn-sm btn-info float-right">Submit</button>
+                                <h5 class="float-left">Total Price: <span class="text-success">${{ $this->totalDiscountedPrice }}</span></h5>
+                                <button wire:click="save" class="btn btn-sm btn-info float-right">Submit</button>
+                                <button wire:click="savehold" class="btn btn-sm btn-secondary mr-2 float-right">Hold</button>
+                                <div wire:click="addReport" class="btn btn-sm btn-success mr-2 float-right">Add New</div>
                             </div>
-                        </form>
                     </div>
+                @if($hekdhistory)
+                        <div class="conatiner">
+                            <div class="roe">
+                                <div class="col">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Sr.No</th>
+                                                <th>Patient Name</th>
+                                                <th>Phone No</th>
+                                                <th>Cnic No</th>
+                                                <th>E-Mail</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($held as $row)
+                                            <tr>
+                                                <td>{{ $loop->iteration }}</td>
+                                                <td>{{ $row->patient_name }}</td>
+                                                <td>{{ $row->phone }}</td>
+                                                <td>{{ $row->cnic }}</td>
+                                                <td>{{ $row->email }}</td>
+                                                <td>
+                                                    <div wire:click="edit({{ $row->id }})" class="btn btn-sm btn-info">Restore</div>
+                                                    <div wire:click="delete({{ $row->id }})" class="btn btn-sm btn-info">Delete</div>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
-    <!-- Show Modal Print Functionality -->
-     @if($showModel)
-        <div class="modal fade show d-block" >
-        <div class="modal-dialog" role="document">
+    <!-- Open Print Modal Functionality -->
+     @if($printmodal)
+     <div class="modal fade show d-block">
+        <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Pathologist Report</h5>
-                    <button type="button" class="btn btn-sm btn-outline-secondary btn-close" wire:click="closemodel" aria-label="Close">x</button>
+                <div class="modal-header d-flex justify-content-between">
+                    <h5>Report print</h5>
+                    <div wire:click="closeprintmodal" class="btn btn-sm btn-outline-secondary">x</div>
                 </div>
-                <div class="modal-body" style="font-size : 13px" id="modalBody">
-                     <h5 class="text-center">Health Care Hospital</h5>
-                        <div class="d-flex justify-content-center">
+             <div class="modal-body" id="modalBody" style="font-size : 13px" id="modalBody">
+                        <div class="report-header">
+                            <h5 class="text-center text-bold">Health Care Hospital</h5>
+                            <div class="d-flex justify-content-center">
                             health@hospital.com | abchospital.com | +9203104010587
                         </div>
+                        </div>
                         <hr class="m-1 p-0">
+                        <div class="details">
                         <div class="d-flex justify-content-between">
                             <p><strong>Name:</strong> {{ $recentReport->patient_name }}</p>
                             <p><strong>Date:</strong> {{ $recentReport->created_at }}</p>
                         </div>
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex justify-content-between my-2">
                             <p><strong>Phone:</strong> {{ $recentReport->phone }}</p>
                             <p><strong>CNIC No :</strong> {{ $recentReport->cnic }}</p>
                         </div>
                         <div class="d-flex justify-content-between">
                             <h5>Report Details</h5>
-                            <p><strong>Recive Report:</strong> {{ $recentReport->date }}</p>
+                            <p><strong>Recive Report:</strong> {{ $recentReport->recive_date }}</p>
+                        </div>
                         </div>
                         <div>
                             <table class="table table-sm">
@@ -159,57 +222,69 @@
                                         <th>No</th>
                                         <th>Report</th>
                                         <th>Category</th>
+                                        <th>Discount</th>
                                         <th>Price</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach($recentReport['details'] as $index => $report)
-                                        <tr>
-                                            <td>{{ $index + 1 }}</td>
-                                            <td>{{ $report->report_name }}</td>
-                                            <td>{{ $report->report_category }}</td>
-                                            <td>{{ $report->report_price }}</td>
-                                        </tr>
-                                    @endforeach
+                                       @php
+                                           $reports = json_decode($recentReport->report, true);
+                                           $totalDiscount = 0;
+                                           $totalAmount = 0;
+                                           $totalprice = 0;
+                                       @endphp
+                                       @foreach ($reports as $index => $report)
+                                           @php
+                                               $totalDiscount += $report['discount'];
+                                               $totalprice += $report['price'];
+                                               $totalAmount += $report['price'] - $report['discount'];
+                                               $reportName = \App\Models\Report::find($report['report_id'])->report_name ?? 'N/A';
+                                           @endphp
+                                           <tr>
+                                               <td>{{ $index + 1 }}</td>
+                                               <td>{{ $reportName }}</td>
+                                               <td>Radiologist</td>
+                                               <td>Rs {{ number_format($report['discount'], 2) }}</td>
+                                               <td>Rs {{ number_format($report['price'], 2) }}</td>
+                                           </tr>
+                                       @endforeach
                                 </tbody>
                             </table>
                         </div>
                         <hr class="m-1 p-0">
+                        <div class="summary">
                         <div class="d-flex justify-content-between mb-1">
-                            <strong>Total Discount:</strong>
-                            <p class="mr-5">Rs=/{{ $recentReport->discount }}</p>
+                            <strong>Total Amount:</strong>
+                            <p class="mr-5">Rs=/{{ number_format($totalprice, 2) }}</p>
                         </div> 
                         <div class="d-flex justify-content-between">
-                            <strong>Total Amount:</strong>
-                            <p class="mr-5">Rs=/{{ $recentReport->price }}</p>
-                        </div>                    
+                            <strong>Total Discount:</strong>
+                            <p class="mr-5">Rs=/{{ number_format($totalDiscount, 2) }}</p>
+                        </div>  
+                        <div class="d-flex justify-content-between">
+                            <strong>SubTotal Amount:</strong>
+                            <p class="mr-5">Rs=/{{ number_format($totalAmount, 2) }}</p>
+                        </div> 
+                        </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary btn-sm" wire:click="closemodel">Close</button>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="printModalBody()">Print</button>
-                </div>
+            <div class="modal-footer">
+                <div onclick="printModal()" class="btn btn-sm btn-outline-info" style="border-radius:30px">Print</div>
+            </div>
             </div>
         </div>
-    </div>
+     </div>
      @endif
-</div>
-
-<script>
-    function printModalBody() {
-        // Clone the modal body content
+    <script>
+    function printModal() {
         var printContents = document.getElementById('modalBody').innerHTML;
-        
-        // Create a new window for printing
         var originalContents = document.body.innerHTML;
+
         document.body.innerHTML = printContents;
-        
-        // Print the content
+
         window.print();
-        
-        // Restore the original content
+
         document.body.innerHTML = originalContents;
-        
-        // Reinitialize any necessary scripts or styles
-        window.location.reload();
+        location.reload(); // Reload the page to restore Livewire components
     }
 </script>
+</div>

@@ -20,7 +20,6 @@ class Dashboard extends Component
             'rooms'=>\App\Models\rooms::count(),
             'beds'=>\App\Models\beds::count(),
             'subscribers'=>\App\Models\subscriber::count(),
-            'requestedAppointment'=>\App\Models\requestedAppointment::count(),
             'Contactedus'=>\App\Models\contact::count(),
             'Medicinestore'=>\App\Models\medicine::count(),
         ])->layout('admins.layouts.app');

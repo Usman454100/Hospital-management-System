@@ -138,7 +138,7 @@
 <div id="service" class="services wow fadeIn">
     <div class="container">
        <div class="row">
-          <div class="col-lg-8 col-md-8 col-sm-6 col-xs-12">
+          <div class="col-lg-7 col-md-7 col-sm-6 col-xs-12">
              <div class="inner-services">
                 <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                    <div class="serv">

@@ -9,18 +9,28 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class requestedAppointment extends Model
 {
     use HasFactory,softDeletes;
-    protected $fillable=[
-        'name',
-        'email',
-        'phone',
+    protected $fillable = [
+        'patient_name',
+        'patient_phone',
+        'patient_age',
+        'patient_gender',
+        'patient_email',
+        'appointment_date',
         'doctor_id',
-        'message',
-        'address',
-        'stime',
+        'shift',
+        'amount',
+        'room',
+        'specialization',
+        'slot',
+        'description',
+        'status',
     ];
 
+    /**
+     * Relationship with DoctorAvailability
+     */
     public function doctor()
     {
-        return $this->belongsTo(doctor::class);
+        return $this->belongsTo(doctoravailabilty::class, 'doctor_id');
     }
 }

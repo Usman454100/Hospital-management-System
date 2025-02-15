@@ -49,8 +49,8 @@ class Blocks extends Component
     public function add_item()
     {
         $this->validate([
-            'blockname' => "required|string",
-            'blockcode' => "required|string",
+            'blockname' => "required",
+            'blockcode' => "required",
         ]);
         block::create([
             'blockname' => $this->blockname,
@@ -65,8 +65,8 @@ class Blocks extends Component
     public function update()
     {
         $this->validate([
-            'blockname' => "required|string",
-            'blockcode' => "required|string",
+            'blockname' => "required",
+            'blockcode' => "required",
         ]);
 
         $item = block::findOrFail($this->edit_item_id);
