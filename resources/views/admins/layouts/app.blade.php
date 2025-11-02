@@ -112,7 +112,16 @@
                     <a href="{{ route('admin_birth_report') }}"><i class="fas fa-file-alt"></i>Birth Report</a>
                 </li> --}}
                 <li>
-                    <a href="{{ route('admin_patients') }}"><i class="fas fa-file-alt"></i>Patients</a>
+                    <a href="{{ route('charges') }}"><i class="fas fa-file-alt"></i>Charges</a>
+                </li>
+                <li>
+                    <a href="{{ route('payment') }}"><i class="fas fa-file-alt"></i>Payments</a>
+                </li>
+                <li>
+                    <a href="{{ route('campbanners') }}"><i class="fas fa-file-alt"></i>Banners</a>
+                </li>
+                <li>
+                    <a href="{{ route('Addpatient') }}"><i class="fas fa-file-alt"></i>IPD Patients</a>
                 </li>
                 {{-- <li>
                     <a href="{{ route('nurses') }}"><i class="fas fa-file-alt"></i>Nurses</a>

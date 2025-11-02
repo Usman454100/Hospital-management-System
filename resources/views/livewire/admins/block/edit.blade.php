@@ -13,7 +13,7 @@
                             <div class="form-group">
                                 <label for="blockname">Black Name</label>
                                 <input type="text" name="blockname" class="form-control" placeholder="Enter Block Name"
-                                    wire:model="blockname">
+                                    wire:model="blockname"> 
                                 @error('blockname')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
@@ -23,6 +23,18 @@
                                 <input type="number" name="blockcode" class="form-control" placeholder="Enter Block Code"
                                     wire:model="blockcode">
                                 @error('blockcode')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            <div class="form-group">
+                                <label for="Department">Department</label>
+                                <select class="form-control" wire:model="department">
+                                    <option value="" selected>Select Department</option>
+                                    @foreach($departments as $department)
+                                    <option value="{{ $department->department }}">{{ $department->department }}</option>
+                                    @endforeach
+                                </select>
+                                @error('department')
                                     <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>

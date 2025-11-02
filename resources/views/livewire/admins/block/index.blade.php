@@ -10,7 +10,7 @@
                     <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-            </div>
+            </div> 
         </div>
        </div>
     @endif
@@ -27,9 +27,12 @@
                             <thead>
                                 <tr>
                                     <th class="text-center">ID</th>
-                                    <th class="text-center">Name</th>
+                                    <th class="text-center">Block Name</th>
                                     <th class="text-center">Block No</th>
-                                    <th class="text-center">Dated</th>
+                                    <th class="text-center">Department</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center">Check</th>
+                                    <th class="text-center">Date & Time</th>
                                     <th class="text-center">Actions</th>
                                 </tr>
                             </thead>
@@ -38,7 +41,19 @@
                                 <tr>
                                     <td class="text-center">{{ $loop->iteration }}</td>
                                     <td class="text-center">{{ Str::title($block->blockname) }}</td>
-                                    <td class="text-center">Block-{{ $block->blockcode }}</td>
+                                    <td class="text-center">{{ $block->blockcode }}</td>
+                                    <td class="text-center">{{ $block->department }}</td>
+                                    <td class="text-center">
+                                        <div class="badge {{ $block->status ? 'badge-success' : 'badge-danger' }}">
+                                            {{ $block->status ? 'Active' : 'inactive' }}
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <label class="switch">
+                                            <input type="checkbox" wire:click="toggleStatus({{ $block->id }})" {{ $block->status ? 'checked' : '' }}>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </td>
                                     <td class="text-center">{{ $block->created_at }}</td>
                                     <td class="text-center">
                                         <button wire:click="show_edit_form({{ $block->id }})"
@@ -61,3 +76,45 @@
         </div>
     </div>
 </div>
+<style>
+.switch {
+    position: relative;
+    display: inline-block;
+    margin-top:10px;
+    width: 40px;
+    height: 20px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 20px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: #2196F3;
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+</style>

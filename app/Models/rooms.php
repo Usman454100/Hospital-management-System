@@ -16,9 +16,9 @@ class rooms extends Model
         'status'
 ];
 
-    public function block()
+    public function blocknamecode()
     {
-        return $this->belongsTo(block::class);
+        return $this->belongsTo(block::class, 'block_id');
     }
 
     public function beds()

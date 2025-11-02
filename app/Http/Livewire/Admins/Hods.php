@@ -6,68 +6,58 @@ use Livewire\Component;
 use App\Models\Employee;
 use App\Models\Hod;
 use App\Models\Department;
+use Livewire\WithPagination;
 
 class Hods extends Component
 {
-    public $employee_id, $employees, $hods, $department, $email, $showforms = null, $assignedDoctors;
+public $departments;
+    public $employees = [];
+    public $selectedDepartment = null;
+    public $selectedEmployee = null;
 
     public function mount()
     {
-        $this->employees = Employee::where('position', 'doctor')->get();
-        $this->hods = Hod::all();
-        $this->assignedDoctors = Hod::pluck('employee_id')->toArray();
+        $this->departments = Department::where('active', true)->get();
     }
 
-    public function updatedEmployeeId($value)
+    public function updatedSelectedDepartment($department_id)
     {
-        $doctor = Employee::find($value);
-        if ($doctor) {
-            $this->email = $doctor->email;
-            $this->department = $doctor->department; 
-        } else {
-            $this->email = null;
-            $this->department = null;
-        }
+        $this->employees = Employee::where('department', $department_id)->get();
+        $this->selectedEmployee = null; // Reset employee selection
     }
-
-    public function showform()
-    {
-        $this->showforms = !$this->showforms;
-    }
-
-    protected $rules = [
-        'employee_id' => 'required',
-        'department' => 'required',
-    ];
-
-    protected $messages = [
-        'employee_id.required' => 'The HOD Field Is Required.',
-        'department.required' => 'The Department Field Is Required.',
-    ];
 
     public function save()
     {
-        $this->validate();
-
-        Hod::create([
-            'employee_id' => $this->employee_id,
-            'department_id' => Department::where('department', $this->department)->first()->id ?? null,
+        if(hod::where('employee_id',$this->selectedEmployee)->exists())
+        {
+        session()->flash('error',' Already Exist.');
+        return;
+        }
+        $this->validate([
+            'selectedDepartment' => 'required',
+            'selectedEmployee' => 'required'
         ]);
 
-        session()->flash('message', 'New HOD Created Successfully.');
-        $this->mount();
-        $this->reset(['employee_id', 'email', 'department']);
-    }
+        Hod::create([
+            'department' => $this->selectedDepartment,
+            'employee_id' => $this->selectedEmployee,
+            'hod' => 'hod'
+        ]);
 
-    public function delete($id)
+        session()->flash('message', 'HOD Assigned Successfully!');
+        $this->reset(['selectedDepartment', 'selectedEmployee', 'employees']);
+    }
+    public function toggleStatus($id)
     {
-        Hod::find($id)?->delete();
-        session()->flash('message', 'HOD Deleted Successfully.');
+        $hod = hod::find($id);
+        $hod->update(['status' => !$hod->status]);
+        session()->flash('message','Status ' . ($hod->status ? ' Activated' : ' Deactivated') . ' Successfully.');
         $this->mount();
     }
-
     public function render()
     {
-        return view('livewire.admins.hod.hods')->layout('admins.layouts.app');
+        return view('livewire.admins.hod.hods', [
+            'hods' => Hod::all()
+        ])->layout('admins.layouts.app');
     }
 }

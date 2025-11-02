@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateOperationreportsTable extends Migration
+class CreatePatientOperationreportsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class CreateOperationreportsTable extends Migration
      */
     public function up()
     {
-        Schema::create('operationreports', function (Blueprint $table) {
+        Schema::create('patient_operationreports', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("patient_id")->constrained()->cascadeOnDelete();
+            $table->foreignId('patient_id')->constrained('patients')->onDelete('cascade');
             $table->text("description");
             $table->enum("status", ["pending", "completed"])->default("pending");
             $table->timestamps();
@@ -30,6 +30,6 @@ class CreateOperationreportsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('operationreports');
+        Schema::dropIfExists('patient_operationreports');
     }
 }

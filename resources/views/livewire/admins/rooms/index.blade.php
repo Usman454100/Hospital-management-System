@@ -42,8 +42,8 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ ucfirst($room->type) }}</td>
                                     <td>{{ ucfirst($room->room_no) }}</td>
-                                    <td>{{ $room->block->blockname }}</td>
-                                    <td>{{ $room->block->blockcode }}</td>
+                                    <td>{{ $room->blocknamecode->blockname ?? null }}</td>
+                                    <td>{{ $room->blocknamecode->blockcode ?? null }}</td> 
                                     <td>{{ ucfirst($room->status) }}</td>
                                     <td>{{ $room->created_at }}</td>
                                     <td>

@@ -15,13 +15,14 @@ class CreatePaymentsTable extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('patient_id')->constrained();
-            $table->foreignId('bill_id')->constrained();
-            $table->string('amount');
-            $table->enum('status', ['paid', 'unpaid'])->default('unpaid');
-            $table->enum('mode', ['cash', 'card', 'cheque', 'online'])->default('cash');
+            $table->foreignId('patient_id')->constrained('patients')->onDelete('cascade');
+            $table->dateTime('date'); // Changed from string to date
+            $table->decimal('amount', 8, 2);
+            $table->enum('payment_mode', ['cash', 'cheque', 'bank transfer', 'jazz cash', 'easy paisa', 'other']);
+            $table->text('description')->nullable();
             $table->timestamps();
         });
+
     }
 
     /**

@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Admins;
 use App\Models\doctor;
 use Livewire\Component;
 use App\Models\block;
+use App\Models\department;
 use Livewire\WithPagination;
 
 class Blocks extends Component
@@ -15,8 +16,7 @@ class Blocks extends Component
 
     protected $paginationTheme = 'bootstrap';
 
-    public $blockname;
-    public $blockcode;
+    public $blockname,$blockcode,$status,$department;
 
     public $edit_item_id;
     public $button_text = "Add New";
@@ -24,6 +24,7 @@ class Blocks extends Component
     public $_page;
     public function mount()
     {
+        $this->departments = department::where('active', true)->get();
         $this->_page = 'index';
     }
 
@@ -39,6 +40,7 @@ class Blocks extends Component
         $item = block::find($id);
         $this->blockname = $item->blockname;
         $this->blockcode = $item->blockcode;
+        $this->department = $item->department;
     }
 
     public function show_index()
@@ -51,13 +53,17 @@ class Blocks extends Component
         $this->validate([
             'blockname' => "required",
             'blockcode' => "required",
+            'department' => "required",
         ]);
         block::create([
             'blockname' => $this->blockname,
             'blockcode' => $this->blockcode,
+            'department' => $this->department,
+            'status' => true,
         ]);
         $this->blockname = "";
         $this->blockcode = "";
+        $this->department = "";
         session()->flash('message', 'Block Added successfully.');
         $this->_page = "index";
     }
@@ -67,14 +73,17 @@ class Blocks extends Component
         $this->validate([
             'blockname' => "required",
             'blockcode' => "required",
+            'department' => "required",
         ]);
 
         $item = block::findOrFail($this->edit_item_id);
         $item->blockname = $this->blockname;
         $item->blockcode = $this->blockcode;
+        $item->department = $this->department;
         $item->save();
         $this->blockname = "";
         $this->blockcode = "";
+        $this->department = "";
         $this->edit_item_id = "";
         $this->_page = "index";
         session()->flash('message', 'Block Updated Successfully.');
@@ -86,9 +95,16 @@ class Blocks extends Component
         session()->flash('message', 'Block Deleted Successfully.');
         $this->doctor = "";
     }
+    public function toggleStatus($id)
+    {
+        $active = block::find($id);
+        $active->update(['status' => !$active->status]);
+        $this->mount();
+        session()->flash('message','Status ' . ($active->status ? ' Activated' : ' Deactivated') . ' Successfully.');
+    }
     public function render()
     {
-        if ($this->_page == "index") {
+        if ($this->_page == "index") { 
             return view('livewire.admins.block.index', [
                 'blocks' => block::latest()->paginate(10),
             ])->layout('admins.layouts.app');

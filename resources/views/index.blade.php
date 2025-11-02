@@ -134,7 +134,19 @@
       <!-- end row -->
    </div>
    <!-- end container -->
+    <div class="container">
+      <div class="heading">
+         <span class="icon-logo"><img src="{{ asset('images/heart-logo.png') }}" alt="#"></span>
+         <h2>Our Health Camp</h2>
+      </div>
+      <div class="row">
+         <div class="col d-flex justify-content-between">
+            @livewire('banners')
+         </div>
+      </div>
+   </div>
 </div>
+
 <div id="service" class="services wow fadeIn">
     <div class="container">
        <div class="row">
@@ -184,7 +196,7 @@
                 </div>
              </div>
           </div>
-          @livewire('appointmentform')
+          @livewire('appointmentform') 
        </div>
     </div>
  </div>

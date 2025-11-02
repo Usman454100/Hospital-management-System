@@ -2,12 +2,26 @@
     <link href="/css/card.css" rel="stylesheet">
     @if (session()->has('message'))
        <div class="container-fluid">
-        <div class="row justify-content-end"> 
+        <div class="row justify-content-end">
             <div class="col-md-4">
                 <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
                     <span>{{ session('message') }}</span>
                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+       </div>
+    @endif
+    @if (session()->has('error'))
+       <div class="container-fluid">
+        <div class="row justify-content-end">
+            <div class="col-md-4">
+                <div class="alert shadow alert-sm" style="max-width: 300px;border-radius : 30px;animation : slide-in-right 0.5s forwards">
+                    <span class="text-danger">{{ session('error') }}</span>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true" class="text-danger">&times;</span>
                     </button>
                 </div>
             </div>
@@ -20,42 +34,46 @@
                 <div class="custom-card card">
                     <div class="card-header d-flex justify-content-between py-2">
                         <h5 class="mt-2">Head Of Department</h5>
-                        <div wire:click="showform()" class="btn btn-sm btn-outline-light mt-2" style="border-radius:30px">{{ $showforms ? 'Hide Form' : 'Show Form' }}</div>
                     </div>
                     <div class="card-body">
-                        @if($showforms)
-                        <div>
-                            <form wire:submit.prevent="save()">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <select wire:model="employee_id" class="form-control form-control-sm @error('employee_id') is-invalid @enderror">
-                                                <option value="" selected>Select Doctor</option>
-                                                @foreach($employees as $employee)
-                                                <option value="{{ $employee->id }}" 
-                                                @if(in_array($employee->id, $assignedDoctors)) disabled @endif>
-                                                Dr. {{ $employee->first_name .' '. $employee->last_name}}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <input type="email" wire:model="email" class="form-control form-control-sm @error('email') is-invalid @enderror" placeholder="E-Mail" readonly>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            <input type="text" wire:model="department" class="form-control form-control-sm @error('department') is-invalid @enderror" placeholder="Department" readonly>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12 d-flex justify-content-end">
-                                        <button type="submit" class="btn btn-sm btn-info">Create New HOD</button>
+                        <form wire:submit.prevent="save()">
+                            <div class="row">
+                                <!-- Department Selection -->
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <select wire:model="selectedDepartment" class="form-control">
+                                            <option value="">Select Department</option>
+                                            @foreach($departments as $department)
+                                                <option value="{{ $department->department }}">{{ $department->department }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('selectedDepartment')
+                                            <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                                        @enderror
                                     </div>
                                 </div>
-                            </form>
-                        </div>
-                        @endif
+
+                                <!-- Employee Selection -->
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <select wire:model="selectedEmployee" class="form-control">
+                                            <option value="">Select Employee</option>
+                                            @foreach($employees as $employee)
+                                                <option value="{{ $employee->id }}">{{ $employee->first_name  . " " . $employee->last_name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('selectedEmployee')
+                                            <span class="text-red-500 text-danger text-xs">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn btn-sm btn-info">Assigne HOD</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- HODs List -->
                         <table class="table table-sm">
                             <thead>
                                 <tr>
@@ -66,6 +84,8 @@
                                     <th>Gender</th>
                                     <th>E-Mail</th>
                                     <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Check</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -80,11 +100,22 @@
                                             <span>No Photo</span>
                                         @endif
                                     </td>
-                                    <td>Dr. {{ $hod->employee->first_name .' '. $hod->employee->last_name}}</td>
+                                    <td>{{ $hod->employee->first_name .' '. $hod->employee->last_name}}</td>
                                     <td>{{ $hod->hod }}</td>
                                     <td>{{ $hod->employee->gender }}</td>
                                     <td>{{ $hod->employee->email }}</td>
-                                    <td>{{ $hod->department->department ?? N/A}}</td>
+                                    <td>{{ $hod->employee->department ?? N/A}}</td>
+                                    <td>
+                                        <div class="badge {{ $hod->status ? 'badge-success' : 'badge-danger' }}">
+                                            {{ $hod->status ? 'Active' : 'InActive' }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                         <label class="switch">
+                                            <input type="checkbox" wire:click="toggleStatus({{ $hod->id }})" {{ $hod->status ? 'checked' : '' }}>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </td>
                                     <td>
                                         <div wire:click="delete({{ $hod->id }})" onclick="alert('Are you Sure To Delete This HOD.')" class="btn btn-sm btn-outline-danger btn-rounded"><i class="fas fa-trash"></i></div>
                                     </td>
@@ -98,3 +129,47 @@
         </div>
     </div>
 </div>
+<style>
+.switch {
+    position: relative;
+    display: inline-block;
+    margin-top:10px;
+    width: 40px;
+    height: 20px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 20px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: #2196F3;
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+</style>
+
+                        

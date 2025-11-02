@@ -3,150 +3,97 @@
 namespace App\Http\Livewire\Admins;
 
 use App\Models\beds as ModelsBeds;
+use App\Models\block;
 use App\Models\rooms;
-use App\Models\doctorappointments; 
 use Livewire\Component;
 use Livewire\WithPagination;
  
 class Beds extends Component
 {
-
     use WithPagination;
-
-    protected $paginationTheme = 'bootstrap';
-    public $room;
-
-    public $patient_id;
-    public $room_id;
-    public $alloted_time = '';
-    public $discharge_time = '';
-    public $edit_bed_id;
-    public $button_text = "Add New Bed";
-
-    public $_page;
-    public function mount()
+    protected $paginationTheme = 'bootstrap'; 
+    public $block_id, $type, $room_no, $bed_no, $status,$rooms = [],
+    $roomtypes=['room','ward'],$editmode = false,$check = false;
+    protected $rules = [
+        'block_id' => 'required',
+        'type' => 'required',
+        'room_no' => 'required',
+        'bed_no' => 'required',
+        'status' => 'required',
+    ];
+    protected $messages = [
+        'block_id.required' => 'The Block Field Is Required.',
+        'type.required'     => 'The Room Type Field Is Required.',
+        'room_no.required'  => 'The Room No Field Is Required.',
+        'bed_no.required'   => 'The Bed No Field Is Required.',
+        'status.required'   => 'The Status Field Is Required.',
+    ];
+    public function save()
     {
-        $this->_page = 'index';
-        $this->discharge_time = now()->format('Y-m-d\TH:i');
-        $this->alloted_time = now()->format('Y-m-d\TH:i');
-        $this->assignedDoctors = ModelsBeds::pluck('patient_id')->toArray();
+        $validate = $this->validate();
+        $beds = ModelsBeds::create($validate);
+        session()->flash('message', 'Bed No: ' . $this->bed_no . ' Created Successfully.');
+        $this->resetform();
+        $this->check = false;
     }
-
-    public function show_create_form()
+    public function edit($id)
     {
-        $this->_page = "create";
+       $bed = ModelsBeds::find($id);
+    if ($bed) {
+        $this->edit_id = $id;
+        $this->block_id = $bed->block_id;
+        $this->type = $bed->type;
+        $this->room_no = $bed->room_no;
+        $this->bed_no = $bed->bed_no;
+        $this->status = $bed->status;
+        $this->editmode = true;
+        $this->check = true;
     }
-
-    public function show_edit_form($id)
+    $this->rooms = Rooms::where('block_id', $bed->block_id)->pluck('room_no', 'id');
+    }
+    public function update()
     {
-        $this->_page = "edit";
-        $Room = ModelsBeds::findOrFail($id);
-        $this->edit_bed_id = $id;
-        $this->room_id = $Room->room_id;
-        $this->patient_id = $Room->patient_id;
-        $this->alloted_time = $Room->alloted_time;
-        $this->discharge_time = $Room->discharge_time;
-
-        $this->button_text = "Update Room";
+        $validate = $this->validate();
+        $bed = ModelsBeds::find($this->edit_id);
+        $bed->update($validate);
+        session()->flash('message', 'Bed No: ' . $this->bed_no . ' Updated Successfully.');
+        $this->resetform();
+        $this->editmode = false;
+        $this->check = false;
     }
-
-    public function show_index()
-    {
-        $this->_page = "index";
-    }
-
-    public function add_bed()
-    {
-        if ($this->edit_bed_id) {
-
-            $this->update($this->edit_bed_id);
-
-        } else {
-
-            $this->validate([
-                'room_id' => 'required|numeric',
-                'patient_id' => 'required|numeric',
-                'alloted_time' => "required",
-            ]);
-
-            ModelsBeds::create([
-                'room_id' => $this->room_id,
-                'patient_id' => $this->patient_id,
-                'alloted_time' => $this->alloted_time,
-                'status' => 'alloted',
-            ]);
-
-            $this->room_id = null;
-            $this->patient_id = null;
-            $this->alloted_time = null;
-
-            session()->flash('message', 'Bed Assigned successfully.');
-            $this->_page = "index";
-        }
-
-    }
-
-
-
-    public function update($id)
-    {
-        $this->validate([
-            'room_id' => 'required|numeric',
-            'patient_id' => 'required|numeric',
-            'alloted_time' => "required",
-            'discharge_time' => "required",
-        ]);
-
-        $bed = ModelsBeds::findOrFail($id);
-        $bed->room_id = $this->room_id;
-        $bed->patient_id = $this->patient_id;
-        $bed->alloted_time = $this->alloted_time;
-        $bed->discharge_time = $this->discharge_time;
-        $bed->status = "available";
-
-        $bed->save();
-
-        $this->room_id = null;
-        $this->patient_id = null;
-        $this->alloted_time = null;
-        $this->discharge_time = null;
-
-        $this->edit_bed_id = null;
-
-        session()->flash('message', 'Bed Updated Successfully.');
-
-        $this->button_text = "Add New Bed";
-        $this->_page = "index";
-
-    }
-
     public function delete($id)
     {
-        ModelsBeds::findOrFail($id)->delete();
-        session()->flash('message', 'Room Deleted Successfully.');
-
-        $this->room_id = null;
-        $this->patient_id = null;
-        $this->alloted_time = null;
-        $this->discharge_time = null;
+        $bed = ModelsBeds::find($id);
+        if ($bed) {
+        $this->bed_no = $bed->bed_no;
+        }
+        $bed->delete();
+        session()->flash('message', 'Bed No: ' . $this->bed_no . ' Deleted Successfully.');
+        $this->resetform();
+    }
+    public function updatedBlockId($value)
+    {
+        // Fetch rooms based on selected block_id
+        $this->rooms = Rooms::where('block_id', $value)->pluck('room_no', 'id');
+        $this->room_no = null; // Reset selected room when block changes
+    }
+    public function resetform()
+    {
+        $this->reset(['block_id','type','room_no','bed_no','status']);
+    }
+    public function checktrue()
+    {
+        $this->check = true;
+    }
+    public function checkfalse()
+    {
+        $this->check = false;
     }
     public function render()
     {
-        if ($this->_page == "index") {
-            return view('livewire.admins.beds.index', [
-                'doctorappointments' => doctorappointments::all(),
-                'beds' => ModelsBeds::latest()->paginate(10)
-            ])->layout('admins.layouts.app');
-        } else if ($this->_page == "create") {
-            return view('livewire.admins.beds.create', [
-                'patients' => doctorappointments::all(),
-                'rooms' => rooms::where('status', 'available')->get(),
-            ]);
-        } else if ($this->_page == "edit") {
-            return view('livewire.admins.beds.edit', [
-                'patients' => doctorappointments::all(),
-                'rooms' => rooms::where('status', 'available')->get(),
-            ]);
-        }
+        return view('livewire.admins.beds.beds',[
+            'bed' => ModelsBeds::all(),
+            'blocks' => block::all()
+        ])->layout('admins.layouts.app');
     }
 }

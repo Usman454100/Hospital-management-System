@@ -16,7 +16,7 @@ class CreateRequestedAppointmentsTable extends Migration
         Schema::create('requested_appointments', function (Blueprint $table) {
             $table->id();
             $table->string('patient_name');
-            $table->string('patient_phone');
+            $table->string('patient_phone'); 
             $table->integer('patient_age');
             $table->enum('patient_gender', ['Male', 'Female', 'Other']);
             $table->string('patient_email');

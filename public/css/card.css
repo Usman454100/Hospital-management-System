@@ -1,24 +1,19 @@
 body {
-    background-color: #f8f9fa;
+    border:none;
     font-family: 'Arial', sans-serif;
     display: flex;
-    /* justify-content: center;
-    align-items: center; */
-    height: 100vh;
+    height: auto;
+    width: auto;
     margin: 0;
   }
 
   .custom-card {
+    width: 100%;
+    max-width: 1200px;
     border: none;
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .custom-card:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   }
 
   .card-header {
@@ -30,7 +25,9 @@ body {
   }
 
   .card-body {
-    padding: 20px;
+    /* padding: 20px; */
+    background-color: #F4F6FA;
+        border:none;
     /* text-align: center; */
   }
 

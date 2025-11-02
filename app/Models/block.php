@@ -12,8 +12,10 @@ class block extends Model
 
     protected $fillable=[
         'blockname',
-        'blockcode'
-    ];
+        'blockcode',
+        'status',
+        'department'
+    ]; 
         /**
          * Get all of the departments for the block
          *
@@ -23,4 +25,8 @@ class block extends Model
         {
             return $this->hasMany(department::class);
         }
+         public function beds()
+    {
+        return $this->hasMany(Beds::class, 'block_id');
+    }
 }

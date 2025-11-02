@@ -15,7 +15,7 @@ class CreateRoomsTable extends Migration
     {
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('block_id')->constrained('blocks')->ondelete('cascade');
+            $table->foreignId('block_id')->constrained('blocks')->onDelete('cascade');
             $table->enum('status', ['available', 'occupied', 'maintenance'])->default('available');
             $table->string('room_no');
             $table->enum('type', ['ward', 'private', 'semi-private', 'general'])->default('general');

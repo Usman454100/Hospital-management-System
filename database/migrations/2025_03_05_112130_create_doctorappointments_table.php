@@ -25,9 +25,12 @@ class CreateDoctorappointmentsTable extends Migration
             $table->string('shift');
             $table->string('slot');
             $table->decimal('fee', 8, 2);
-            $table->string('payment_mode');
+            $table->string('payment_mode')->nullable();
+            $table->string('payment_status')->default('pending'); // pending, paid
+            $table->string('payment_proof')->nullable();
             $table->string('gender');
-            $table->string('discount');
+            $table->string('discount')->nullable();
+            $table->string('type');
             $table->text('message')->nullable();
             $table->integer('token')->nullable(); // Token for appointments
             $table->timestamps();

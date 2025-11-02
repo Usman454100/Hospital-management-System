@@ -1249,7 +1249,7 @@ nav.main-menu .navbar-toggle {
     .service-time.middle::before {
         display: none;
     }
-    .service-time.middle::after {
+    .service-time.middle::ul {
         display: none;
     }
     .typewrite {

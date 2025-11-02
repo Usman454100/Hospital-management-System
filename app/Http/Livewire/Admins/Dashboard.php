@@ -13,7 +13,6 @@ class Dashboard extends Component
             'appointments'=>\App\Models\appointment::count(),
             'birthreports'=>\App\Models\birthreport::count(),
             'operationreports'=>\App\Models\operationreport::count(),
-            'patients'=>\App\Models\patient::count(),
             'hods'=>\App\Models\hod::count(),
             'blocks'=>\App\Models\block::count(),
             'departments'=>\App\Models\department::count(),

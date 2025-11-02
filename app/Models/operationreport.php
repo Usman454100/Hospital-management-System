@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class operationreport extends Model
-{
+{ 
     use HasFactory,SoftDeletes;
     protected $fillable=[
         "patient_id",

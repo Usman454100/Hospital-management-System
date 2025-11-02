@@ -29,7 +29,7 @@ class Employees extends Component
            {
                $this->_page = 'index';
                $this->_filter = 'all';
-               $this->departments = department::all();
+               $this->departments = department::where('active',true)->get();
            }
            public function set_filter($filter)
            {

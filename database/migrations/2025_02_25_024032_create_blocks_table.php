@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateBirthreportsTable extends Migration
+class CreateBlocksTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,12 @@ class CreateBirthreportsTable extends Migration
      */
     public function up()
     {
-        Schema::create('birthreports', function (Blueprint $table) {
+        Schema::create('blocks', function (Blueprint $table) {
             $table->id();
-            $table->string("description");
-            $table->foreignId('patient_id')->constrained();
-            $table->string("gender");
+            $table->string('blockname');
+            $table->unsignedInteger('blockcode');
+            $table->boolean('status')->default(true);
+            $table->string('department');
             $table->timestamps();
             $table->softDeletes();
         });
@@ -30,6 +31,6 @@ class CreateBirthreportsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('birthreports');
+        Schema::dropIfExists('blocks');
     }
 }

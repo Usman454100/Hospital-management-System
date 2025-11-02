@@ -1,7 +1,7 @@
 <?php
 namespace App\Mail;
 
-use App\Models\requestedappointment;
+use App\Models\doctorappointments;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
@@ -12,7 +12,7 @@ class AppointmentConfirmation extends Mailable
 
     public $appointment;
 
-    public function __construct(requestedappointment  $appointment)
+    public function __construct(doctorappointments  $appointment)
     {
         $this->appointment = $appointment;
     }

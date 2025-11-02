@@ -26,7 +26,7 @@
                             <select name="pat" wire:model.lazy="patients_id" class="form-control form-control-sm" required>
                                 <option selected>Choose Patient</option>
                                 @forelse ($patients as $patient)
-                                    <option value="{{ $patient->id }}">{{ $patient->name }}</option>
+                                    <option value="{{ $patient->id }}">{{ $patient->patient_name }}</option>
                                 @empty
                                     <option value="null">Null</option>
                                 @endforelse

@@ -1,86 +1,97 @@
 <?php
-
 namespace App\Http\Livewire;
-use App\Models\requestedappointment;
+
+use App\Models\doctorappointments;
 use App\Models\doctoravailabilty;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\AppointmentConfirmation;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class Appointmentform extends Component
 {
-    public $patient_name, $patient_phone, $patient_age, $patient_gender, $patient_email, $appointment_date;
-    public $doctor_id, $shift, $amount, $room, $specialization, $slot, $description;
-    public $doctorDetails;public $availableSlots = [];  // New property to hold formatted slots
-    public function mount()
-    {
-        $this->appointment_date = now()->format('Y-m-d');
-    }
+    use WithFileUploads;
+
+    public $patient_name, $email, $phone, $address, $cnic, $age, $gender, $discount, $type, $message;
+    public $doctor_id, $shift, $slot, $fee, $payment_mode, $payment_status = 'pending', $payment_proof;
+    public $doctorDetails, $availableSlots = [], $token;
 
     protected $rules = [
         'patient_name' => 'required|string',
-        'patient_phone' => 'required|string',
-        'patient_age' => 'required|integer',
-        'patient_gender' => 'required',
-        'patient_email' => 'required|email',
-        'appointment_date' => 'required|date',
+        'email' => 'required|email',
+        'phone' => 'required|digits_between:10,15',
+        'address' => 'required|string',
+        'cnic' => 'required|digits:13',
+        'age' => 'required|integer|min:1|max:120',
         'doctor_id' => 'required',
-        'description' => 'nullable|string'
+        'shift' => 'required',
+        'slot' => 'required',
+        'fee' => 'required|numeric',
+        'payment_mode' => 'nullable|string',
+        'gender' => 'required|in:Male,Female,Other',
+        'type' => 'required|string',
+        'message' => 'nullable|string',
+        'payment_proof' => 'nullable|image|max:2048',
     ];
 
-public function updatedDoctorId($value)
-{
-    $this->doctorDetails = doctoravailabilty::find($value);
+    public function updatedDoctorId($value)
+    {
+        $this->doctorDetails = doctoravailabilty::find($value);
 
-    if ($this->doctorDetails) {
-        $this->shift = $this->doctorDetails->shift;
-        $this->amount = $this->doctorDetails->amount;
-        $this->room = $this->doctorDetails->room_assignment;
-        $this->specialization = $this->doctorDetails->specializations;
+        if ($this->doctorDetails) {
+            $this->shift = $this->doctorDetails->shift;
+            $this->fee = $this->doctorDetails->amount;
 
-        // Decode and format the schedule
-        $schedule = json_decode($this->doctorDetails->schedule, true);
-        $this->availableSlots = [];  // Reset the slots
+            // Decode schedule JSON and populate available slots
+            $schedule = json_decode($this->doctorDetails->schedule, true);
+            $this->availableSlots = [];
 
-        foreach ($schedule as $day => $slots) {
-            if (!empty($slots)) {
-                foreach ($slots as $slot) {
-                    $this->availableSlots[] = [
-                        'day' => $day,
-                        'from' => $slot['from'],
-                        'to' => $slot['to'],
-                        'label' => "{$day}: {$slot['from']} - {$slot['to']}"
-                    ];
+            if (!empty($schedule)) {
+                foreach ($schedule as $day => $slots) {
+                    foreach ($slots as $slot) {
+                        $this->availableSlots[] = "{$day}: {$slot['from']} - {$slot['to']}";
+                    }
                 }
             }
+
+            // Generate appointment token
+            $this->token = doctorappointments::generateToken($value);
         }
     }
-}
 
-    public function bookAppointment()
+    public function save()
     {
         $this->validate();
 
-        $appointment = requestedappointment::create([
+        // Handle file upload
+        $proofPath = null;
+        if ($this->payment_proof) {
+            $proofPath = $this->payment_proof->store('payment_proofs', 'public');
+        }
+
+        doctorappointments::create([
             'patient_name' => $this->patient_name,
-            'patient_phone' => $this->patient_phone,
-            'patient_age' => $this->patient_age,
-            'patient_gender' => $this->patient_gender,
-            'patient_email' => $this->patient_email,
-            'appointment_date' => $this->appointment_date,
+            'email' => $this->email,
+            'phone' => $this->phone,
+            'address' => $this->address,
+            'cnic' => $this->cnic,
+            'age' => $this->age,
             'doctor_id' => $this->doctor_id,
             'shift' => $this->shift,
-            'amount' => $this->amount,
-            'room' => $this->room,
-            'specialization' => $this->specialization,
             'slot' => $this->slot,
-            'description' => $this->description,
+            'fee' => $this->fee,
+            'payment_mode' => $this->payment_mode,
+            'payment_status' => 'pending',
+            'payment_proof' => $proofPath,
+            'gender' => $this->gender,
+            'discount' => $this->discount,
+            'type' => $this->type,
+            'message' => $this->message,
+            'token' => $this->token,
         ]);
-        Mail::to($this->patient_email)->send(new AppointmentConfirmation($appointment));
-        // Send email notification
-        session()->flash('message', '✔️  Appointment booked successfully and confirmation email sent!');
+
+        session()->flash('message', '✔️ Appointment booked successfully!');
         $this->reset();
     }
+
     public function render()
     {
         return view('livewire.appointmentform', [

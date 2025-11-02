@@ -327,8 +327,8 @@
                     </div>
                   </div>
                   @endif
-                            <!-- Held Appointments Section -->
-                            @if($showHeldHistory)
+                <!-- Held Appointments Section -->
+                @if($showHeldHistory)
                     <div class="container">
                         <div class="row">
                             <div class="col">

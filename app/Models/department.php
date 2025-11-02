@@ -10,7 +10,9 @@ class department extends Model
 {
     use HasFactory;
  
-    protected $fillable = [
-        'department'
-    ];
+    protected $fillable = ['department', 'active'];
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
 }

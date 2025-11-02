@@ -15,13 +15,12 @@ class CreateBedsTable extends Migration
     {
         Schema::create('beds', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('room_id')->constrained('rooms')->onDelete('cascade');
-            $table->foreignId('patient_id')->nullable()->constrained('doctorappointments')->onDelete('cascade');
-            $table->enum('status', ['alloted', 'available','under_maintenance'])->default('available');
-            $table->timestamp("alloted_time")->nullable();
-            $table->timestamp("discharge_time")->nullable();
-            $table->timestamps(); 
-            $table->softDeletes();
+            $table->foreignId('block_id')->constrained('blocks')->onDelete('cascade');
+            $table->enum('type', ['ward', 'room'])->default('room');
+            $table->string('room_no');
+            $table->string('bed_no');
+            $table->enum('status', ['available', 'occupied', 'maintenance'])->default('available');
+            $table->timestamps();
         });
     }
 

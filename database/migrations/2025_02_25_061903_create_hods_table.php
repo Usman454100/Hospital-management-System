@@ -17,7 +17,8 @@ class CreateHodsTable extends Migration
             $table->id();
             $table->foreignId('employee_id')->constrained('employees')->onDelete('cascade');
             $table->string('hod')->default('hod');
-            $table->foreignId('department_id')->constrained('departments')->onDelete('cascade'); 
+            $table->string('department')->default('hod');
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
     }

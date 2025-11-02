@@ -9,19 +9,14 @@ class beds extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'room_id',
-        'patient_id',
-        'status', 
-        "alloted_time",
-        "discharge_time",
+        'block_id',
+        'type',
+        'room_no', 
+        "bed_no",
+        "status",
     ]; 
-
-    public function room()
+    public function blocknamecode()
     {
-        return $this->belongsTo(rooms::class);
-    }
-    public function patient()
-    {
-        return $this->belongsTo(doctorappointments::class);
+        return $this->belongsTo(block::class,'block_id');
     }
 }

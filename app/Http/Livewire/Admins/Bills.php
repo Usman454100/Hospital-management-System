@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire\Admins;
 use App\Models\bill;
-use App\Models\patient;
+use App\Models\patients;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -99,7 +99,7 @@ class Bills extends Component
     {
         return view('livewire.admins.bills',[
             'bills' =>bill::latest()->paginate(10),
-            'patients' =>patient::all()
+            'patients' =>patients::all()
         ])->layout('admins.layouts.app');
     }
 }

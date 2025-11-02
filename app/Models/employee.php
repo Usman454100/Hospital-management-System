@@ -51,4 +51,14 @@ class employee extends Model
 {
     return $this->hasMany(EmployeeAttendance::class);
 }
+public function department() 
+    {
+        return $this->belongsTo(Department::class);
+    }
+
+    // An employee can be assigned to one HOD
+    public function hod()
+    {
+        return $this->hasOne(Hod::class);
+    }
 }

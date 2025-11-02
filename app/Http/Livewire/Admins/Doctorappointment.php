@@ -10,6 +10,7 @@ class Doctorappointment extends Component
 {
     use WithPagination;
     public $patient_name, $email, $phone, $address, $cnic, $age, $doctor_id, $fee, $shift, $slot, $payment_mode, $message,$gender,$discount, $token;
+    public $type = 'front desk';
     public $doctors = [];
     public $slots = [];
     public $searchKey;
@@ -86,6 +87,8 @@ public function hold()
     {
         $validatedData = $this->validateData();
     
+        // Ensure 'type' is set
+        $validatedData['type'] = $this->type;
         // Generate the token based on today's date and doctor_id
         $validatedData['token'] = doctorappointments::generateToken($this->doctor_id);
     
@@ -177,6 +180,7 @@ public function hold()
             'fee' => 'required|numeric',
             'payment_mode' => 'required|string',
             'message' => 'nullable|string',
+            'type' => 'required', // ✅ Add this
         ]);
     }
 

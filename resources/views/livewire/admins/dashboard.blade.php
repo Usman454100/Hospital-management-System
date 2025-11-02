@@ -57,7 +57,7 @@
             <div class="card bg-secondary text-white shadow shadow-lg" style="border-radius: 13px">
                 <div class="card-body">
                     <h5 class="card-title"><i class="fas fa-procedures"></i> Total Patients</h5>
-                    <p class="card-text">{{ $patients }}</p>
+                    <p class="card-text">7</p>
                 </div>
             </div>
         </div>
