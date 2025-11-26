@@ -35,6 +35,9 @@
                                         <option value="" selected >Medicine Category</option>
                                         <option value="Pain relief">Pain relief</option>
                                         <option value="Antibiotics">Antibiotics</option>
+                                        <option value="Cold/Fever">Cold & Fever</option>
+                                        <option value="Gastric">Gastric</option>
+                                        <option value="Diabetes">Diabetes</option>
                                     </select>
                                     @error('category') <span class="text-danger">{{ $message }}</span> @enderror
                                     </div>

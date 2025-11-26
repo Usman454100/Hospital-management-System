@@ -98,7 +98,7 @@
         <div class="row">
             <div class="col">
                 <div class="custom-card card">
-                    <div class="row">
+                    <!-- <div class="row">
                         <div class="col-md-5">
                         @if (session()->has('message'))
                            <div class="alert alert-success alert-sm">
@@ -109,7 +109,7 @@
                           </div>
                         @endif
                         </div>
-                    </div>
+                    </div> -->
                     <div class="card-header py-3">
                         <div class="row">
                             <div class="col-md-10"><h5>Expense Source </h5></div>

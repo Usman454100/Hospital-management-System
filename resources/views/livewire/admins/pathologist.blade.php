@@ -142,7 +142,7 @@
                                 <h5 class="float-left">Total Price: <span class="text-success">${{ $this->totalDiscountedPrice }}</span></h5>
                                 <button wire:click="save" class="btn btn-sm btn-info float-right">Submit</button>
                                 <button wire:click="savehold" class="btn btn-sm btn-secondary mr-2 float-right">Hold</button>
-                                <div wire:click="addReport" class="btn btn-sm btn-success mr-2 float-right">Add New</div>
+                                <div wire:click="addReport" class="btn btn-sm btn-success mr-2 float-right">Add Report</div>
                             </div>
                     </div>
                 @if($hekdhistory)

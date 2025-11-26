@@ -16,7 +16,7 @@ class doctorappointments extends Model
 
     public function doctor()
     {
-        return $this->belongsTo(DoctorAvailability::class, 'doctor_id');
+        return $this->belongsTo(DoctorAvailabilty::class, 'doctor_id');
     }
 
     public static function generateToken($doctor_id)
