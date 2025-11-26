@@ -28,7 +28,7 @@ class Pathologist extends Component
         // Set current date and time for the report receive date
         $this->recive_date = now()->format('Y-m-d\TH:i');
         $this->held = pathologistshold::all();
-        $this->availablereports = Report::where('report_category', 'Radiologist')->get();
+        $this->availablereports = Report::where('report_category', 'Pathologist')->get();
     }
     public function updatedQuery()
     {
